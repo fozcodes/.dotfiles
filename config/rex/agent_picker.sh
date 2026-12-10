@@ -16,7 +16,7 @@ rex_app_binary="$HOME/Library/Application Support/com.superlogical.rex/RexServer
 if [[ -z "$REX_BIN" && -x "$rex_app_binary" ]]; then
   REX_BIN="$rex_app_binary"
 fi
-PICKER_SESSION="${REX_SESSION:-${REX_BLOCK:-}}"
+PICKER_SESSION="${REX_SESSION:-}"
 PICKER_BLOCK="${REX_BLOCK:-}"
 PICKER_CLIENT_ID=""
 SELECTED_SESSION=""
@@ -260,7 +260,11 @@ select_session_after_close() {
 
 run_picker() {
   require_commands
-  [[ -n "$PICKER_SESSION" && -n "$PICKER_BLOCK" && -n "$PICKER_CLIENT_ID" ]] || fail "Rex session, pane, or client ID is missing"
+  [[ -n "$PICKER_BLOCK" && -n "$PICKER_CLIENT_ID" ]] || fail "Rex session, pane, or client ID is missing"
+  if [[ -z "$PICKER_SESSION" ]]; then
+    PICKER_SESSION="$("$REX_BIN" whoami --json | "$JQ_BIN" -r '.session_id // empty')" || fail "could not identify the Rex session"
+  fi
+  [[ -n "$PICKER_SESSION" ]] || fail "Rex session, pane, or client ID is missing"
   local rows selection preview_command
   rows="$(list_rows)"
   if [[ -z "$rows" ]]; then
