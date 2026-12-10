@@ -16,7 +16,7 @@ rex_app_binary="$HOME/Library/Application Support/com.superlogical.rex/RexServer
 if [[ -z "$REX_BIN" && -x "$rex_app_binary" ]]; then
   REX_BIN="$rex_app_binary"
 fi
-PICKER_SESSION="${REX_SESSION:-}"
+PICKER_SESSION="${REX_SESSION:-${REX_BLOCK:-}}"
 PICKER_BLOCK="${REX_BLOCK:-}"
 PICKER_CLIENT_ID=""
 SELECTED_SESSION=""
