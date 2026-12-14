@@ -213,8 +213,12 @@ local function diagnostic_hover()
 end
 
 -- Diagnostic keymaps
-vim.keymap.set("n", "gpd", vim.diagnostic.goto_prev, { desc = "Go to previous [D]iagnostic message" })
-vim.keymap.set("n", "gnd", vim.diagnostic.goto_next, { desc = "Go to next [D]iagnostic message" })
+vim.keymap.set("n", "gpd", function()
+  vim.diagnostic.jump { count = -1, float = true }
+end, { desc = "Go to previous [D]iagnostic message" })
+vim.keymap.set("n", "gnd", function()
+  vim.diagnostic.jump { count = 1, float = true }
+end, { desc = "Go to next [D]iagnostic message" })
 vim.keymap.set("n", "H", diagnostic_hover, { desc = "Show diagnostic [E]rror messages" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 
@@ -264,7 +268,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 -- [[ Install `lazy.nvim` plugin manager ]]
 --    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   local lazyrepo = "https://github.com/folke/lazy.nvim.git"
   vim.fn.system { "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath }
 end ---@diagnostic disable-next-line: undefined-field
@@ -683,6 +687,11 @@ require("lazy").setup({
           end
 
           vim.diagnostic.config {
+            underline = true,
+            update_in_insert = false,
+            virtual_text = { source = true, spacing = 4 },
+            float = { source = true },
+            severity_sort = true,
             signs = {
               text = {
                 [vim.diagnostic.severity.ERROR] = "",
@@ -692,26 +701,6 @@ require("lazy").setup({
               },
             },
           }
-
-          vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, {
-            border = "rounded",
-            margin = { 10, 10, 10, 10 },
-          })
-
-          vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" })
-          -- Automatically update diagnostics ... from
-          -- https://github.com/folke/dot/blob/master/config/nvim/lua/config/lsp/diagnostics.lua
-          vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(vim.lsp.diagnostic.on_publish_diagnostics, {
-            underline = true,
-            update_in_insert = false,
-            virtual_text = {
-              source = true,
-              spacing = 4,
-              -- prefix = "● "
-            },
-            float = { source = true },
-            severity_sort = true,
-          })
 
           -- Jump to the definition of the word under your cursor.
           --  This is where a variable was first declared, or where a function is defined, etc.
@@ -748,7 +737,9 @@ require("lazy").setup({
 
           -- Opens a popup that displays documentation about the word under your cursor
           --  See `:help K` for why this keymap.
-          map("K", vim.lsp.buf.hover, "Hover Documentation")
+          map("K", function()
+            vim.lsp.buf.hover { border = "rounded", margin = { 10, 10, 10, 10 } }
+          end, "Hover Documentation")
 
           -- WARN: This is not Goto Definition, this is Goto Declaration.
           --  For example, in C this would take you to the header.
@@ -922,12 +913,10 @@ require("lazy").setup({
         "css",
         "elixir",
         "graphql",
-        "helm.yaml",
         "html",
         "javascript",
         "javascriptreact",
         "json",
-        "jsx",
         "lua",
         "markdown",
         "python",
@@ -1024,10 +1013,8 @@ require("lazy").setup({
               -- sql = { { formatCommand = "sql-formatter --config ~/.sql-formatter.config.json", formatStdin = true } },
               typescript = { prettier_format_command, eslint_lint_command },
               javascript = { prettier_format_command, eslint_lint_command },
-              ["javascript.jsx"] = { prettier_format_command, eslint_lint_command },
               typescriptreact = { prettier_format_command, eslint_lint_command },
               javascriptreact = { prettier_format_command, eslint_lint_command },
-              ["helm.yaml"] = {},
               yaml = { prettier_format_command },
               html = { prettier_format_command },
               scss = { prettier_format_command },
