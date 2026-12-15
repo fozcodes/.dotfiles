@@ -12,8 +12,20 @@ import {
 	parseRepoConfig,
 	restrictSearchResults,
 	scopedJql,
+	targetCompletionDateField,
 	textToAdf,
 } from "./jira.ts";
+
+test("sends the Jira date field only for an Epic with a valid date", () => {
+	assert.deepEqual(targetCompletionDateField("Epic", "2028-02-29"), { customfield_10209: "2028-02-29" });
+	assert.throws(() => targetCompletionDateField("Epic"), /Target Completion Date/);
+	for (const date of ["2027-02-29", "2026-13-01", "12/31/2026", ""]) {
+		assert.throws(() => targetCompletionDateField("Epic", date), /YYYY-MM-DD/);
+	}
+	assert.throws(() => targetCompletionDateField("epic"), /Target Completion Date/);
+	assert.deepEqual(targetCompletionDateField("Task"), {});
+	assert.throws(() => targetCompletionDateField("Task", "2026-12-31"), /Epics/);
+});
 
 test("normalizes Jira site URLs", () => {
 	assert.equal(normalizeSiteUrl(" https://company.atlassian.net/ "), "https://company.atlassian.net");

@@ -2,6 +2,20 @@ import { chmod, mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 
+export const targetCompletionDateField = (issueType: string, date?: string) => {
+	const epic = issueType.toLowerCase() === "epic";
+	if (date === undefined) {
+		if (epic) throw new Error("Ask for a Target Completion Date (YYYY-MM-DD) before creating an Epic.");
+		return {};
+	}
+	if (!epic) throw new Error("Target Completion Date is only supported for Epics.");
+	const parsed = new Date(date + "T00:00:00Z");
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+		throw new Error("Target Completion Date must be a valid calendar date in YYYY-MM-DD format.");
+	}
+	return { customfield_10209: date };
+};
+
 export const DEFAULT_SEARCH_FIELDS = [
 	"summary",
 	"status",

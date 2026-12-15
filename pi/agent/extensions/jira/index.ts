@@ -16,6 +16,7 @@ import {
 	restrictSearchResults,
 	readRepoConfig,
 	scopedJql,
+	targetCompletionDateField,
 	textToAdf,
 	writeGlobalConfig,
 	writeRepoConfig,
@@ -332,6 +333,7 @@ export default function (pi: ExtensionAPI) {
 		parameters: Type.Object({
 			summary: Type.String({ description: "Issue title." }),
 			description: Type.String({ description: "Issue description in the user's voice. Preserve the supplied wording." }),
+			targetCompletionDate: Type.Optional(Type.String({ description: "Epic Target Completion Date in YYYY-MM-DD format. Required for all Epics. Ask the user if unknown." })),
 			issueType: Type.Optional(Type.String({ description: "Jira issue type name; defaults to Task. Use jira_create_metadata if uncertain." })),
 			projectKey: optionalProject,
 			parent: Type.Optional(Type.String({ description: "Parent issue key, for example ABC-123." })),
@@ -342,11 +344,12 @@ export default function (pi: ExtensionAPI) {
 			try {
 				const projectKey = await resolveProject(ctx, params.projectKey);
 				const issueType = params.issueType?.trim() || "Task";
+				const dateField = targetCompletionDateField(issueType, params.targetCompletionDate);
 				const assignee = assigneeField(params.assigneeAccountId);
 				const approved = await queueMutation(() => confirmMutation(
 					ctx,
 					`Create Jira issue in ${projectKey}?`,
-					`Type: ${issueType}\n${params.parent !== undefined ? `Parent: ${normalizeIssueKey(params.parent)}\n` : ""}${params.assigneeAccountId !== undefined ? `Assignee account ID: ${params.assigneeAccountId.trim()}\n` : ""}Summary: ${params.summary}\n\nDescription:\n${excerpt(params.description, 1_500)}`,
+					`Type: ${issueType}\n${params.targetCompletionDate ? `Target Completion Date: ${params.targetCompletionDate}\n` : ""}${params.parent !== undefined ? `Parent: ${normalizeIssueKey(params.parent)}\n` : ""}${params.assigneeAccountId !== undefined ? `Assignee account ID: ${params.assigneeAccountId.trim()}\n` : ""}Summary: ${params.summary}\n\nDescription:\n${excerpt(params.description, 1_500)}`,
 					signal,
 				));
 				if (!approved) return textResult("Jira issue creation cancelled.");
@@ -358,6 +361,7 @@ export default function (pi: ExtensionAPI) {
 							summary: params.summary,
 							description: textToAdf(params.description),
 							issuetype: { name: issueType },
+							...dateField,
 							...parentIssueField(params.parent),
 							...assignee,
 							...(params.labels ? { labels: params.labels } : {}),

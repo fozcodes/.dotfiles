@@ -68,6 +68,8 @@ In print/JSON modes write tools refuse to run because no human confirmation is p
 
 ## Writing
 
+For any Epic, pass `targetCompletionDate` to `jira_create` as `YYYY-MM-DD`. Ask for the date if it is unknown. The confirmation shows the date before the extension sends it in `customfield_10209`.
+
 `jira_create` and `jira_update` accept an optional `parent` issue key (for example, `ABC-123`) and write it to Jira's `fields.parent`. The extension validates the key and shows the parent in its mutation confirmation.
 
 To assign a user, first call `jira_assignable_users` with their name or email and the relevant project or issue. Pass its `accountId` result as `assigneeAccountId` to `jira_create` or `jira_update`. Jira Cloud requires account IDs; assignment appears in the mutation confirmation.
