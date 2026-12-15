@@ -1,4 +1,16 @@
 {
-  "auths": {},
-  "currentContext": "colima"
+	"auths": {},
+	"credsStore": "desktop",
+	"currentContext": "colima",
+	"plugins": {
+		"ai": {
+			"hooks": "build,buildx build,run,compose"
+		},
+		"debug": {
+			"hooks": "exec"
+		}
+	},
+	"features": {
+		"hooks": "true"
+	}
 }

@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.6.1",
+  "lastChangelogVersion": "1.8.0",
   "theme": "opencode-shade",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6.1-terra",
@@ -27,7 +27,8 @@
         "-extensions/goal.ts"
       ]
     },
-    "npm:@earendil-works/pi-voice"
+    "npm:@earendil-works/pi-voice",
+    "../../Code/humanlayer/apps/riptide-pi-extension"
   ],
   "extensions": [
     "+extensions/usage-dashboard/index.ts",
@@ -43,7 +44,7 @@
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"project\"}": "0.89.2",
     "{\"source\":\"npm:@raquezha/noleaks@0.0.5\",\"scope\":\"user\"}": "0.0.5",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.8.4"
+    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.9.1"
   },
   "terminal": {
     "clearOnShrink": true
