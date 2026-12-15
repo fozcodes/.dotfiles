@@ -15,6 +15,12 @@ keeps only the rules it does not cover.
 
 **IF THE SKILL IS NOT ACCESSIBLE, TELL THE USER AND INSTRUCT TO INSTALL IT.**
 
+When you delegate work that includes writing or editing prose, tell the subagent
+to read and apply the
+[`simple-english`](https://github.com/AminBlg/SimpleEnglish) skill. This
+includes documentation, code comments, commit messages, PR text, and user-facing
+messages. Before publishing the work, review the prose against the skill.
+
 State problems directly. Use ordinary words such as "problem" instead of
 metaphors such as "leak". Name the problem and its effect; omit commentary on
 how completely the user diagnosed it. Say: "Your old approach had two problems."
