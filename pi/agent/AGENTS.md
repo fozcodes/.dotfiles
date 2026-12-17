@@ -47,6 +47,19 @@ explanation. Do not use an unexplained analogy as decoration or shorthand.
 it exists for additional rules and before running commands or applying
 environment instructions.
 
+## Pull requests
+
+Use the [pull request skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md)
+template. If the skill is not installed, read it at the link. Apply the
+Simple English skill to all pull request writing.
+
+- **Summary:** Include a diagram or sketch. Explain the problem and why we need
+  the change.
+- **Evidence:** Describe the behavior before and after the change. Report the
+  checks separately; passing checks do not describe the behavior.
+- **Merge Danger:** State the impact and how to reverse the change in plain
+  language. Do not use analogies or a `Door` label.
+
 ## General version control guidelines
 
 - **Commit Often**: Commit small, incremental changes frequently. Avoid large,
