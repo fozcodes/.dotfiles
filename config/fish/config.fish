@@ -30,6 +30,8 @@ set PATH ~/.local/bin $PATH
 set PATH /opt/homebrew/opt/postgresql@14/bin $PATH
 set PATH ~/.rd/bin $PATH
 
+set -gx NIX_CONFIG "extra-experimental-features = nix-command flakes"
+
 set BREW_HOME "$HOMEBREW_PREFIX"
 
 # Skip brew bundle's Go dumper: no Go binaries installed, and its `go` probe
