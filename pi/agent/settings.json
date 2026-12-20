@@ -24,7 +24,7 @@
     {
       "source": "npm:pi-goal-x",
       "extensions": [
-        "-extensions/goal.ts"
+        "+extensions/goal.ts"
       ]
     },
     "npm:@earendil-works/pi-voice",
