@@ -28,6 +28,16 @@ assert 'PRIVATE_FIXTURE_CONTENT' not in text
 assert 'LOCAL_FIXTURE_CONTENT' not in text
 PY
 
+mkdir -p "$TEST_DIR/previous/.config/fish/conf.d"
+ln -s /missing/source "$TEST_DIR/previous/.config/fish/conf.d/removed.fish"
+if python3 "$ROOT/nix/discover-fish.py" --root "$TEST_DIR" --previous-home-files "$TEST_DIR/previous" > "$TEST_DIR/output" 2>&1; then
+  printf 'A missing previously managed file must block discovery.\n' >&2
+  exit 1
+fi
+grep -q 'Previously managed Fish files are missing' "$TEST_DIR/output"
+python3 "$ROOT/nix/discover-fish.py" --root "$TEST_DIR" --previous-home-files "$TEST_DIR/previous" --allow-removals > "$TEST_DIR/manifest.json" 2> "$TEST_DIR/output"
+grep -q 'Allowing removal of previously managed Fish files' "$TEST_DIR/output"
+
 ln -s shared.fish "$TEST_DIR/config/fish/conf.d/link.fish"
 if python3 "$ROOT/nix/discover-fish.py" --root "$TEST_DIR" > "$TEST_DIR/output" 2>&1; then
   printf 'Discovery must reject symlinks until their ownership is defined.\n' >&2
