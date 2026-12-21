@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -63,10 +64,21 @@ def check_removals(entries, previous_home_files, allow_removals):
         print("Allowing removal of previously managed Fish files: " + ", ".join(removed), file=sys.stderr)
 
 
+def check_targets(entries, home):
+    for entry in entries:
+        target = home / entry["target"]
+        if not os.path.lexists(target):
+            continue
+        if target.is_symlink() and re.match(r"^/nix/store/[^/]+-home-manager-files/", os.readlink(target)):
+            continue
+        raise ValueError(f"Fish target is not managed by Home Manager: {target}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="List shared and local Fish configuration files.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--previous-home-files", type=Path)
+    parser.add_argument("--check-targets", type=Path)
     parser.add_argument("--allow-removals", action="store_true")
     args = parser.parse_args()
     if args.allow_removals and args.previous_home_files is None:
@@ -77,6 +89,8 @@ def main():
             if not args.previous_home_files.is_dir():
                 raise ValueError(f"Previous Home Manager files are unavailable: {args.previous_home_files}")
             check_removals(entries, args.previous_home_files, args.allow_removals)
+        if args.check_targets is not None:
+            check_targets(entries, args.check_targets)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f"Fish file discovery failed: {error}", file=sys.stderr)
         return 1

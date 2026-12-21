@@ -23,6 +23,8 @@
         inherit name;
       };
       pkgs = nixpkgs.legacyPackages.${builtins.currentSystem};
+      fishEnabled = builtins.pathExists (./. + "/hosts/work-mac/fish-enabled");
+      fishManifest = builtins.getEnv "DOTFILES_FISH_MANIFEST";
     in {
       homeConfigurations.work-mac = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
@@ -36,7 +38,12 @@
             ".config/ghostty/themes/warm-burnout-dark".source = theme "warm-burnout-dark";
             ".config/ghostty/themes/warm-burnout-light".source = theme "warm-burnout-light";
           };
-        } ];
+        } ] ++ (if fishEnabled then [
+          (import ./discovered-fish.nix {
+            inherit root;
+            entries = builtins.fromJSON (builtins.readFile (required "DOTFILES_FISH_MANIFEST" fishManifest));
+          })
+        ] else [ ]);
       };
     };
 }

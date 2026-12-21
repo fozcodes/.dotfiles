@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# -ne 1 || "$1" != "work-mac" ]]; then
-  printf 'Usage: %s work-mac\n' "$0" >&2
+if [[ $# -lt 1 || $# -gt 2 || "$1" != "work-mac" || ( $# -eq 2 && "$2" != "--allow-fish-removals" ) ]]; then
+  printf 'Usage: %s work-mac [--allow-fish-removals]\n' "$0" >&2
   exit 2
 fi
 
@@ -36,4 +36,37 @@ for name in nightfox warm-burnout-dark warm-burnout-light; do
   fi
 done
 
-exec home-manager --flake "path:$DOTFILES_NIX_ROOT/nix#work-mac" --impure switch
+state_home="${XDG_STATE_HOME:-$HOME/.local/state}"
+if [[ -d "$state_home/nix/profiles" ]]; then
+  profile="$state_home/nix/profiles/home-manager"
+else
+  profile="/nix/var/nix/profiles/per-user/${USER:?USER is required}/home-manager"
+fi
+if [[ -L "$profile" && ! -e "$profile" ]]; then
+  printf 'The current Home Manager profile is a broken link: %s\n' "$profile" >&2
+  exit 1
+fi
+
+fish_marker="$DOTFILES_NIX_ROOT/nix/hosts/work-mac/fish-enabled"
+if [[ -f "$fish_marker" ]]; then
+  if [[ ! -d "$profile/home-files" ]]; then
+    printf 'Cannot inspect the current Home Manager generation: %s\n' "$profile" >&2
+    exit 1
+  fi
+  manifest="$(mktemp "${TMPDIR:-/tmp}/dotfiles-fish.XXXXXXXX")"
+  trap 'rm -f "$manifest"' EXIT
+  discovery_args=(--root "$DOTFILES_NIX_ROOT" --previous-home-files "$profile/home-files" --check-targets "$HOME")
+  if [[ $# -eq 2 ]]; then
+    discovery_args+=(--allow-removals)
+  fi
+  python3 "$DOTFILES_NIX_ROOT/nix/discover-fish.py" "${discovery_args[@]}" > "$manifest"
+  export DOTFILES_FISH_MANIFEST="$manifest"
+elif [[ $# -eq 2 ]]; then
+  printf 'Fish discovery is not enabled for work-mac.\n' >&2
+  exit 1
+elif [[ -e "$profile/home-files/.config/fish/conf.d" || -L "$profile/home-files/.config/fish/conf.d" ]]; then
+  printf 'The current generation manages Fish files, but Fish discovery is not enabled.\n' >&2
+  exit 1
+fi
+
+home-manager --flake "path:$DOTFILES_NIX_ROOT/nix#work-mac" --impure switch

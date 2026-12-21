@@ -26,4 +26,13 @@ The Work Mac configuration does not use this module yet. `paramount.fish` remain
 
 `discover-fish.py` lists files under `config/fish/conf.d` without reading their contents. It marks Git-tracked files as shared and all other files as local. `discovered-fish.nix` uses store snapshots for shared files and external links for local files. Discovery currently rejects symlinks and special files.
 
-The apply command does not use discovery yet. Discovery can compare its results with a previous Home Manager generation. It stops when a previously managed Fish file is missing, unless `--allow-removals` is passed with that generation. The apply command must supply the current generation before enabling discovery.
+Fish discovery is not enabled on Work Mac yet. Once enabled, the apply command
+compares discovered files with the current Home Manager generation. It stops if a
+managed Fish file is missing or a destination belongs to another manager. To
+allow an intentional removal, run `./apply-home.sh work-mac --allow-fish-removals`.
+The command lists the missing files before applying the change.
+
+The `nix/hosts/work-mac/fish-enabled` file records whether Work Mac uses Fish
+discovery. Do not add it until the Fish targets have an approved handoff from
+rcm. If a generation manages Fish files but this file is missing, the apply
+command stops.
