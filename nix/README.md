@@ -8,7 +8,7 @@ Run the apply command from this repository:
 ./apply-home.sh work-mac
 ```
 
-The command stops if either destination is not a Home Manager directory link. On Work Mac, the existing file links need an approved handoff before applying this configuration. Inspect the contents and prepare a recovery plan first.
+The command stops if either destination is not a Home Manager directory link. On Work Mac, Home Manager owns both directories and rcm excludes them. On another installation, inspect the existing contents and prepare a recovery plan first.
 
 Use `./apply-home.sh work-mac` instead of `home-manager switch`. The plain command selects the bootstrap configuration, which does not declare these themes.
 
