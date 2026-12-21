@@ -1,23 +1,35 @@
 # Home Manager
 
-This configuration starts the migration from rcm on Work Mac. It declares the Fish `conf.d` directory and the Ghostty configuration directory. The existing bootstrap configuration remains separate.
+Home Manager applies the configuration in `nix/flake.nix` to a named computer.
+The repository is the source for the managed files.
 
-Run the apply command from this repository:
+To apply a configuration, run the apply script from the repository root:
 
 ```sh
 ./apply-home.sh work-mac
 ```
 
-The command stops if either destination is not a Home Manager directory link. On Work Mac, Home Manager owns both directories and rcm excludes them. On another installation, inspect the existing contents and prepare a recovery plan first.
+The script selects the named configuration and checks for conflicting files.
+If a destination is not a Home Manager link, the script stops. Inspect the file
+and prepare a recovery plan before transferring ownership.
 
-Use `./apply-home.sh work-mac` instead of `home-manager switch`. The plain command selects the bootstrap configuration, which does not declare these themes.
-
-The command uses a `path:` flake reference to include only this directory. It uses `--impure` to read the repository path, user name, and home directory from the environment. Keep private files out of this directory. Do not use a Git flake reference for the repository without checking its full source boundary.
-
-The command does not install Homebrew or App Store software. It does not remove packages. The lock file starts with the inputs from the bootstrap configuration. Update it only as a separate, reviewed change.
+Use the apply script instead of a plain `home-manager switch`. The plain command
+may select a different Home Manager configuration.
 
 ## Live directory links
 
-Home Manager links the two directories to their sources outside the Nix store. New, changed, and deleted files take effect immediately. This includes tracked, ignored, and untracked files. Home Manager cannot roll back their contents.
+Home Manager links managed directories to their sources outside the Nix store.
+New, changed, and deleted files take effect immediately. This includes tracked,
+ignored, and untracked files. Home Manager cannot roll back their contents.
 
-The store contains the directory paths, not their contents. File names and paths are not secret. Keep private files outside the `nix/` flake directory.
+The Nix store contains the directory paths, not their contents. File names and
+paths are not secret. Keep private files outside the `nix/` directory.
+
+## Nix inputs
+
+The apply script uses a `path:` flake reference for the `nix/` directory. It
+reads the repository path, user name, and home directory from the environment.
+Do not use a Git flake reference for the repository without checking which files
+Nix will copy into the store.
+
+`flake.lock` pins the Nix inputs. Update it as a separate, reviewed change.
