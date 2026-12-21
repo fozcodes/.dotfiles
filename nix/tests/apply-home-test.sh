@@ -51,7 +51,7 @@ for app in alacritty kitty leaf rex ssh; do
   rmdir "$HOME/.config/$app"
 done
 
-for path in .config/starship.toml .tmux.conf .asdfrc .vimrc; do
+for path in .config/starship.toml .tmux.conf .asdfrc .vimrc .gitconfig .gitconfig.private; do
   touch "$HOME/$path"
   if bash "$ROOT/apply-home.sh" work-mac > "$TEST_DIR/output" 2>&1; then
     printf 'An existing %s file must block activation.\n' "$path" >&2
@@ -67,7 +67,7 @@ ln -s /nix/store/example-home-manager-files/.config/ghostty "$HOME/.config/ghost
 for app in alacritty kitty leaf rex ssh; do
   ln -s "/nix/store/example-home-manager-files/.config/$app" "$HOME/.config/$app"
 done
-for path in .config/starship.toml .tmux.conf .asdfrc .vimrc; do
+for path in .config/starship.toml .tmux.conf .asdfrc .vimrc .gitconfig .gitconfig.private; do
   ln -s "/nix/store/example-home-manager-files/$path" "$HOME/$path"
 done
 bash "$ROOT/apply-home.sh" work-mac

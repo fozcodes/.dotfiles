@@ -68,6 +68,14 @@
               assertion = builtins.pathExists "${root}/vimrc";
               message = "The Vim configuration file is missing.";
             }
+            {
+              assertion = builtins.pathExists "${root}/gitconfig";
+              message = "The Git configuration file is missing.";
+            }
+            {
+              assertion = builtins.pathExists "${root}/gitconfig.private";
+              message = "The private Git configuration file is missing.";
+            }
           ];
           home.username = required "USER" username;
           home.homeDirectory = required "HOME" home;
@@ -85,6 +93,8 @@
             ".tmux.conf".source = config.lib.file.mkOutOfStoreSymlink "${root}/tmux.conf";
             ".asdfrc".source = config.lib.file.mkOutOfStoreSymlink "${root}/asdfrc";
             ".vimrc".source = config.lib.file.mkOutOfStoreSymlink "${root}/vimrc";
+            ".gitconfig".source = config.lib.file.mkOutOfStoreSymlink "${root}/gitconfig";
+            ".gitconfig.private".source = config.lib.file.mkOutOfStoreSymlink "${root}/gitconfig.private";
           };
         }) ];
       };

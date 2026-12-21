@@ -18,9 +18,11 @@ mkdir -p "$DOTFILES_NIX_ROOT/config/fish/conf.d" "$DOTFILES_NIX_ROOT/config/ghos
   "$DOTFILES_NIX_ROOT/config/leaf" "$DOTFILES_NIX_ROOT/config/rex" "$DOTFILES_NIX_ROOT/config/ssh" "$HOME"
 printf 'private fixture\n' > "$DOTFILES_NIX_ROOT/config/fish/conf.d/private.fish"
 printf 'theme fixture\n' > "$DOTFILES_NIX_ROOT/config/ghostty/themes/theme"
-for path in config/starship.toml tmux.conf asdfrc vimrc; do
+for path in config/starship.toml tmux.conf asdfrc vimrc gitconfig gitconfig.private; do
   printf 'file fixture\n' > "$DOTFILES_NIX_ROOT/$path"
 done
+printf '[include]\n  path = ~/.gitconfig.private\n' > "$DOTFILES_NIX_ROOT/gitconfig"
+printf '[user]\n  name = fixture\n' > "$DOTFILES_NIX_ROOT/gitconfig.private"
 
 generation="$($NIX build --offline --impure --no-write-lock-file --no-link --print-out-paths \
   "path:$ROOT/nix#homeConfigurations.work-mac.activationPackage")"
@@ -31,11 +33,15 @@ for path in config/fish/conf.d config/ghostty config/alacritty config/kitty conf
 done
 [[ ! -e "$generation/home-files/.config/mcphub" && ! -L "$generation/home-files/.config/mcphub" ]]
 [[ ! -e "$generation/home-files/.config/nvim-old" && ! -L "$generation/home-files/.config/nvim-old" ]]
-for path in config/starship.toml tmux.conf asdfrc vimrc; do
+for path in config/starship.toml tmux.conf asdfrc vimrc gitconfig gitconfig.private; do
   store_link="$(readlink "$generation/home-files/.$path")"
   [[ -L "$store_link" ]]
   [[ "$(readlink "$store_link")" == "$DOTFILES_NIX_ROOT/$path" ]]
 done
+
+ln -s "$generation/home-files/.gitconfig" "$HOME/.gitconfig"
+ln -s "$generation/home-files/.gitconfig.private" "$HOME/.gitconfig.private"
+[[ "$(GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL="$HOME/.gitconfig" git config --global --includes --get user.name)" == fixture ]]
 
 printf 'added later\n' > "$DOTFILES_NIX_ROOT/config/fish/conf.d/new.fish"
 [[ -f "$generation/home-files/.config/fish/conf.d/new.fish" ]]
@@ -59,7 +65,7 @@ for app in alacritty kitty leaf rex ssh; do
   grep -qi "$app configuration directory is missing" "$TEST_DIR/output"
   mv "$DOTFILES_NIX_ROOT/config/$app.saved" "$DOTFILES_NIX_ROOT/config/$app"
 done
-for file in config/starship.toml tmux.conf asdfrc vimrc; do
+for file in config/starship.toml tmux.conf asdfrc vimrc gitconfig gitconfig.private; do
   mv "$DOTFILES_NIX_ROOT/$file" "$DOTFILES_NIX_ROOT/$file.saved"
   if $NIX eval --offline --impure --no-write-lock-file --raw \
     "path:$ROOT/nix#homeConfigurations.work-mac.activationPackage.drvPath" > "$TEST_DIR/output" 2>&1; then
