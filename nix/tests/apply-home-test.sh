@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+TEST_DIR="$(mktemp -d)"
+trap 'rm -rf "$TEST_DIR"' EXIT
+export HOME="$TEST_DIR/home" TEST_DIR
+mkdir -p "$HOME/.config/ghostty/themes" "$TEST_DIR/bin"
+export PATH="$TEST_DIR/bin:/usr/bin:/bin"
+
+cat > "$TEST_DIR/bin/home-manager" <<'MOCK'
+#!/bin/sh
+printf '%s\n' "$@" > "$TEST_DIR/arguments"
+printf '%s\n' "$DOTFILES_NIX_ROOT" > "$TEST_DIR/root"
+printf '%s\n' "$NIX_CONFIG" > "$TEST_DIR/nix-config"
+MOCK
+chmod +x "$TEST_DIR/bin/home-manager"
+
+if bash "$ROOT/apply-home.sh" > "$TEST_DIR/output" 2>&1; then
+  printf 'Missing machine name must fail.\n' >&2
+  exit 1
+fi
+[[ ! -e "$TEST_DIR/arguments" ]]
+
+ln -s "$ROOT/config/ghostty/themes/nightfox" "$HOME/.config/ghostty/themes/nightfox"
+if bash "$ROOT/apply-home.sh" work-mac > "$TEST_DIR/output" 2>&1; then
+  printf 'An rcm link must block activation.\n' >&2
+  exit 1
+fi
+[[ ! -e "$TEST_DIR/arguments" ]]
+grep -q 'not managed by Home Manager' "$TEST_DIR/output"
+
+rm "$HOME/.config/ghostty/themes/nightfox"
+ln -s /nix/store/example-home-manager-files/.config/ghostty/themes/nightfox "$HOME/.config/ghostty/themes/nightfox"
+bash "$ROOT/apply-home.sh" work-mac
+[[ "$(< "$TEST_DIR/root")" == "$ROOT" ]]
+grep -Fxq "path:$ROOT/nix#work-mac" "$TEST_DIR/arguments"
+grep -Fxq -- '--impure' "$TEST_DIR/arguments"
+grep -Fxq 'switch' "$TEST_DIR/arguments"
+grep -Fq 'extra-experimental-features = nix-command flakes' "$TEST_DIR/nix-config"
+
+printf 'Home Manager apply tests passed.\n'

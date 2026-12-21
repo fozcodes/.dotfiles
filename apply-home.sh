@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -ne 1 || "$1" != "work-mac" ]]; then
+  printf 'Usage: %s work-mac\n' "$0" >&2
+  exit 2
+fi
+
+DOTFILES_NIX_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+export DOTFILES_NIX_ROOT
+export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG
+}extra-experimental-features = nix-command flakes"
+
+for name in nightfox warm-burnout-dark warm-burnout-light; do
+  target="$HOME/.config/ghostty/themes/$name"
+  if [[ -e "$target" || -L "$target" ]]; then
+    if [[ -L "$target" ]]; then
+      link="$(readlink "$target")"
+      case "$link" in
+        /nix/store/*-home-manager-files/*) continue ;;
+      esac
+    fi
+    printf 'Existing target is not managed by Home Manager: %s\n' "$target" >&2
+    printf 'Inspect and transfer ownership before applying the configuration.\n' >&2
+    exit 1
+  fi
+done
+
+exec home-manager --flake "path:$DOTFILES_NIX_ROOT/nix#work-mac" --impure switch
