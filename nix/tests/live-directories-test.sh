@@ -19,7 +19,7 @@ printf 'theme fixture\n' > "$DOTFILES_NIX_ROOT/config/ghostty/themes/theme"
 
 generation="$($NIX build --offline --impure --no-write-lock-file --no-link --print-out-paths \
   "path:$ROOT/nix#homeConfigurations.work-mac.activationPackage")"
-for path in config/fish/conf.d config/ghostty/themes; do
+for path in config/fish/conf.d config/ghostty; do
   store_link="$(readlink "$generation/home-files/.$path")"
   [[ -L "$store_link" ]]
   [[ "$(readlink "$store_link")" == "$DOTFILES_NIX_ROOT/$path" ]]
@@ -27,6 +27,14 @@ done
 
 printf 'added later\n' > "$DOTFILES_NIX_ROOT/config/fish/conf.d/new.fish"
 [[ -f "$generation/home-files/.config/fish/conf.d/new.fish" ]]
+mv "$DOTFILES_NIX_ROOT/config/ghostty" "$DOTFILES_NIX_ROOT/config/ghostty.saved"
+if $NIX eval --offline --impure --no-write-lock-file --raw \
+  "path:$ROOT/nix#homeConfigurations.work-mac.activationPackage.drvPath" > "$TEST_DIR/output" 2>&1; then
+  printf 'A missing Ghostty directory must fail.\n' >&2
+  exit 1
+fi
+grep -q 'Ghostty configuration directory is missing' "$TEST_DIR/output"
+mv "$DOTFILES_NIX_ROOT/config/ghostty.saved" "$DOTFILES_NIX_ROOT/config/ghostty"
 rm -rf "$DOTFILES_NIX_ROOT/config/fish/conf.d"
 if $NIX eval --offline --impure --no-write-lock-file --raw \
   "path:$ROOT/nix#homeConfigurations.work-mac.activationPackage.drvPath" > "$TEST_DIR/output" 2>&1; then

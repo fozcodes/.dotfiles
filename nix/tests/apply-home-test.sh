@@ -5,7 +5,7 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 TEST_DIR="$(mktemp -d)"
 trap 'rm -rf "$TEST_DIR"' EXIT
 export HOME="$TEST_DIR/home" TEST_DIR
-mkdir -p "$HOME/.config/ghostty" "$HOME/.config/fish" "$TEST_DIR/bin"
+mkdir -p "$HOME/.config/fish" "$TEST_DIR/bin"
 export PATH="$TEST_DIR/bin:/usr/bin:/bin"
 
 cat > "$TEST_DIR/bin/home-manager" <<'MOCK'
@@ -31,17 +31,17 @@ fi
 grep -q 'not managed by Home Manager' "$TEST_DIR/output"
 rmdir "$HOME/.config/fish/conf.d"
 
-mkdir "$HOME/.config/ghostty/themes"
+mkdir "$HOME/.config/ghostty"
 if bash "$ROOT/apply-home.sh" work-mac > "$TEST_DIR/output" 2>&1; then
-  printf 'An existing Ghostty themes directory must block activation.\n' >&2
+  printf 'An existing Ghostty directory must block activation.\n' >&2
   exit 1
 fi
 [[ ! -e "$TEST_DIR/arguments" ]]
 grep -q 'not managed by Home Manager' "$TEST_DIR/output"
-rmdir "$HOME/.config/ghostty/themes"
+rmdir "$HOME/.config/ghostty"
 
 ln -s /nix/store/example-home-manager-files/.config/fish/conf.d "$HOME/.config/fish/conf.d"
-ln -s /nix/store/example-home-manager-files/.config/ghostty/themes "$HOME/.config/ghostty/themes"
+ln -s /nix/store/example-home-manager-files/.config/ghostty "$HOME/.config/ghostty"
 bash "$ROOT/apply-home.sh" work-mac
 [[ "$(< "$TEST_DIR/root")" == "$ROOT" ]]
 grep -Fxq "path:$ROOT/nix#work-mac" "$TEST_DIR/arguments"

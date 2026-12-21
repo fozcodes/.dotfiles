@@ -29,8 +29,8 @@
               message = "The Fish configuration directory is missing.";
             }
             {
-              assertion = builtins.pathExists "${root}/config/ghostty/themes";
-              message = "The Ghostty themes directory is missing.";
+              assertion = builtins.pathExists "${root}/config/ghostty";
+              message = "The Ghostty configuration directory is missing.";
             }
           ];
           home.username = required "USER" username;
@@ -39,7 +39,7 @@
           programs.home-manager.enable = true;
           home.file = {
             ".config/fish/conf.d".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/fish/conf.d";
-            ".config/ghostty/themes".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/ghostty/themes";
+            ".config/ghostty".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/ghostty";
           };
         }) ];
       };

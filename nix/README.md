@@ -1,6 +1,6 @@
 # Home Manager
 
-This configuration starts the migration from rcm on Work Mac. It declares the Fish `conf.d` directory and the Ghostty themes directory. The existing bootstrap configuration remains separate.
+This configuration starts the migration from rcm on Work Mac. It declares the Fish `conf.d` directory and the Ghostty configuration directory. The existing bootstrap configuration remains separate.
 
 Run the apply command from this repository:
 
@@ -8,7 +8,7 @@ Run the apply command from this repository:
 ./apply-home.sh work-mac
 ```
 
-The command stops if either destination is not a Home Manager directory link. On Work Mac, Home Manager owns both directories and rcm excludes them. On another installation, inspect the existing contents and prepare a recovery plan first.
+The command stops if either destination is not a Home Manager directory link. On Work Mac, the existing Ghostty configuration needs an approved handoff before applying this change. Inspect the contents and prepare a recovery plan first.
 
 Use `./apply-home.sh work-mac` instead of `home-manager switch`. The plain command selects the bootstrap configuration, which does not declare these themes.
 
