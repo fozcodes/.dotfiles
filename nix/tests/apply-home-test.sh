@@ -40,7 +40,7 @@ fi
 grep -q 'not managed by Home Manager' "$TEST_DIR/output"
 rmdir "$HOME/.config/ghostty"
 
-for app in alacritty kitty leaf mcphub; do
+for app in alacritty kitty leaf mcphub rex nvim-old ssh; do
   mkdir "$HOME/.config/$app"
   if bash "$ROOT/apply-home.sh" work-mac > "$TEST_DIR/output" 2>&1; then
     printf 'An existing %s directory must block activation.\n' "$app" >&2
@@ -53,7 +53,7 @@ done
 
 ln -s /nix/store/example-home-manager-files/.config/fish/conf.d "$HOME/.config/fish/conf.d"
 ln -s /nix/store/example-home-manager-files/.config/ghostty "$HOME/.config/ghostty"
-for app in alacritty kitty leaf mcphub; do
+for app in alacritty kitty leaf mcphub rex nvim-old ssh; do
   ln -s "/nix/store/example-home-manager-files/.config/$app" "$HOME/.config/$app"
 done
 bash "$ROOT/apply-home.sh" work-mac

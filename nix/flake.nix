@@ -48,6 +48,18 @@
               assertion = builtins.pathExists "${root}/config/mcphub";
               message = "The MCPHub configuration directory is missing.";
             }
+            {
+              assertion = builtins.pathExists "${root}/config/rex";
+              message = "The Rex configuration directory is missing.";
+            }
+            {
+              assertion = builtins.pathExists "${root}/config/nvim-old";
+              message = "The nvim-old configuration directory is missing.";
+            }
+            {
+              assertion = builtins.pathExists "${root}/config/ssh";
+              message = "The SSH configuration directory is missing.";
+            }
           ];
           home.username = required "USER" username;
           home.homeDirectory = required "HOME" home;
@@ -60,6 +72,9 @@
             ".config/kitty".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/kitty";
             ".config/leaf".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/leaf";
             ".config/mcphub".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/mcphub";
+            ".config/rex".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/rex";
+            ".config/nvim-old".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim-old";
+            ".config/ssh".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/ssh";
           };
         }) ];
       };
