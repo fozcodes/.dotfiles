@@ -18,32 +18,30 @@
         if value == "" then throw "${name} is required; use the apply script"
         else value;
       root = required "DOTFILES_NIX_ROOT" dotfiles;
-      theme = name: builtins.path {
-        path = builtins.toPath "${root}/config/ghostty/themes/${name}";
-        inherit name;
-      };
       pkgs = nixpkgs.legacyPackages.${builtins.currentSystem};
-      fishEnabled = builtins.pathExists (./. + "/hosts/work-mac/fish-enabled");
-      fishManifest = builtins.getEnv "DOTFILES_FISH_MANIFEST";
     in {
       homeConfigurations.work-mac = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        modules = [ {
+        modules = [ ({ config, ... }: {
+          assertions = [
+            {
+              assertion = builtins.pathExists "${root}/config/fish/conf.d";
+              message = "The Fish configuration directory is missing.";
+            }
+            {
+              assertion = builtins.pathExists "${root}/config/ghostty/themes";
+              message = "The Ghostty themes directory is missing.";
+            }
+          ];
           home.username = required "USER" username;
           home.homeDirectory = required "HOME" home;
           home.stateVersion = "25.11";
           programs.home-manager.enable = true;
           home.file = {
-            ".config/ghostty/themes/nightfox".source = theme "nightfox";
-            ".config/ghostty/themes/warm-burnout-dark".source = theme "warm-burnout-dark";
-            ".config/ghostty/themes/warm-burnout-light".source = theme "warm-burnout-light";
+            ".config/fish/conf.d".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/fish/conf.d";
+            ".config/ghostty/themes".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/ghostty/themes";
           };
-        } ] ++ (if fishEnabled then [
-          (import ./discovered-fish.nix {
-            inherit root;
-            entries = builtins.fromJSON (builtins.readFile (required "DOTFILES_FISH_MANIFEST" fishManifest));
-          })
-        ] else [ ]);
+        }) ];
       };
     };
 }

@@ -5,7 +5,7 @@ This repository is the managed source for a personal computing environment. Its 
 ## Configuration
 
 **Managed configuration**:
-Tracked configuration deployed to a home path by rcm or Home Manager. rcm uses live symlinks to this repository. Home Manager uses store-backed snapshots that change when its configuration is applied.
+Tracked configuration deployed to a home path by rcm or Home Manager. rcm uses live symlinks to this repository. Home Manager can use live directory links or store-backed snapshots.
 _Avoid_: copied configuration, deployed copy
 
 **Deployment reconciliation**:

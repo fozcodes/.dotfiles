@@ -5,7 +5,7 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 TEST_DIR="$(mktemp -d)"
 trap 'rm -rf "$TEST_DIR"' EXIT
 export HOME="$TEST_DIR/home" TEST_DIR
-mkdir -p "$HOME/.config/ghostty/themes" "$TEST_DIR/bin"
+mkdir -p "$HOME/.config/ghostty" "$HOME/.config/fish" "$TEST_DIR/bin"
 export PATH="$TEST_DIR/bin:/usr/bin:/bin"
 
 cat > "$TEST_DIR/bin/home-manager" <<'MOCK'
@@ -22,16 +22,26 @@ if bash "$ROOT/apply-home.sh" > "$TEST_DIR/output" 2>&1; then
 fi
 [[ ! -e "$TEST_DIR/arguments" ]]
 
-ln -s "$ROOT/config/ghostty/themes/nightfox" "$HOME/.config/ghostty/themes/nightfox"
+mkdir "$HOME/.config/fish/conf.d"
 if bash "$ROOT/apply-home.sh" work-mac > "$TEST_DIR/output" 2>&1; then
-  printf 'An rcm link must block activation.\n' >&2
+  printf 'An existing Fish directory must block activation.\n' >&2
   exit 1
 fi
 [[ ! -e "$TEST_DIR/arguments" ]]
 grep -q 'not managed by Home Manager' "$TEST_DIR/output"
+rmdir "$HOME/.config/fish/conf.d"
 
-rm "$HOME/.config/ghostty/themes/nightfox"
-ln -s /nix/store/example-home-manager-files/.config/ghostty/themes/nightfox "$HOME/.config/ghostty/themes/nightfox"
+mkdir "$HOME/.config/ghostty/themes"
+if bash "$ROOT/apply-home.sh" work-mac > "$TEST_DIR/output" 2>&1; then
+  printf 'An existing Ghostty themes directory must block activation.\n' >&2
+  exit 1
+fi
+[[ ! -e "$TEST_DIR/arguments" ]]
+grep -q 'not managed by Home Manager' "$TEST_DIR/output"
+rmdir "$HOME/.config/ghostty/themes"
+
+ln -s /nix/store/example-home-manager-files/.config/fish/conf.d "$HOME/.config/fish/conf.d"
+ln -s /nix/store/example-home-manager-files/.config/ghostty/themes "$HOME/.config/ghostty/themes"
 bash "$ROOT/apply-home.sh" work-mac
 [[ "$(< "$TEST_DIR/root")" == "$ROOT" ]]
 grep -Fxq "path:$ROOT/nix#work-mac" "$TEST_DIR/arguments"

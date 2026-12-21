@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+TEST_DIR="$(mktemp -d)"
+trap 'rm -rf "$TEST_DIR"' EXIT
+export DOTFILES_NIX_ROOT="$TEST_DIR/dotfiles" USER=fixture HOME="$TEST_DIR/home"
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG
+}extra-experimental-features = nix-command flakes"
+NIX=/nix/var/nix/profiles/default/bin/nix
+if [[ ! -x "$NIX" ]]; then
+  printf 'Nix is required to test the Home Manager generation.\n' >&2
+  exit 1
+fi
+mkdir -p "$DOTFILES_NIX_ROOT/config/fish/conf.d" "$DOTFILES_NIX_ROOT/config/ghostty/themes" "$HOME"
+printf 'private fixture\n' > "$DOTFILES_NIX_ROOT/config/fish/conf.d/private.fish"
+printf 'theme fixture\n' > "$DOTFILES_NIX_ROOT/config/ghostty/themes/theme"
+
+generation="$($NIX build --offline --impure --no-write-lock-file --no-link --print-out-paths \
+  "path:$ROOT/nix#homeConfigurations.work-mac.activationPackage")"
+for path in config/fish/conf.d config/ghostty/themes; do
+  store_link="$(readlink "$generation/home-files/.$path")"
+  [[ -L "$store_link" ]]
+  [[ "$(readlink "$store_link")" == "$DOTFILES_NIX_ROOT/$path" ]]
+done
+
+printf 'added later\n' > "$DOTFILES_NIX_ROOT/config/fish/conf.d/new.fish"
+[[ -f "$generation/home-files/.config/fish/conf.d/new.fish" ]]
+rm -rf "$DOTFILES_NIX_ROOT/config/fish/conf.d"
+if $NIX eval --offline --impure --no-write-lock-file --raw \
+  "path:$ROOT/nix#homeConfigurations.work-mac.activationPackage.drvPath" > "$TEST_DIR/output" 2>&1; then
+  printf 'A missing Fish directory must fail.\n' >&2
+  exit 1
+fi
+grep -q 'Fish configuration directory is missing' "$TEST_DIR/output"
+printf 'Live directory tests passed.\n'
