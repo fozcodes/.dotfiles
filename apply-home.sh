@@ -11,6 +11,16 @@ export DOTFILES_NIX_ROOT
 export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG
 }extra-experimental-features = nix-command flakes"
 
+if ! command -v nix >/dev/null 2>&1 && [[ -r /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]]; then
+  set +u
+  source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+  set -u
+fi
+if ! command -v home-manager >/dev/null 2>&1 && [[ -x "$HOME/.nix-profile/bin/home-manager" ]]; then
+  PATH="$HOME/.nix-profile/bin:$PATH"
+  export PATH
+fi
+
 for name in nightfox warm-burnout-dark warm-burnout-light; do
   target="$HOME/.config/ghostty/themes/$name"
   if [[ -e "$target" || -L "$target" ]]; then
