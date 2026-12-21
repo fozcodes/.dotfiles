@@ -14,13 +14,14 @@ if [[ ! -x "$NIX" ]]; then
   exit 1
 fi
 mkdir -p "$DOTFILES_NIX_ROOT/config/fish/conf.d" "$DOTFILES_NIX_ROOT/config/ghostty/themes" \
-  "$DOTFILES_NIX_ROOT/config/alacritty" "$DOTFILES_NIX_ROOT/config/kitty" "$HOME"
+  "$DOTFILES_NIX_ROOT/config/alacritty" "$DOTFILES_NIX_ROOT/config/kitty" \
+  "$DOTFILES_NIX_ROOT/config/leaf" "$DOTFILES_NIX_ROOT/config/mcphub" "$HOME"
 printf 'private fixture\n' > "$DOTFILES_NIX_ROOT/config/fish/conf.d/private.fish"
 printf 'theme fixture\n' > "$DOTFILES_NIX_ROOT/config/ghostty/themes/theme"
 
 generation="$($NIX build --offline --impure --no-write-lock-file --no-link --print-out-paths \
   "path:$ROOT/nix#homeConfigurations.work-mac.activationPackage")"
-for path in config/fish/conf.d config/ghostty config/alacritty config/kitty; do
+for path in config/fish/conf.d config/ghostty config/alacritty config/kitty config/leaf config/mcphub; do
   store_link="$(readlink "$generation/home-files/.$path")"
   [[ -L "$store_link" ]]
   [[ "$(readlink "$store_link")" == "$DOTFILES_NIX_ROOT/$path" ]]
@@ -36,7 +37,7 @@ if $NIX eval --offline --impure --no-write-lock-file --raw \
 fi
 grep -q 'Ghostty configuration directory is missing' "$TEST_DIR/output"
 mv "$DOTFILES_NIX_ROOT/config/ghostty.saved" "$DOTFILES_NIX_ROOT/config/ghostty"
-for app in alacritty kitty; do
+for app in alacritty kitty leaf mcphub; do
   mv "$DOTFILES_NIX_ROOT/config/$app" "$DOTFILES_NIX_ROOT/config/$app.saved"
   if $NIX eval --offline --impure --no-write-lock-file --raw \
     "path:$ROOT/nix#homeConfigurations.work-mac.activationPackage.drvPath" > "$TEST_DIR/output" 2>&1; then

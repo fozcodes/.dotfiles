@@ -40,6 +40,14 @@
               assertion = builtins.pathExists "${root}/config/kitty";
               message = "The Kitty configuration directory is missing.";
             }
+            {
+              assertion = builtins.pathExists "${root}/config/leaf";
+              message = "The Leaf configuration directory is missing.";
+            }
+            {
+              assertion = builtins.pathExists "${root}/config/mcphub";
+              message = "The MCPHub configuration directory is missing.";
+            }
           ];
           home.username = required "USER" username;
           home.homeDirectory = required "HOME" home;
@@ -50,6 +58,8 @@
             ".config/ghostty".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/ghostty";
             ".config/alacritty".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/alacritty";
             ".config/kitty".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/kitty";
+            ".config/leaf".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/leaf";
+            ".config/mcphub".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/mcphub";
           };
         }) ];
       };

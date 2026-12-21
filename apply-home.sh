@@ -21,7 +21,7 @@ if ! command -v home-manager >/dev/null 2>&1 && [[ -x "$HOME/.nix-profile/bin/ho
   export PATH
 fi
 
-for path in .config/fish/conf.d .config/ghostty .config/alacritty .config/kitty; do
+for path in .config/fish/conf.d .config/ghostty .config/alacritty .config/kitty .config/leaf .config/mcphub; do
   target="$HOME/$path"
   if [[ -e "$target" || -L "$target" ]]; then
     if [[ -L "$target" ]]; then
