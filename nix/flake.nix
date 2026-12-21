@@ -52,6 +52,22 @@
               assertion = builtins.pathExists "${root}/config/ssh";
               message = "The SSH configuration directory is missing.";
             }
+            {
+              assertion = builtins.pathExists "${root}/config/starship.toml";
+              message = "The Starship configuration file is missing.";
+            }
+            {
+              assertion = builtins.pathExists "${root}/tmux.conf";
+              message = "The tmux configuration file is missing.";
+            }
+            {
+              assertion = builtins.pathExists "${root}/asdfrc";
+              message = "The ASDF configuration file is missing.";
+            }
+            {
+              assertion = builtins.pathExists "${root}/vimrc";
+              message = "The Vim configuration file is missing.";
+            }
           ];
           home.username = required "USER" username;
           home.homeDirectory = required "HOME" home;
@@ -65,6 +81,10 @@
             ".config/leaf".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/leaf";
             ".config/rex".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/rex";
             ".config/ssh".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/ssh";
+            ".config/starship.toml".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/starship.toml";
+            ".tmux.conf".source = config.lib.file.mkOutOfStoreSymlink "${root}/tmux.conf";
+            ".asdfrc".source = config.lib.file.mkOutOfStoreSymlink "${root}/asdfrc";
+            ".vimrc".source = config.lib.file.mkOutOfStoreSymlink "${root}/vimrc";
           };
         }) ];
       };

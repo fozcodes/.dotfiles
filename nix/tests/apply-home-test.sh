@@ -51,10 +51,24 @@ for app in alacritty kitty leaf rex ssh; do
   rmdir "$HOME/.config/$app"
 done
 
+for path in .config/starship.toml .tmux.conf .asdfrc .vimrc; do
+  touch "$HOME/$path"
+  if bash "$ROOT/apply-home.sh" work-mac > "$TEST_DIR/output" 2>&1; then
+    printf 'An existing %s file must block activation.\n' "$path" >&2
+    exit 1
+  fi
+  [[ ! -e "$TEST_DIR/arguments" ]]
+  grep -q 'not managed by Home Manager' "$TEST_DIR/output"
+  rm "$HOME/$path"
+done
+
 ln -s /nix/store/example-home-manager-files/.config/fish/conf.d "$HOME/.config/fish/conf.d"
 ln -s /nix/store/example-home-manager-files/.config/ghostty "$HOME/.config/ghostty"
 for app in alacritty kitty leaf rex ssh; do
   ln -s "/nix/store/example-home-manager-files/.config/$app" "$HOME/.config/$app"
+done
+for path in .config/starship.toml .tmux.conf .asdfrc .vimrc; do
+  ln -s "/nix/store/example-home-manager-files/$path" "$HOME/$path"
 done
 bash "$ROOT/apply-home.sh" work-mac
 [[ "$(< "$TEST_DIR/root")" == "$ROOT" ]]
