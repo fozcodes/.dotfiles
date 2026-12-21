@@ -16,11 +16,12 @@ and prepare a recovery plan before transferring ownership.
 Use the apply script instead of a plain `home-manager switch`. The plain command
 may select a different Home Manager configuration.
 
-## Live directory links
+## Live links
 
-Home Manager links managed directories to their sources outside the Nix store.
-New, changed, and deleted files take effect immediately. This includes tracked,
-ignored, and untracked files. Home Manager cannot roll back their contents.
+Home Manager links managed files and directories to their sources outside the
+Nix store. Changes and deletions take effect immediately. New files in a managed
+directory are available immediately, whether Git tracks them or not. Home
+Manager cannot roll back the contents.
 
 The Nix store contains the directory paths, not their contents. File names and
 paths are not secret. Keep private files outside the `nix/` directory.
