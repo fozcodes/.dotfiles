@@ -29,6 +29,10 @@
               message = "The Fish configuration directory is missing.";
             }
             {
+              assertion = builtins.pathExists "${root}/config/fish/config.fish";
+              message = "The Fish startup configuration file is missing.";
+            }
+            {
               assertion = builtins.pathExists "${root}/config/ghostty";
               message = "The Ghostty configuration directory is missing.";
             }
@@ -83,6 +87,7 @@
           programs.home-manager.enable = true;
           home.file = {
             ".config/fish/conf.d".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/fish/conf.d";
+            ".config/fish/config.fish".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/fish/config.fish";
             ".config/ghostty".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/ghostty";
             ".config/alacritty".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/alacritty";
             ".config/kitty".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/kitty";
