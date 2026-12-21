@@ -18,12 +18,27 @@
         if value == "" then throw "${name} is required; use the apply script"
         else value;
       root = required "DOTFILES_NIX_ROOT" dotfiles;
+      standaloneFiles = [
+        "aliases.local"
+        "functions.local"
+        "bash_profile"
+        "bashrc"
+        "gitignore"
+        "jjconfig.toml"
+        "tmate.conf"
+        "sql-formatter.config.json"
+        "default-npm-packages"
+        "tidy.txt"
+      ];
       pkgs = nixpkgs.legacyPackages.${builtins.currentSystem};
     in {
       homeConfigurations.work-mac = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         modules = [ ({ config, ... }: {
-          assertions = [
+          assertions = (map (name: {
+            assertion = builtins.pathExists "${root}/${name}";
+            message = "The ${name} configuration file is missing.";
+          }) standaloneFiles) ++ [
             {
               assertion = builtins.pathExists "${root}/config/fish/conf.d";
               message = "The Fish configuration directory is missing.";
@@ -85,7 +100,10 @@
           home.homeDirectory = required "HOME" home;
           home.stateVersion = "25.11";
           programs.home-manager.enable = true;
-          home.file = {
+          home.file = (builtins.listToAttrs (map (name: {
+            name = ".${name}";
+            value.source = config.lib.file.mkOutOfStoreSymlink "${root}/${name}";
+          }) standaloneFiles)) // {
             ".config/fish/conf.d".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/fish/conf.d";
             ".config/fish/config.fish".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/fish/config.fish";
             ".config/ghostty".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/ghostty";

@@ -18,7 +18,8 @@ mkdir -p "$DOTFILES_NIX_ROOT/config/fish/conf.d" "$DOTFILES_NIX_ROOT/config/ghos
   "$DOTFILES_NIX_ROOT/config/leaf" "$DOTFILES_NIX_ROOT/config/rex" "$DOTFILES_NIX_ROOT/config/ssh" "$HOME"
 printf 'private fixture\n' > "$DOTFILES_NIX_ROOT/config/fish/conf.d/private.fish"
 printf 'theme fixture\n' > "$DOTFILES_NIX_ROOT/config/ghostty/themes/theme"
-for path in config/fish/config.fish config/starship.toml tmux.conf asdfrc vimrc gitconfig gitconfig.private; do
+for path in config/fish/config.fish config/starship.toml tmux.conf asdfrc vimrc gitconfig gitconfig.private \
+  aliases.local functions.local bash_profile bashrc gitignore jjconfig.toml tmate.conf sql-formatter.config.json default-npm-packages tidy.txt; do
   printf 'file fixture\n' > "$DOTFILES_NIX_ROOT/$path"
 done
 printf '[include]\n  path = ~/.gitconfig.private\n' > "$DOTFILES_NIX_ROOT/gitconfig"
@@ -33,7 +34,8 @@ for path in config/fish/conf.d config/ghostty config/alacritty config/kitty conf
 done
 [[ ! -e "$generation/home-files/.config/mcphub" && ! -L "$generation/home-files/.config/mcphub" ]]
 [[ ! -e "$generation/home-files/.config/nvim-old" && ! -L "$generation/home-files/.config/nvim-old" ]]
-for path in config/fish/config.fish config/starship.toml tmux.conf asdfrc vimrc gitconfig gitconfig.private; do
+for path in config/fish/config.fish config/starship.toml tmux.conf asdfrc vimrc gitconfig gitconfig.private \
+  aliases.local functions.local bash_profile bashrc gitignore jjconfig.toml tmate.conf sql-formatter.config.json default-npm-packages tidy.txt; do
   store_link="$(readlink "$generation/home-files/.$path")"
   [[ -L "$store_link" ]]
   [[ "$(readlink "$store_link")" == "$DOTFILES_NIX_ROOT/$path" ]]
@@ -65,7 +67,8 @@ for app in alacritty kitty leaf rex ssh; do
   grep -qi "$app configuration directory is missing" "$TEST_DIR/output"
   mv "$DOTFILES_NIX_ROOT/config/$app.saved" "$DOTFILES_NIX_ROOT/config/$app"
 done
-for file in config/fish/config.fish config/starship.toml tmux.conf asdfrc vimrc gitconfig gitconfig.private; do
+for file in config/fish/config.fish config/starship.toml tmux.conf asdfrc vimrc gitconfig gitconfig.private \
+  aliases.local functions.local bash_profile bashrc gitignore jjconfig.toml tmate.conf sql-formatter.config.json default-npm-packages tidy.txt; do
   mv "$DOTFILES_NIX_ROOT/$file" "$DOTFILES_NIX_ROOT/$file.saved"
   if $NIX eval --offline --impure --no-write-lock-file --raw \
     "path:$ROOT/nix#homeConfigurations.work-mac.activationPackage.drvPath" > "$TEST_DIR/output" 2>&1; then
