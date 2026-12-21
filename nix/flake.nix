@@ -32,6 +32,14 @@
               assertion = builtins.pathExists "${root}/config/ghostty";
               message = "The Ghostty configuration directory is missing.";
             }
+            {
+              assertion = builtins.pathExists "${root}/config/alacritty";
+              message = "The Alacritty configuration directory is missing.";
+            }
+            {
+              assertion = builtins.pathExists "${root}/config/kitty";
+              message = "The Kitty configuration directory is missing.";
+            }
           ];
           home.username = required "USER" username;
           home.homeDirectory = required "HOME" home;
@@ -40,6 +48,8 @@
           home.file = {
             ".config/fish/conf.d".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/fish/conf.d";
             ".config/ghostty".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/ghostty";
+            ".config/alacritty".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/alacritty";
+            ".config/kitty".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/kitty";
           };
         }) ];
       };

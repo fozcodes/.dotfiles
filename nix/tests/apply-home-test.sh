@@ -40,8 +40,22 @@ fi
 grep -q 'not managed by Home Manager' "$TEST_DIR/output"
 rmdir "$HOME/.config/ghostty"
 
+for app in alacritty kitty; do
+  mkdir "$HOME/.config/$app"
+  if bash "$ROOT/apply-home.sh" work-mac > "$TEST_DIR/output" 2>&1; then
+    printf 'An existing %s directory must block activation.\n' "$app" >&2
+    exit 1
+  fi
+  [[ ! -e "$TEST_DIR/arguments" ]]
+  grep -q 'not managed by Home Manager' "$TEST_DIR/output"
+  rmdir "$HOME/.config/$app"
+done
+
 ln -s /nix/store/example-home-manager-files/.config/fish/conf.d "$HOME/.config/fish/conf.d"
 ln -s /nix/store/example-home-manager-files/.config/ghostty "$HOME/.config/ghostty"
+for app in alacritty kitty; do
+  ln -s "/nix/store/example-home-manager-files/.config/$app" "$HOME/.config/$app"
+done
 bash "$ROOT/apply-home.sh" work-mac
 [[ "$(< "$TEST_DIR/root")" == "$ROOT" ]]
 grep -Fxq "path:$ROOT/nix#work-mac" "$TEST_DIR/arguments"
