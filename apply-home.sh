@@ -22,7 +22,7 @@ if ! command -v home-manager >/dev/null 2>&1 && [[ -x "$HOME/.nix-profile/bin/ho
 fi
 
 for path in .config/fish/conf.d .config/fish/config.fish .config/ghostty .config/alacritty .config/kitty .config/leaf .config/rex .config/ssh .config/nvim/init.lua .config/nvim/lua .config/nvim/tests .config/nvim/utils .config/starship.toml .tmux.conf .asdfrc .vimrc .gitconfig .gitconfig.private \
-  .aliases.local .functions.local .bash_profile .bashrc .gitignore .jjconfig.toml .tmate.conf .sql-formatter.config.json .default-npm-packages; do
+  .aliases.local .functions.local .bash_profile .bashrc .gitignore .jjconfig.toml .sql-formatter.config.json .default-npm-packages; do
   target="$HOME/$path"
   if [[ -e "$target" || -L "$target" ]]; then
     if [[ -L "$target" ]]; then
