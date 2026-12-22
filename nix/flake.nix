@@ -28,7 +28,6 @@
         "tmate.conf"
         "sql-formatter.config.json"
         "default-npm-packages"
-        "tidy.txt"
       ];
       pkgs = nixpkgs.legacyPackages.${builtins.currentSystem};
     in {
