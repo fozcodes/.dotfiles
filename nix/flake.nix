@@ -25,7 +25,6 @@
         "bashrc"
         "gitignore"
         "jjconfig.toml"
-        "tmate.conf"
         "sql-formatter.config.json"
         "default-npm-packages"
       ];
@@ -71,6 +70,22 @@
               message = "The SSH configuration directory is missing.";
             }
             {
+              assertion = builtins.pathExists "${root}/config/nvim/init.lua";
+              message = "The Neovim startup configuration file is missing.";
+            }
+            {
+              assertion = builtins.pathExists "${root}/config/nvim/lua";
+              message = "The Neovim Lua configuration directory is missing.";
+            }
+            {
+              assertion = builtins.pathExists "${root}/config/nvim/tests";
+              message = "The Neovim tests directory is missing.";
+            }
+            {
+              assertion = builtins.pathExists "${root}/config/nvim/utils";
+              message = "The Neovim utilities directory is missing.";
+            }
+            {
               assertion = builtins.pathExists "${root}/config/starship.toml";
               message = "The Starship configuration file is missing.";
             }
@@ -111,6 +126,10 @@
             ".config/leaf".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/leaf";
             ".config/rex".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/rex";
             ".config/ssh".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/ssh";
+            ".config/nvim/init.lua".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/init.lua";
+            ".config/nvim/lua".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/lua";
+            ".config/nvim/tests".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/tests";
+            ".config/nvim/utils".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/utils";
             ".config/starship.toml".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/starship.toml";
             ".tmux.conf".source = config.lib.file.mkOutOfStoreSymlink "${root}/tmux.conf";
             ".asdfrc".source = config.lib.file.mkOutOfStoreSymlink "${root}/asdfrc";
