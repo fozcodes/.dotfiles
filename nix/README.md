@@ -1,7 +1,8 @@
 # Home Manager
 
-Home Manager applies the configuration in `nix/flake.nix` to a named computer.
-The repository is the source for the managed files.
+Home Manager applies the configuration in `nix/home.nix` to a named computer.
+`nix/flake.nix` selects the configuration and its Nix inputs. The repository is
+the source for the managed files.
 
 To apply a configuration, run the apply script from the repository root:
 
