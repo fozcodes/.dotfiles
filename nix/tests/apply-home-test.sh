@@ -5,7 +5,7 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 TEST_DIR="$(mktemp -d)"
 trap 'rm -rf "$TEST_DIR"' EXIT
 export HOME="$TEST_DIR/home" TEST_DIR
-mkdir -p "$HOME/.config/fish" "$HOME/.config/nvim" "$TEST_DIR/bin"
+mkdir -p "$HOME/.config/fish" "$HOME/.config/nvim" "$HOME/.ipython/profile_default/startup" "$TEST_DIR/bin"
 export PATH="$TEST_DIR/bin:/usr/bin:/bin"
 
 cat > "$TEST_DIR/bin/home-manager" <<'MOCK'
@@ -63,7 +63,8 @@ for directory in lua tests utils; do
 done
 
 for path in .config/fish/config.fish .config/nvim/init.lua .config/starship.toml .tmux.conf .asdfrc .vimrc .gitconfig .gitconfig.private \
-  .aliases.local .functions.local .bash_profile .bashrc .gitignore .jjconfig.toml .sql-formatter.config.json .default-npm-packages; do
+  .aliases.local .functions.local .bash_profile .bashrc .gitignore .jjconfig.toml .sql-formatter.config.json .default-npm-packages \
+  .ipython/profile_default/ipython_config.py .ipython/profile_default/startup/00_pandas_options.py; do
   touch "$HOME/$path"
   if bash "$ROOT/apply-home.sh" work-mac > "$TEST_DIR/output" 2>&1; then
     printf 'An existing %s file must block activation.\n' "$path" >&2
@@ -83,7 +84,8 @@ for app in alacritty kitty leaf rex ssh; do
   ln -s "/nix/store/example-home-manager-files/.config/$app" "$HOME/.config/$app"
 done
 for path in .config/fish/config.fish .config/nvim/init.lua .config/starship.toml .tmux.conf .asdfrc .vimrc .gitconfig .gitconfig.private \
-  .aliases.local .functions.local .bash_profile .bashrc .gitignore .jjconfig.toml .sql-formatter.config.json .default-npm-packages; do
+  .aliases.local .functions.local .bash_profile .bashrc .gitignore .jjconfig.toml .sql-formatter.config.json .default-npm-packages \
+  .ipython/profile_default/ipython_config.py .ipython/profile_default/startup/00_pandas_options.py; do
   ln -s "/nix/store/example-home-manager-files/$path" "$HOME/$path"
 done
 bash "$ROOT/apply-home.sh" work-mac

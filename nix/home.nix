@@ -65,6 +65,14 @@ in {
       message = "The Neovim utilities directory is missing.";
     }
     {
+      assertion = builtins.pathExists "${root}/ipython/profile_default/ipython_config.py";
+      message = "The IPython configuration file is missing.";
+    }
+    {
+      assertion = builtins.pathExists "${root}/ipython/profile_default/startup/00_pandas_options.py";
+      message = "The IPython startup configuration file is missing.";
+    }
+    {
       assertion = builtins.pathExists "${root}/config/starship.toml";
       message = "The Starship configuration file is missing.";
     }
@@ -109,6 +117,8 @@ in {
     ".config/nvim/lua".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/lua";
     ".config/nvim/tests".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/tests";
     ".config/nvim/utils".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/utils";
+    ".ipython/profile_default/ipython_config.py".source = config.lib.file.mkOutOfStoreSymlink "${root}/ipython/profile_default/ipython_config.py";
+    ".ipython/profile_default/startup/00_pandas_options.py".source = config.lib.file.mkOutOfStoreSymlink "${root}/ipython/profile_default/startup/00_pandas_options.py";
     ".config/starship.toml".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/starship.toml";
     ".tmux.conf".source = config.lib.file.mkOutOfStoreSymlink "${root}/tmux.conf";
     ".asdfrc".source = config.lib.file.mkOutOfStoreSymlink "${root}/asdfrc";
