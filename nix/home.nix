@@ -148,7 +148,7 @@ in {
   home.username = required "USER" username;
   home.homeDirectory = required "HOME" home;
   home.stateVersion = "25.11";
-  home.packages = with pkgs; [ pwgen ];
+  home.packages = with pkgs; [ pwgen cloudflared yq-go ];
   programs.home-manager.enable = true;
   home.file = (builtins.listToAttrs (map (name: {
     name = ".${name}";
