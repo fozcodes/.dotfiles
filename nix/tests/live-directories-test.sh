@@ -18,14 +18,16 @@ mkdir -p "$DOTFILES_NIX_ROOT/config/fish/conf.d" "$DOTFILES_NIX_ROOT/config/ghos
   "$DOTFILES_NIX_ROOT/config/leaf" "$DOTFILES_NIX_ROOT/config/rex" "$DOTFILES_NIX_ROOT/config/ssh" \
   "$DOTFILES_NIX_ROOT/config/nvim/lua" "$DOTFILES_NIX_ROOT/config/nvim/tests" "$DOTFILES_NIX_ROOT/config/nvim/utils" \
   "$DOTFILES_NIX_ROOT/ipython/profile_default/startup" "$DOTFILES_NIX_ROOT/pi/agent" \
-  "$DOTFILES_NIX_ROOT/config/herdr/vendor" "$DOTFILES_NIX_ROOT/config/herdr/plugins/config/vv.golden-ratio" "$HOME"
+  "$DOTFILES_NIX_ROOT/config/herdr/vendor" "$DOTFILES_NIX_ROOT/config/herdr/plugins/config/vv.golden-ratio" \
+  "$DOTFILES_NIX_ROOT/emacs.d/themes" "$HOME"
 printf 'private fixture\n' > "$DOTFILES_NIX_ROOT/config/fish/conf.d/private.fish"
 printf 'theme fixture\n' > "$DOTFILES_NIX_ROOT/config/ghostty/themes/theme"
 for path in config/fish/config.fish config/starship.toml tmux.conf asdfrc vimrc gitconfig gitconfig.private \
   aliases.local functions.local bash_profile bashrc gitignore jjconfig.toml sql-formatter.config.json default-npm-packages config/nvim/init.lua \
   ipython/profile_default/ipython_config.py ipython/profile_default/startup/00_pandas_options.py \
   pi/agent/AGENTS.md pi/agent/keybindings.json pi/agent/settings.json \
-  config/herdr/config.toml config/herdr/plugins/config/vv.golden-ratio/config.toml; do
+  config/herdr/config.toml config/herdr/plugins/config/vv.golden-ratio/config.toml \
+  emacs.d/evil-easymotion.el emacs.d/init.el emacs.d/sensible-defaults.el emacs.d/themes/molokai-theme.el; do
   printf 'file fixture\n' > "$DOTFILES_NIX_ROOT/$path"
 done
 printf '[include]\n  path = ~/.gitconfig.private\n' > "$DOTFILES_NIX_ROOT/gitconfig"
@@ -55,7 +57,8 @@ for path in config/fish/config.fish config/starship.toml tmux.conf asdfrc vimrc 
   aliases.local functions.local bash_profile bashrc gitignore jjconfig.toml sql-formatter.config.json default-npm-packages config/nvim/init.lua \
   ipython/profile_default/ipython_config.py ipython/profile_default/startup/00_pandas_options.py \
   pi/agent/AGENTS.md pi/agent/keybindings.json pi/agent/settings.json \
-  config/herdr/config.toml config/herdr/plugins/config/vv.golden-ratio/config.toml; do
+  config/herdr/config.toml config/herdr/plugins/config/vv.golden-ratio/config.toml \
+  emacs.d/evil-easymotion.el emacs.d/init.el emacs.d/sensible-defaults.el emacs.d/themes/molokai-theme.el; do
   store_link="$(readlink "$generation/home-files/.$path")"
   [[ -L "$store_link" ]]
   [[ "$(readlink "$store_link")" == "$DOTFILES_NIX_ROOT/$path" ]]
@@ -111,7 +114,8 @@ for file in config/fish/config.fish config/starship.toml tmux.conf asdfrc vimrc 
   aliases.local functions.local bash_profile bashrc gitignore jjconfig.toml sql-formatter.config.json default-npm-packages config/nvim/init.lua \
   ipython/profile_default/ipython_config.py ipython/profile_default/startup/00_pandas_options.py \
   pi/agent/AGENTS.md pi/agent/keybindings.json pi/agent/settings.json \
-  config/herdr/config.toml config/herdr/plugins/config/vv.golden-ratio/config.toml; do
+  config/herdr/config.toml config/herdr/plugins/config/vv.golden-ratio/config.toml \
+  emacs.d/evil-easymotion.el emacs.d/init.el emacs.d/sensible-defaults.el emacs.d/themes/molokai-theme.el; do
   mv "$DOTFILES_NIX_ROOT/$file" "$DOTFILES_NIX_ROOT/$file.saved"
   if $NIX eval --offline --impure --no-write-lock-file --raw \
     "path:$ROOT/nix#homeConfigurations.work-mac.activationPackage.drvPath" > "$TEST_DIR/output" 2>&1; then

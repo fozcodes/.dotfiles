@@ -65,6 +65,22 @@ in {
       message = "The Neovim utilities directory is missing.";
     }
     {
+      assertion = builtins.pathExists "${root}/emacs.d/evil-easymotion.el";
+      message = "The Emacs easymotion configuration file is missing.";
+    }
+    {
+      assertion = builtins.pathExists "${root}/emacs.d/init.el";
+      message = "The Emacs startup configuration file is missing.";
+    }
+    {
+      assertion = builtins.pathExists "${root}/emacs.d/sensible-defaults.el";
+      message = "The Emacs defaults configuration file is missing.";
+    }
+    {
+      assertion = builtins.pathExists "${root}/emacs.d/themes/molokai-theme.el";
+      message = "The Emacs theme file is missing.";
+    }
+    {
       assertion = builtins.pathExists "${root}/config/herdr/config.toml";
       message = "The Herdr configuration file is missing.";
     }
@@ -141,6 +157,10 @@ in {
     ".config/nvim/lua".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/lua";
     ".config/nvim/tests".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/tests";
     ".config/nvim/utils".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/utils";
+    ".emacs.d/evil-easymotion.el".source = config.lib.file.mkOutOfStoreSymlink "${root}/emacs.d/evil-easymotion.el";
+    ".emacs.d/init.el".source = config.lib.file.mkOutOfStoreSymlink "${root}/emacs.d/init.el";
+    ".emacs.d/sensible-defaults.el".source = config.lib.file.mkOutOfStoreSymlink "${root}/emacs.d/sensible-defaults.el";
+    ".emacs.d/themes/molokai-theme.el".source = config.lib.file.mkOutOfStoreSymlink "${root}/emacs.d/themes/molokai-theme.el";
     ".config/herdr/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/herdr/config.toml";
     ".config/herdr/plugins/config/vv.golden-ratio/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/herdr/plugins/config/vv.golden-ratio/config.toml";
     ".config/herdr/vendor".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/herdr/vendor";
