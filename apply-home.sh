@@ -21,7 +21,7 @@ if ! command -v home-manager >/dev/null 2>&1 && [[ -x "$HOME/.nix-profile/bin/ho
   export PATH
 fi
 
-for path in .config/fish/conf.d .config/fish/config.fish .config/ghostty .config/alacritty .config/kitty .config/leaf .config/rex .config/ssh .config/nvim/init.lua .config/nvim/lua .config/nvim/tests .config/nvim/utils .config/herdr/config.toml .config/herdr/plugins/config/vv.golden-ratio/config.toml .config/herdr/vendor .emacs.d/evil-easymotion.el .emacs.d/init.el .emacs.d/sensible-defaults.el .emacs.d/themes/molokai-theme.el .pi/agent/AGENTS.md .pi/agent/keybindings.json .pi/agent/settings.json .ipython/profile_default/ipython_config.py .ipython/profile_default/startup/00_pandas_options.py .config/starship.toml .tmux.conf .asdfrc .vimrc .gitconfig .gitconfig.private \
+for path in .config/fish/conf.d .config/fish/config.fish .config/ghostty .config/alacritty .config/kitty .config/leaf .config/rex .config/ssh .config/nvim/init.lua .config/nvim/lua .config/nvim/tests .config/nvim/utils .config/herdr/config.toml .config/herdr/plugins/config/vv.golden-ratio/config.toml .config/herdr/vendor .emacs.d/evil-easymotion.el .emacs.d/init.el .emacs.d/sensible-defaults.el .emacs.d/themes/molokai-theme.el .claude/CLAUDE.md .claude/claude-instructions.md .pi/agent/AGENTS.md .pi/agent/keybindings.json .pi/agent/settings.json .ipython/profile_default/ipython_config.py .ipython/profile_default/startup/00_pandas_options.py .config/starship.toml .tmux.conf .asdfrc .vimrc .gitconfig .gitconfig.private \
   .aliases.local .functions.local .bash_profile .bashrc .gitignore .jjconfig.toml .sql-formatter.config.json .default-npm-packages; do
   target="$HOME/$path"
   if [[ -e "$target" || -L "$target" ]]; then

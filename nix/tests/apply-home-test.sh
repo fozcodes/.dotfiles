@@ -5,7 +5,7 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 TEST_DIR="$(mktemp -d)"
 trap 'rm -rf "$TEST_DIR"' EXIT
 export HOME="$TEST_DIR/home" TEST_DIR
-mkdir -p "$HOME/.config/fish" "$HOME/.config/nvim" "$HOME/.ipython/profile_default/startup" "$HOME/.pi/agent" "$HOME/.config/herdr/plugins/config/vv.golden-ratio" "$HOME/.emacs.d/themes" "$TEST_DIR/bin"
+mkdir -p "$HOME/.config/fish" "$HOME/.config/nvim" "$HOME/.ipython/profile_default/startup" "$HOME/.pi/agent" "$HOME/.config/herdr/plugins/config/vv.golden-ratio" "$HOME/.emacs.d/themes" "$HOME/.claude" "$TEST_DIR/bin"
 export PATH="$TEST_DIR/bin:/usr/bin:/bin"
 
 cat > "$TEST_DIR/bin/home-manager" <<'MOCK'
@@ -67,7 +67,8 @@ for path in .config/fish/config.fish .config/nvim/init.lua .config/starship.toml
   .ipython/profile_default/ipython_config.py .ipython/profile_default/startup/00_pandas_options.py \
   .pi/agent/AGENTS.md .pi/agent/keybindings.json .pi/agent/settings.json \
   .config/herdr/config.toml .config/herdr/plugins/config/vv.golden-ratio/config.toml .config/herdr/vendor \
-  .emacs.d/evil-easymotion.el .emacs.d/init.el .emacs.d/sensible-defaults.el .emacs.d/themes/molokai-theme.el; do
+  .emacs.d/evil-easymotion.el .emacs.d/init.el .emacs.d/sensible-defaults.el .emacs.d/themes/molokai-theme.el \
+  .claude/CLAUDE.md .claude/claude-instructions.md; do
   if [[ "$path" == .config/herdr/vendor ]]; then mkdir "$HOME/$path"; else touch "$HOME/$path"; fi
   if bash "$ROOT/apply-home.sh" work-mac > "$TEST_DIR/output" 2>&1; then
     printf 'An existing %s file must block activation.\n' "$path" >&2
@@ -91,7 +92,8 @@ for path in .config/fish/config.fish .config/nvim/init.lua .config/starship.toml
   .ipython/profile_default/ipython_config.py .ipython/profile_default/startup/00_pandas_options.py \
   .pi/agent/AGENTS.md .pi/agent/keybindings.json .pi/agent/settings.json \
   .config/herdr/config.toml .config/herdr/plugins/config/vv.golden-ratio/config.toml .config/herdr/vendor \
-  .emacs.d/evil-easymotion.el .emacs.d/init.el .emacs.d/sensible-defaults.el .emacs.d/themes/molokai-theme.el; do
+  .emacs.d/evil-easymotion.el .emacs.d/init.el .emacs.d/sensible-defaults.el .emacs.d/themes/molokai-theme.el \
+  .claude/CLAUDE.md .claude/claude-instructions.md; do
   ln -s "/nix/store/example-home-manager-files/$path" "$HOME/$path"
 done
 bash "$ROOT/apply-home.sh" work-mac
