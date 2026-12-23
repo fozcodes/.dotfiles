@@ -1,4 +1,4 @@
-{ config, root, username, home, required, ... }:
+{ config, pkgs, root, username, home, required, ... }:
 
 let
   standaloneFiles = [
@@ -148,6 +148,7 @@ in {
   home.username = required "USER" username;
   home.homeDirectory = required "HOME" home;
   home.stateVersion = "25.11";
+  home.packages = with pkgs; [ pwgen ];
   programs.home-manager.enable = true;
   home.file = (builtins.listToAttrs (map (name: {
     name = ".${name}";
