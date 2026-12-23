@@ -1,13 +1,21 @@
 tap "anomalyco/tap", "https://github.com/anomalyco/homebrew-tap.git"
-tap "goles/battery", "https://github.com/Goles/homebrew-battery"
+tap "databricks/tap"
+tap "deepanshumishraa/tap"
+tap "derailed/k9s"
+tap "goles/battery"
 tap "heroku/brew"
 tap "homebrew/bundle"
+tap "homebrew/core"
 tap "homebrew/services"
+tap "leohenon/tap"
 tap "manojkarthick/tap"
-tap "slp/krunkit", trusted: true
+tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
+tap "tobi/try", "https://github.com/tobi/try"
 tap "universal-ctags/universal-ctags"
 # C/C++ resolver library and DNS resolver utilities
 brew "adns"
+# Cryptographic recipes and primitives for Python
+brew "cryptography"
 # NaCl networking and cryptography library
 brew "libsodium"
 # C library SSHv1/SSHv2 client and server protocols
@@ -22,26 +30,20 @@ brew "xz"
 brew "tree"
 # Automate deployment, configuration, and upgrading
 brew "ansible"
-# Generic-purpose lossless compression algorithm by Google
-brew "brotli"
-# Library and utilities for processing GIFs
-brew "giflib"
-# Library of 2D and 3D vector, matrix, and math operations
-brew "imath"
-# Library for manipulating PNG images
-brew "libpng"
-# TIFF library and utilities
-brew "libtiff"
-# Color management engine supporting ICC profiles
-brew "little-cms2"
-# High dynamic-range image file format
-brew "openexr"
-# Image format providing lossless and lossy compression for web images
-brew "webp"
 # Codec library for encoding and decoding AV1 video streams
 brew "aom"
 # Get stuff done with container-native workflows for Kubernetes
 brew "argo"
+# Library for manipulating PNG images
+brew "libpng"
+# C string library for manipulating Unicode strings
+brew "libunistring"
+# GNU internationalization (i18n) and localization (l10n) library
+brew "gettext"
+# Perl compatible regular expressions library with a new API
+brew "pcre2"
+# Distributed revision control system
+brew "git"
 # Extendable version manager with support for Ruby, Node.js, Erlang & more
 brew "asdf"
 # MPEG-4 command-line tool
@@ -56,10 +58,6 @@ brew "aws-elasticbeanstalk"
 brew "aws-iam-authenticator"
 # Official Amazon AWS command-line interface
 brew "awscli"
-# C string library for manipulating Unicode strings
-brew "libunistring"
-# GNU internationalization (i18n) and localization (l10n) library
-brew "gettext"
 # Text-based UI library
 brew "ncurses"
 # Programmable completion for Bash 3.2
@@ -70,18 +68,22 @@ brew "oniguruma"
 brew "bat"
 # Garbage collector for C and C++
 brew "bdw-gc"
+# Memory upgrade for your coding agent
+brew "beads"
 # High performance key/value database
 brew "berkeley-db"
 # Get/set bluetooth power and discoverable state
 brew "blueutil"
+# Generic-purpose lossless compression algorithm by Google
+brew "brotli"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
+brew "btop"
 # Asynchronous DNS library
 brew "c-ares"
 # Software library to render fonts
 brew "freetype"
 # XML-based font configuration API for X Windows
 brew "fontconfig"
-# Perl compatible regular expressions library with a new API
-brew "pcre2"
 # Core application library for C
 brew "glib"
 # X.Org: Protocol Headers
@@ -122,8 +124,6 @@ brew "direnv"
 brew "docbook"
 # XML vocabulary to create presentation-neutral documents
 brew "docbook-xsl"
-# General purpose Language Server
-brew "efm-langserver"
 # Command-line tool to interact with exercism.io
 brew "exercism"
 # Simple, fast and user-friendly alternative to find
@@ -136,6 +136,8 @@ brew "flac"
 brew "frei0r"
 # Implementation of the Unicode BiDi algorithm
 brew "fribidi"
+# Library and utilities for processing GIFs
+brew "giflib"
 # GNU multiple precision arithmetic library
 brew "gmp"
 # Asynchronous event library
@@ -156,6 +158,18 @@ brew "gnutls"
 brew "graphite2"
 # OpenType text shaping engine
 brew "harfbuzz"
+# Library of 2D and 3D vector, matrix, and math operations
+brew "imath"
+# TIFF library and utilities
+brew "libtiff"
+# Image format providing lossless and lossy compression for web images
+brew "webp"
+# Color management engine supporting ICC profiles
+brew "little-cms2"
+# High dynamic-range image file format
+brew "openexr"
+# New file format for still image compression
+brew "jpeg-xl"
 # High quality MPEG Audio Layer III (MP3) encoder
 brew "lame"
 # Library for JPEG-2000 image manipulation
@@ -226,6 +240,8 @@ brew "fop"
 brew "fzf"
 # GNU compiler collection
 brew "gcc"
+# Library for encoding and decoding .avif files
+brew "libavif"
 # Graphics library to dynamically manipulate images
 brew "gd"
 # GNU database manager
@@ -236,8 +252,6 @@ brew "gdk-pixbuf"
 brew "gh"
 # Interpreter for PostScript and PDF
 brew "ghostscript"
-# Distributed revision control system
-brew "git"
 # Quickly rewrite git repository history
 brew "git-filter-repo"
 # Command-line option parsing utility
@@ -296,6 +310,8 @@ brew "shared-mime-info"
 brew "libheif"
 # C/C++ seam carving library
 brew "liblqr"
+# Library for reading RAW files from digital photo cameras
+brew "libraw"
 # C library for reading, creating, and modifying zip archives
 brew "libzip"
 # Tools and libraries to manipulate images in select formats
@@ -310,10 +326,10 @@ brew "jpeg"
 brew "jq"
 # Multi-platform support library with a focus on asynchronous I/O
 brew "libuv"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
 # Interactive environments for writing and running code
 brew "jupyterlab"
+# Kubernetes command-line interface
+brew "kubernetes-cli"
 # Kubernetes controller and tool for one-way encrypted Secrets
 brew "kubeseal"
 # Build tool for Clojure
@@ -322,8 +338,6 @@ brew "leiningen"
 brew "less"
 # Asynchronous event library
 brew "libev"
-# Portable Foreign Function Interface library
-brew "libffi"
 # C library for creating IP packets
 brew "libnet"
 # X.Org: pthread-stubs.pc
@@ -368,10 +382,8 @@ brew "neovim"
 brew "nghttp2"
 # Small build system for use with gyp or CMake
 brew "ninja"
-# Libraries for security-enabled client and server applications
-brew "nss"
-# Create, run, and share large language models (LLMs)
-brew "ollama", link: false
+# Modern shell for the GitHub era
+brew "nushell"
 # Optimized BLAS library
 brew "openblas"
 # Tokencode generator compatible with RSA SecurID 128-bit (AES)
@@ -390,12 +402,14 @@ brew "pcre"
 brew "peco"
 # Highly capable, feature-rich programming language
 brew "perl"
-# Tool for managing OCI containers and pods
-brew "podman"
-# Object-relational database system
-brew "postgresql@14"
+# CLI for Playwright: record/generate code, inspect selectors, take screenshots
+brew "playwright-cli"
+# Alternative to docker-compose using podman
+brew "podman-compose"
 # Object-relational database system
 brew "postgresql@16"
+# Password generator
+brew "pwgen"
 # RC file (dotfile) management
 brew "rcm"
 # Reattach process (e.g., tmux) to background
@@ -414,6 +428,8 @@ brew "serverless"
 brew "siege"
 # Monitors sleep, wakeup, and idleness of a Mac
 brew "sleepwatcher", restart_service: :changed
+# CLI for snowflake
+brew "snowflake-cli"
 # Sparklines for the shell
 brew "spark"
 # Cross-shell prompt for astronauts
@@ -438,10 +454,14 @@ brew "tmate"
 brew "tmux"
 # Plugin manager for tmux
 brew "tpm"
+# Parser generator tool
+brew "tree-sitter-cli"
 # ODBC 3 connectivity for UNIX
 brew "unixodbc"
 # Vi 'workalike' with many additional features
 brew "vim"
+# Convert HTML to PDF
+brew "weasyprint"
 # Internet file retriever
 brew "wget"
 # Cross-platform C++ GUI toolkit
@@ -454,22 +474,16 @@ brew "xmlto"
 brew "xsv"
 # JavaScript package manager
 brew "yarn"
-# A CLI tool to start Linux KVM or macOS Hypervisor framework virtual machines using the libkrun platform.
-brew "slp/krunkit/krunkit"
+# Command-line interface for the Databricks platform
+brew "databricks/tap/databricks", trusted: true
+# Read PDFs, markdown files and web articles in the terminal, and review diffs
+brew "deepanshumishraa/tap/leaf", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
-# Sound and music editor
-cask "ableton-live-lite"
 # View, print, and comment on PDF documents
 cask "adobe-acrobat-reader"
-# GPU-accelerated terminal emulator
-cask "alacritty"
-# App for managing battery charging. (Also installs a CLI on first use.)
-cask "battery"
-# Server for forwarding iMessages
-cask "bluebubbles"
 # Web browser focusing on privacy
 cask "brave-browser"
 # Video editing and image design platform
@@ -480,31 +494,27 @@ cask "chatgpt"
 cask "chromedriver"
 # Anthropic's official Claude AI desktop app
 cask "claude"
-# Terminal-based AI coding assistant
-cask "claude-code"
 cask "controlplane"
 # API documentation browser and code snippet manager
 cask "dash"
+# Fast, native, multi-engine database client
+cask "shayanabbas1/dbdelve/dbdelve", trusted: true
 # Voice and text chat software
 cask "discord"
-# GNU Emacs text editor
-cask "emacs-app"
 # Calendar software
 cask "fantastical"
 # Web browser
 cask "firefox"
+# Icon font for programming languages, tools and technology logos
 cask "font-devicons"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Narrow monospaced coding typeface with configurable character shapes
 cask "font-iosevka"
+# Iosevka Term patched with Nerd Fonts developer icons
 cask "font-iosevka-term-nerd-font"
-# Customer communication platform
-cask "front"
-# Set of tools to manage resources and applications hosted on Google Cloud
-cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# 2D and 3D game engine
-cask "godot"
 # Web browser
 cask "google-chrome"
 cask "graphiql"
@@ -517,20 +527,14 @@ cask "keybase"
 # Open-source keystroke visualiser
 cask "keycastr"
 cask "kindle"
-# GPU-based terminal emulator
-cask "kitty"
-# Noise cancelling application
-cask "krisp"
 # Kubernetes IDE
 cask "lens"
-# Free cross-platform office suite, fresh version
-cask "libreoffice"
 # Animated screen capture application
 cask "licecap"
-# Code notebooks for Elixir developers
-cask "livebook"
 # Provides access to camera controls
 cask "logitech-camera-settings"
+# Adaptive brightness for external displays
+cask "lunar"
 # Open-source Markdown editor
 cask "macdown"
 cask "mic-drop"
@@ -542,8 +546,8 @@ cask "microsoft-outlook"
 cask "microsoft-teams"
 # Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
-# Open-source software for live streaming and screen recording
-cask "obs"
+# Knowledge base that works on top of a local folder of plain text Markdown files
+cask "obsidian"
 # Get up and running with large language models locally
 cask "ollama-app"
 # Local-first, agent-native design tool
@@ -560,8 +564,6 @@ cask "postman"
 cask "protonvpn"
 # HTTP client that helps testing and describing APIs
 cask "rapidapi"
-# Podcast and video recorder
-cask "riverside-studio"
 # Tool for sending personal documents to Kindles from Macs
 cask "send-to-kindle"
 cask "sequel-pro"
@@ -569,54 +571,37 @@ cask "sequel-pro"
 cask "session-manager-plugin"
 # Instant messaging application focusing on security
 cask "signal"
-# Digital design and prototyping platform
-cask "sketch"
 # Team communication and collaboration software
 cask "slack"
 # Command-line client for connecting to Snowflake
 cask "snowflake-snowsql"
 # Music streaming service
 cask "spotify"
-# Database management tool
-cask "sqlpro-studio"
 # Video game digital distribution service
 cask "steam"
-# Break time reminder app
-cask "stretchly"
 # Text editor for code, markup and prose
 cask "sublime-text"
 # Native GUI tool for relational databases
 cask "tableplus"
-# Mesh VPN based on WireGuard
-cask "tailscale-app"
-# Desktop client for TD Ameritrade trading platform
-cask "thinkorswim"
-# Charting and social-networking for investment traders
-cask "tradingview"
-# Development environment
-cask "vagrant"
 # Open-source code editor
 cask "visual-studio-code"
 # Multimedia player
 cask "vlc"
 # Native desktop client for WhatsApp
 cask "whatsapp"
-# Lossless audio decoder
-cask "xld"
 # Multiplayer code editor
 cask "zed"
 # Share, organise and collaborate on designs
 cask "zeplin"
-# Video communication and virtual meeting platform
-cask "zoom"
 cask "zsa-wally"
-mas "Bee DICOM Viewer", id: 1590273176
 mas "GarageBand", id: 682658836
 mas "iMovie", id: 408981434
+mas "Keynote", id: 409183694
 mas "Kindle", id: 302584613
 mas "Mic Drop", id: 1489816366
-mas "Prime Video", id: 545519333
+mas "Numbers", id: 409203825
+mas "Okta Verify", id: 490179405
+mas "Pages", id: 409201541
+mas "WhatsApp", id: 310633997
 mas "Xcode", id: 497799835
-npm "@fsouza/prettierd"
-npm "likec4"
-npm "pi-super"
+vscode "wizcloud.wiz-vscode"
