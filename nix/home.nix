@@ -65,6 +65,18 @@ in {
       message = "The Neovim utilities directory is missing.";
     }
     {
+      assertion = builtins.pathExists "${root}/config/herdr/config.toml";
+      message = "The Herdr configuration file is missing.";
+    }
+    {
+      assertion = builtins.pathExists "${root}/config/herdr/plugins/config/vv.golden-ratio/config.toml";
+      message = "The Herdr golden-ratio plugin configuration file is missing.";
+    }
+    {
+      assertion = builtins.pathExists "${root}/config/herdr/vendor";
+      message = "The Herdr vendor directory is missing.";
+    }
+    {
       assertion = builtins.pathExists "${root}/pi/agent/AGENTS.md";
       message = "The Pi instructions configuration file is missing.";
     }
@@ -129,6 +141,9 @@ in {
     ".config/nvim/lua".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/lua";
     ".config/nvim/tests".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/tests";
     ".config/nvim/utils".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/utils";
+    ".config/herdr/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/herdr/config.toml";
+    ".config/herdr/plugins/config/vv.golden-ratio/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/herdr/plugins/config/vv.golden-ratio/config.toml";
+    ".config/herdr/vendor".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/herdr/vendor";
     ".pi/agent/AGENTS.md".source = config.lib.file.mkOutOfStoreSymlink "${root}/pi/agent/AGENTS.md";
     ".pi/agent/keybindings.json".source = config.lib.file.mkOutOfStoreSymlink "${root}/pi/agent/keybindings.json";
     ".pi/agent/settings.json".source = config.lib.file.mkOutOfStoreSymlink "${root}/pi/agent/settings.json";
