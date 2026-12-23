@@ -65,6 +65,18 @@ in {
       message = "The Neovim utilities directory is missing.";
     }
     {
+      assertion = builtins.pathExists "${root}/pi/agent/AGENTS.md";
+      message = "The Pi instructions configuration file is missing.";
+    }
+    {
+      assertion = builtins.pathExists "${root}/pi/agent/keybindings.json";
+      message = "The Pi keybindings configuration file is missing.";
+    }
+    {
+      assertion = builtins.pathExists "${root}/pi/agent/settings.json";
+      message = "The Pi settings configuration file is missing.";
+    }
+    {
       assertion = builtins.pathExists "${root}/ipython/profile_default/ipython_config.py";
       message = "The IPython configuration file is missing.";
     }
@@ -117,6 +129,9 @@ in {
     ".config/nvim/lua".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/lua";
     ".config/nvim/tests".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/tests";
     ".config/nvim/utils".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/nvim/utils";
+    ".pi/agent/AGENTS.md".source = config.lib.file.mkOutOfStoreSymlink "${root}/pi/agent/AGENTS.md";
+    ".pi/agent/keybindings.json".source = config.lib.file.mkOutOfStoreSymlink "${root}/pi/agent/keybindings.json";
+    ".pi/agent/settings.json".source = config.lib.file.mkOutOfStoreSymlink "${root}/pi/agent/settings.json";
     ".ipython/profile_default/ipython_config.py".source = config.lib.file.mkOutOfStoreSymlink "${root}/ipython/profile_default/ipython_config.py";
     ".ipython/profile_default/startup/00_pandas_options.py".source = config.lib.file.mkOutOfStoreSymlink "${root}/ipython/profile_default/startup/00_pandas_options.py";
     ".config/starship.toml".source = config.lib.file.mkOutOfStoreSymlink "${root}/config/starship.toml";
