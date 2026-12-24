@@ -63,7 +63,7 @@ for directory in lua tests utils; do
 done
 
 for path in .config/fish/config.fish .config/nvim/init.lua .config/starship.toml .tmux.conf .asdfrc .vimrc .gitconfig .gitconfig.private \
-  .aliases.local .functions.local .bash_profile .bashrc .gitignore .jjconfig.toml .sql-formatter.config.json .default-npm-packages \
+  .bash_profile .bashrc .gitignore .jjconfig.toml .sql-formatter.config.json .default-npm-packages \
   .ipython/profile_default/ipython_config.py .ipython/profile_default/startup/00_pandas_options.py \
   .pi/agent/AGENTS.md .pi/agent/keybindings.json .pi/agent/settings.json \
   .config/herdr/config.toml .config/herdr/plugins/config/vv.golden-ratio/config.toml .config/herdr/vendor \
@@ -88,7 +88,7 @@ for app in alacritty kitty leaf rex ssh; do
   ln -s "/nix/store/example-home-manager-files/.config/$app" "$HOME/.config/$app"
 done
 for path in .config/fish/config.fish .config/nvim/init.lua .config/starship.toml .tmux.conf .asdfrc .vimrc .gitconfig .gitconfig.private \
-  .aliases.local .functions.local .bash_profile .bashrc .gitignore .jjconfig.toml .sql-formatter.config.json .default-npm-packages \
+  .bash_profile .bashrc .gitignore .jjconfig.toml .sql-formatter.config.json .default-npm-packages \
   .ipython/profile_default/ipython_config.py .ipython/profile_default/startup/00_pandas_options.py \
   .pi/agent/AGENTS.md .pi/agent/keybindings.json .pi/agent/settings.json \
   .config/herdr/config.toml .config/herdr/plugins/config/vv.golden-ratio/config.toml .config/herdr/vendor \
@@ -96,7 +96,11 @@ for path in .config/fish/config.fish .config/nvim/init.lua .config/starship.toml
   .claude/CLAUDE.md .claude/claude-instructions.md; do
   ln -s "/nix/store/example-home-manager-files/$path" "$HOME/$path"
 done
+printf 'local aliases\n' > "$HOME/.aliases.local"
+printf 'local functions\n' > "$HOME/.functions.local"
 bash "$ROOT/apply-home.sh" work-mac
+[[ "$(< "$HOME/.aliases.local")" == 'local aliases' ]]
+[[ "$(< "$HOME/.functions.local")" == 'local functions' ]]
 [[ "$(< "$TEST_DIR/root")" == "$ROOT" ]]
 grep -Fxq "path:$ROOT/nix#work-mac" "$TEST_DIR/arguments"
 grep -Fxq -- '--impure' "$TEST_DIR/arguments"

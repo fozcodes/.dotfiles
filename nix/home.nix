@@ -2,8 +2,6 @@
 
 let
   standaloneFiles = [
-    "aliases.local"
-    "functions.local"
     "bash_profile"
     "bashrc"
     "gitignore"
