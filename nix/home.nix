@@ -179,6 +179,14 @@ in {
       assertion = builtins.pathExists "${root}/gitconfig.private";
       message = "The private Git configuration file is missing.";
     }
+    {
+      assertion = builtins.pathExists "${root}/docker/config.json";
+      message = "The Docker configuration file is missing.";
+    }
+    {
+      assertion = builtins.pathExists "${root}/Library/LaunchAgents/com.ian.fosbery.rex-golden-ratio.plist";
+      message = "The Rex LaunchAgent file is missing.";
+    }
   ];
   home.username = required "USER" username;
   home.homeDirectory = required "HOME" home;
@@ -221,6 +229,8 @@ in {
     ".vimrc".source = config.lib.file.mkOutOfStoreSymlink "${root}/vimrc";
     ".gitconfig".source = config.lib.file.mkOutOfStoreSymlink "${root}/gitconfig";
     ".gitconfig.private".source = config.lib.file.mkOutOfStoreSymlink "${root}/gitconfig.private";
+    ".docker/config.json".source = config.lib.file.mkOutOfStoreSymlink "${root}/docker/config.json";
+    "Library/LaunchAgents/com.ian.fosbery.rex-golden-ratio.plist".source = config.lib.file.mkOutOfStoreSymlink "${root}/Library/LaunchAgents/com.ian.fosbery.rex-golden-ratio.plist";
   } // builtins.listToAttrs (map (name: {
     name = ".pi/agent/${name}";
     value.source = config.lib.file.mkOutOfStoreSymlink "${root}/pi/agent/${name}";

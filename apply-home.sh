@@ -22,6 +22,7 @@ if ! command -v home-manager >/dev/null 2>&1 && [[ -x "$HOME/.nix-profile/bin/ho
 fi
 
 managed_paths=(
+  .docker/config.json Library/LaunchAgents/com.ian.fosbery.rex-golden-ratio.plist
   .config/fish/conf.d .config/fish/config.fish .config/ghostty .config/alacritty .config/kitty .config/leaf .config/rex .config/ssh
   .config/nvim/init.lua .config/nvim/lua .config/nvim/tests .config/nvim/utils
   .config/herdr/config.toml .config/herdr/plugins/config/vv.golden-ratio/config.toml .config/herdr/vendor
