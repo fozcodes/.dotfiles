@@ -11,11 +11,46 @@ let
     "default-npm-packages"
     "save_notes.fish"
   ];
+  piFiles = [
+    "mcp.json"
+    "skill-publishers.json"
+    "themes/opencode-shade.json"
+    "extensions/btw.ts"
+    "extensions/comment.ts"
+    "extensions/git-main-guard/index.ts"
+    "extensions/git-main-guard/logic.ts"
+    "extensions/herdr-agent-state.ts"
+    "extensions/history-yank.ts"
+    "extensions/jira/README.md"
+    "extensions/jira/index.ts"
+    "extensions/jira/jira.ts"
+    "extensions/model-profile.ts"
+    "extensions/shaded-input.ts"
+    "extensions/slash-anywhere.ts"
+    "extensions/split.ts"
+    "extensions/toggle-extensions.ts"
+    "extensions/toggle-extensions/details.ts"
+    "extensions/toggle-extensions/package-config.ts"
+    "extensions/toggle-extensions/subagents-template.ts"
+    "extensions/toggle-skills.ts"
+    "extensions/toggle-skills/display.ts"
+    "extensions/toggle-skills/frontmatter.ts"
+    "extensions/toggle-skills/provenance.ts"
+    "extensions/usage-dashboard/LICENSE"
+    "extensions/usage-dashboard/data.ts"
+    "extensions/usage-dashboard/export.ts"
+    "extensions/usage-dashboard/graph.ts"
+    "extensions/usage-dashboard/index.ts"
+    "extensions/user-message-border.ts"
+  ];
 in {
   assertions = (map (name: {
     assertion = builtins.pathExists "${root}/${name}";
     message = "The ${name} configuration file is missing.";
-  }) standaloneFiles) ++ [
+  }) standaloneFiles) ++ (map (name: {
+    assertion = builtins.pathExists "${root}/pi/agent/${name}";
+    message = "The Pi file ${name} is missing.";
+  }) piFiles) ++ [
     {
       assertion = builtins.pathExists "${root}/config/fish/conf.d";
       message = "The Fish configuration directory is missing.";
@@ -186,5 +221,8 @@ in {
     ".vimrc".source = config.lib.file.mkOutOfStoreSymlink "${root}/vimrc";
     ".gitconfig".source = config.lib.file.mkOutOfStoreSymlink "${root}/gitconfig";
     ".gitconfig.private".source = config.lib.file.mkOutOfStoreSymlink "${root}/gitconfig.private";
-  };
+  } // builtins.listToAttrs (map (name: {
+    name = ".pi/agent/${name}";
+    value.source = config.lib.file.mkOutOfStoreSymlink "${root}/pi/agent/${name}";
+  }) piFiles);
 }

@@ -8,6 +8,24 @@ export HOME="$TEST_DIR/home" TEST_DIR
 mkdir -p "$HOME/.config/fish" "$HOME/.config/nvim" "$HOME/.ipython/profile_default/startup" "$HOME/.pi/agent" "$HOME/.config/herdr/plugins/config/vv.golden-ratio" "$HOME/.emacs.d/themes" "$HOME/.claude" "$TEST_DIR/bin"
 export PATH="$TEST_DIR/bin:/usr/bin:/bin"
 
+PI_FILES=(
+  .pi/agent/mcp.json .pi/agent/skill-publishers.json .pi/agent/themes/opencode-shade.json
+  .pi/agent/extensions/btw.ts .pi/agent/extensions/comment.ts
+  .pi/agent/extensions/git-main-guard/index.ts .pi/agent/extensions/git-main-guard/logic.ts
+  .pi/agent/extensions/herdr-agent-state.ts .pi/agent/extensions/history-yank.ts
+  .pi/agent/extensions/jira/README.md .pi/agent/extensions/jira/index.ts .pi/agent/extensions/jira/jira.ts
+  .pi/agent/extensions/model-profile.ts .pi/agent/extensions/shaded-input.ts .pi/agent/extensions/slash-anywhere.ts .pi/agent/extensions/split.ts
+  .pi/agent/extensions/toggle-extensions.ts .pi/agent/extensions/toggle-extensions/details.ts
+  .pi/agent/extensions/toggle-extensions/package-config.ts
+  .pi/agent/extensions/toggle-extensions/subagents-template.ts
+  .pi/agent/extensions/toggle-skills.ts .pi/agent/extensions/toggle-skills/display.ts
+  .pi/agent/extensions/toggle-skills/frontmatter.ts
+  .pi/agent/extensions/toggle-skills/provenance.ts
+  .pi/agent/extensions/usage-dashboard/LICENSE .pi/agent/extensions/usage-dashboard/data.ts .pi/agent/extensions/usage-dashboard/export.ts
+  .pi/agent/extensions/usage-dashboard/graph.ts .pi/agent/extensions/usage-dashboard/index.ts
+  .pi/agent/extensions/user-message-border.ts
+)
+
 cat > "$TEST_DIR/bin/home-manager" <<'MOCK'
 #!/bin/sh
 printf '%s\n' "$@" > "$TEST_DIR/arguments"
@@ -78,6 +96,17 @@ for path in .config/fish/config.fish .config/nvim/init.lua .config/starship.toml
   grep -q 'not managed by Home Manager' "$TEST_DIR/output"
   if [[ "$path" == .config/herdr/vendor ]]; then rmdir "$HOME/$path"; else rm "$HOME/$path"; fi
 done
+for path in "${PI_FILES[@]}"; do
+  mkdir -p "$(dirname "$HOME/$path")"
+  touch "$HOME/$path"
+  if bash "$ROOT/apply-home.sh" work-mac > "$TEST_DIR/output" 2>&1; then
+    printf 'An existing %s file must block activation.\n' "$path" >&2
+    exit 1
+  fi
+  [[ ! -e "$TEST_DIR/arguments" ]]
+  grep -q 'not managed by Home Manager' "$TEST_DIR/output"
+  rm "$HOME/$path"
+done
 
 ln -s /nix/store/example-home-manager-files/.config/fish/conf.d "$HOME/.config/fish/conf.d"
 ln -s /nix/store/example-home-manager-files/.config/ghostty "$HOME/.config/ghostty"
@@ -94,6 +123,10 @@ for path in .config/fish/config.fish .config/nvim/init.lua .config/starship.toml
   .config/herdr/config.toml .config/herdr/plugins/config/vv.golden-ratio/config.toml .config/herdr/vendor \
   .emacs.d/evil-easymotion.el .emacs.d/init.el .emacs.d/sensible-defaults.el .emacs.d/themes/molokai-theme.el \
   .claude/CLAUDE.md .claude/claude-instructions.md; do
+  ln -s "/nix/store/example-home-manager-files/$path" "$HOME/$path"
+done
+for path in "${PI_FILES[@]}"; do
+  mkdir -p "$(dirname "$HOME/$path")"
   ln -s "/nix/store/example-home-manager-files/$path" "$HOME/$path"
 done
 printf 'local aliases\n' > "$HOME/.aliases.local"
