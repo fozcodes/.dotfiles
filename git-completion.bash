@@ -399,7 +399,6 @@ __git_refs2 ()
     echo "$i:$i"
   done
 }
-
 # __git_refs_remotes requires 1 argument (to pass to ls-remote)
 __git_refs_remotes ()
 {
