@@ -4,10 +4,12 @@ let
   standaloneFiles = [
     "bash_profile"
     "bashrc"
+    "git-completion.bash"
     "gitignore"
     "jjconfig.toml"
     "sql-formatter.config.json"
     "default-npm-packages"
+    "save_notes.fish"
   ];
 in {
   assertions = (map (name: {
