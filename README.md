@@ -1,8 +1,9 @@
 ## Meez dotfiles
 
-Managed using [rcrc](http://thoughtbot.github.io/rcm)
+Home Manager manages most files. See [nix/README.md](nix/README.md).
 
-Be sure to set the `RCRC` env var to point to the `.rcrc` file in this dir.
+[rcm](http://thoughtbot.github.io/rcm) manages the few links that `.rcrc`
+includes. Set the `RCRC` env var to point to the `.rcrc` file in this dir.
 
 - needs to be full path. you can't use `~`
 

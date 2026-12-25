@@ -1,6 +1,6 @@
 # Dotfiles
 
-This repository is the managed source for a personal computing environment. Its language distinguishes live configuration, private state, platform branches, and the programs that consume configuration.
+This repository is the managed source for a personal computing environment. Its language distinguishes live configuration, private state, computer settings, and the programs that consume configuration.
 
 ## Configuration
 
@@ -9,7 +9,7 @@ Tracked configuration deployed to a home path by rcm or Home Manager. rcm uses l
 _Avoid_: copied configuration, deployed copy
 
 **Deployment reconciliation**:
-The rcm operation that creates or removes managed links after the managed file set changes.
+The Home Manager or rcm operation that creates or removes managed links after the managed file set changes.
 _Avoid_: ordinary edit, configuration reload
 
 **Repository-only documentation**:
@@ -22,9 +22,17 @@ _Avoid_: repository owner, file owner
 
 ## Portability and boundaries
 
-**Platform branch**:
-A branch whose configuration targets one operating-system environment. macOS and Linux use separate platform branches.
-_Avoid_: universal configuration
+**Machine settings**:
+The role and features of the computer that holds this clone, in the ignored `machine.toml` file. The repository does not name real computers.
+_Avoid_: machine table, host list, platform branch
+
+**Role**:
+Whether a computer is for work or personal use.
+_Avoid_: profile, environment
+
+**Feature**:
+An optional module that a computer turns on in its machine settings.
+_Avoid_: flag, plugin
 
 **Private local state**:
 Credentials, personal machine paths, and runtime or user-specific data that stays outside tracked configuration.

@@ -4,9 +4,11 @@ This file governs changes in this repository. It does not govern separately depl
 
 ## Configuration model
 
-- rcm-managed configuration is live through symlinks. The tracked source and its existing deployed path name the same configuration.
-- Run `rcup` only after adding or removing a managed file, and only with user approval.
-- Treat the current branch as the platform contract. macOS and Linux use separate branches.
+- Managed configuration is live through symlinks. The tracked source and its deployed path name the same configuration.
+- Home Manager owns the links. List each managed path once, in the `nix/home/` module for its topic. rcm keeps only the links that `.rcrc` includes.
+- Run `./apply-home.sh` only after adding or removing a managed file, and only with user approval. `./apply-home.sh --check` builds and finds conflicts without applying.
+- One branch serves every computer. Put macOS-only configuration in `nix/home/darwin/`.
+- This repository is public. Never name a real computer in it. Settings for one computer go in the ignored `machine.toml`.
 - Derive paths from `$HOME`, the active tool, or runtime discovery. Never commit credentials or personal machine paths.
 - Report existing path or secret violations when encountered. Leave unrelated cleanup for a separate request.
 

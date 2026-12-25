@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Evaluates each generic configuration and checks how links and machine.toml
+# behave. Builds nothing and activates nothing.
+set -euo pipefail
+
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+TEST_DIR="$(cd -- "$(mktemp -d)" && pwd -P)"
+trap 'rm -rf "$TEST_DIR"' EXIT
+export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG
+}extra-experimental-features = nix-command flakes"
+PATH="$PATH:/nix/var/nix/profiles/default/bin"
+export DOTFILES_NIX_ROOT="$TEST_DIR/dotfiles" USER=example
+
+fail() { printf '%s\n' "$1" >&2; exit 1; }
+evaluate() {
+  nix eval --impure --no-write-lock-file "path:$ROOT/nix#homeConfigurations.$1" "${@:2}"
+}
+expect_failure() {
+  local expected="$1"; shift
+  if evaluate "$@" > "$TEST_DIR/output" 2>&1; then fail "Must fail: $expected"; fi
+  grep -Fq -- "$expected" "$TEST_DIR/output" || { cat "$TEST_DIR/output" >&2; fail "Missing message: $expected"; }
+}
+managed_paths() {
+  evaluate "$1" --json --apply 'c: { inherit (c.config.dotfiles) live private; }' | tr -d '[]{}"' | tr ',' '\n' | sed 's/^live://; s/^private://' | sed '/^$/d'
+}
+
+# Use the committed files only, as in a new clone. Private files are absent.
+mkdir "$DOTFILES_NIX_ROOT"
+git -C "$ROOT" ls-files -z | (cd "$ROOT" && xargs -0 tar -cf - ) | tar -xf - -C "$DOTFILES_NIX_ROOT"
+
+for configuration in darwin-work darwin-personal linux-work linux-personal; do
+  evaluate "$configuration" --raw --apply 'c: c.activationPackage.drvPath' > /dev/null 2> "$TEST_DIR/output" \
+    || { cat "$TEST_DIR/output" >&2; fail "$configuration does not evaluate."; }
+  grep -Fq 'private file gitconfig.private is missing' "$TEST_DIR/output" || fail 'A missing private file must give a warning.'
+  duplicates="$(managed_paths "$configuration" 2>/dev/null | sort | uniq -d)"
+  [[ -z "$duplicates" ]] || fail "Paths listed more than once: $duplicates"
+done
+if managed_paths linux-personal 2>/dev/null | grep -q '^Library/'; then fail 'Linux must not link Library/ paths.'; fi
+managed_paths darwin-personal 2>/dev/null | grep -q '^Library/' || fail 'macOS must link the LaunchAgent.'
+
+mv "$DOTFILES_NIX_ROOT/tmux.conf" "$TEST_DIR/"
+expect_failure 'managed path tmux.conf is missing' darwin-work --raw --apply 'c: c.activationPackage.drvPath'
+mv "$TEST_DIR/tmux.conf" "$DOTFILES_NIX_ROOT/"
+
+expect_failure 'machine.toml is missing' current --raw --apply 'c: c.activationPackage.drvPath'
+machine() { printf '%s\n' "$1" > "$DOTFILES_NIX_ROOT/machine.toml"; }
+machine 'features = []'
+expect_failure 'machine.role' current --raw --apply 'c: c.config.machine.role'
+machine 'role = "other"'
+expect_failure 'machine.role' current --raw --apply 'c: c.config.machine.role'
+machine $'role = "personal"\nunknown = true'
+expect_failure 'machine.unknown' current --raw --apply 'c: c.activationPackage.drvPath'
+cp "$ROOT/machine.example.toml" "$DOTFILES_NIX_ROOT/machine.toml"
+evaluate current --raw --apply 'c: c.activationPackage.drvPath' > /dev/null 2>&1 || fail 'machine.example.toml must be valid.'
+if managed_paths current 2>/dev/null | grep -q 'rex'; then fail 'Rex must not be linked without its feature.'; fi
+
+printf 'Configuration tests passed.\n'

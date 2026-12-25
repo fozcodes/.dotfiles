@@ -11,19 +11,46 @@
 
   outputs = { nixpkgs, home-manager, ... }:
     let
-      dotfiles = builtins.getEnv "DOTFILES_NIX_ROOT";
-      username = builtins.getEnv "USER";
-      home = builtins.getEnv "HOME";
-      required = name: value:
-        if value == "" then throw "${name} is required; use the apply script"
-        else value;
-      root = required "DOTFILES_NIX_ROOT" dotfiles;
-      pkgs = nixpkgs.legacyPackages.${builtins.currentSystem};
+      lib = nixpkgs.lib;
+
+      required = name:
+        let value = builtins.getEnv name;
+        in if value == "" then throw "${name} is required; use the apply script" else value;
+
+      # machine.toml describes this clone's computer. Git ignores it.
+      machineFile = "${required "DOTFILES_NIX_ROOT"}/machine.toml";
+      machine =
+        if builtins.pathExists machineFile then builtins.fromTOML (builtins.readFile machineFile)
+        else throw "machine.toml is missing; copy machine.example.toml to machine.toml and edit it";
+
+      # Modules cannot choose imports from pkgs, so the platform folder is chosen here.
+      mkHome = { system, machine }:
+        home-manager.lib.homeManagerConfiguration {
+          pkgs = nixpkgs.legacyPackages.${system};
+          extraSpecialArgs = {
+            root = required "DOTFILES_NIX_ROOT";
+            username = required "USER";
+            homeDirectory = required "HOME";
+          };
+          modules = [ ./machine.nix { inherit machine; } ./home ]
+            ++ lib.optional (lib.hasSuffix "-darwin" system) ./home/darwin;
+        };
+
+      # Generic combinations for tests. These are not real computers.
+      profiles = lib.listToAttrs (lib.concatMap ({ name, system }:
+        map (role: {
+          name = "${name}-${role}";
+          value = mkHome {
+            inherit system;
+            machine = { inherit role; features = [ "rex" ]; };
+          };
+        }) [ "work" "personal" ]) [
+          { name = "darwin"; system = "aarch64-darwin"; }
+          { name = "linux"; system = "x86_64-linux"; }
+        ]);
     in {
-      homeConfigurations.work-mac = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        extraSpecialArgs = { inherit root username home required; };
-        modules = [ ./home.nix ];
+      homeConfigurations = profiles // {
+        current = mkHome { system = builtins.currentSystem; inherit machine; };
       };
     };
 }

@@ -1,0 +1,8 @@
+# Copy this file to machine.toml and edit it. Git ignores machine.toml.
+# Nix detects the operating system, user name, and home directory.
+
+# Required: "work" or "personal".
+role = "personal"
+
+# Optional modules: "rex".
+features = []

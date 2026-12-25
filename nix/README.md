@@ -1,21 +1,46 @@
 # Home Manager
 
-Home Manager applies the configuration in `nix/home.nix` to a named computer.
-`nix/flake.nix` selects the configuration and its Nix inputs. The repository is
-the source for the managed files.
+Home Manager applies the configuration in `nix/home/` to the computer that holds
+this clone. The repository is the source for the managed files. It does not name
+the computers that use it.
 
-To apply a configuration, run the apply script from the repository root:
+## Apply the configuration
+
+Describe the computer once. Git ignores `machine.toml`:
 
 ```sh
-./apply-home.sh work-mac
+cp machine.example.toml machine.toml
 ```
 
-The script selects the named configuration and checks for conflicting files.
+Edit the role and features in the file. `nix/machine.nix` defines the permitted
+values. Nix detects the operating system, user name, and home directory.
+
+Then run the apply script from the repository root:
+
+```sh
+./apply-home.sh --check   # build and find conflicts only
+./apply-home.sh           # build and apply
+```
+
+The script reads the managed paths from the build and checks for conflicts.
 If a destination is not a Home Manager link, the script stops. Inspect the file
 and prepare a recovery plan before transferring ownership.
 
 Use the apply script instead of a plain `home-manager switch`. The plain command
 may select a different Home Manager configuration.
+
+## Organization
+
+- `nix/home/` has one module for each topic. Every computer gets these modules.
+- `nix/home/darwin/` has configuration for macOS only.
+- A module for an optional feature does nothing until `machine.toml` lists it.
+
+To manage a file, add its repository path to one module. The home path is the
+same path with a leading dot, except for paths in `Library/`:
+
+- `dotfiles.live` is for tracked files. A missing file stops the build.
+- `dotfiles.private` is for files that Git ignores. A missing file gives a
+  warning and no link.
 
 ## Live links
 
@@ -35,3 +60,9 @@ Do not use a Git flake reference for the repository without checking which files
 Nix will copy into the store.
 
 `flake.lock` pins the Nix inputs. Update it as a separate, reviewed change.
+
+## Tests
+
+`nix/tests/configurations-test.sh` evaluates a generic configuration for each
+operating system and role. `nix/tests/apply-home-test.sh` tests the apply
+script. Neither test applies a configuration.
