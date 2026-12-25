@@ -410,8 +410,6 @@ brew "podman-compose"
 brew "postgresql@16"
 # Password generator
 brew "pwgen"
-# RC file (dotfile) management
-brew "rcm"
 # Reattach process (e.g., tmux) to background
 brew "reattach-to-user-namespace"
 # Implements djb's redo: an alternative to make

@@ -1,8 +1,8 @@
 /**
  * Model-selection policy
  *
- * - `~/.pi` is symlinked to the `pi/` directory in the versioned dotfiles
- *   repository. rcm deploys it across machines (`RCRC=~/.dotfiles/.rcrc rcup`).
+ * - Home Manager links this file from the `pi/` directory in the versioned
+ *   dotfiles repository (`./apply-home.sh`).
  * - `~/.pi/agent/settings.json` contains shared fallback defaults. This
  *   extension never persists a session or project selection into those keys.
  * - At session start, find the nearest `.pi/model-profile.json`, searching from

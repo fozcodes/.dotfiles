@@ -59,6 +59,6 @@ nix run "$HOME_MANAGER_URL" -- init --switch \
   --home-manager-url "$HOME_MANAGER_URL" --nixpkgs-url "$NIXPKGS_URL" "$CONFIG_DIR"
 
 printf '\nHome Manager configuration: %s\n' "$CONFIG_DIR"
-printf 'No rcm-managed files were migrated. Homebrew packages and ASDF were not changed.\n'
+printf 'No dotfiles were linked. Homebrew packages and ASDF were not changed.\n'
 printf 'Open a new terminal before using Home Manager. For future changes, run:\n'
 printf '%s\n' "  NIX_CONFIG='extra-experimental-features = nix-command flakes' home-manager switch"

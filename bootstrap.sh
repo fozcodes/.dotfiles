@@ -14,7 +14,7 @@ fi
 
 # setup ssh keys (You'll need to gen one...)
 mkdir -p ~/.ssh
-mv ./config/ssh/config ~/.ssh/config
+[ -e ~/.ssh/config ] || cp ./config/ssh/config ~/.ssh/config
 ssh-keygen -t rsa -b 4096 -C "ian@codeguy.io"
 ssh-add -apple-use-keychain ~/.ssh/id_rsa
 
@@ -60,6 +60,10 @@ chsh -s /opt/homebrew/bin/fish
 # omf install agnoster
 # omf theme agnoster
 
-# copy rcm config
-ln -s ~/.dotfiles/.rcrc ~/.rcrc
-rcup
+# install Nix and Home Manager, then link the dotfiles
+./bootstrap-nix.sh
+if [ ! -f machine.toml ]; then
+  cp machine.example.toml machine.toml
+  "${EDITOR:-vi}" machine.toml
+fi
+./apply-home.sh

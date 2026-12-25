@@ -37,4 +37,5 @@
     "pi/agent/extensions/usage-dashboard/index.ts"
     "pi/agent/extensions/user-message-border.ts"
   ];
+  dotfiles.private = [ "pi/agent/AGENTS-PRIVATE.md" ];
 }

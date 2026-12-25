@@ -1,5 +1,0 @@
-# Home Manager manages the other files. See nix/README.md.
-# rcm compares base names in subdirectories, so list each directory name separately.
-SYMLINK_DIRS="fonts font-patcher"
-EXCLUDES="*"
-INCLUDES="fonts font-patcher pi agent AGENTS-PRIVATE.md"
