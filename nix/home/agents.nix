@@ -2,6 +2,7 @@
 {
   # Pi keeps its model, provider, and other settings for each computer.
   dotfiles.mergedJson.".pi/agent/settings.json" = "pi/agent/settings";
+  dotfiles.mergedJson.".claude/settings.json" = "claude/settings";
 
   dotfiles.live = [
     "claude/CLAUDE.md"
