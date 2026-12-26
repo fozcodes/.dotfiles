@@ -19,11 +19,16 @@
 
     # Development
     asdf-vm
+    autoconf
+    automake
     beads
+    cmake
     exercism
     herdr
     mkcert
+    ninja
     nushell
+    pkg-config
     pqrs
     siege
     xan

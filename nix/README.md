@@ -52,6 +52,13 @@ same path with a leading dot, except for paths in `Library/`:
 - `dotfiles.private` is for files that Git ignores. A missing file gives a
   warning and no link.
 
+## Libraries for ASDF
+
+ASDF compiles Python and Erlang on this computer. `nix/packages/asdf-libraries.nix`
+supplies the libraries. A compiled runtime needs the exact library set that it was
+compiled with, so Nix keeps each set in `~/.local/state/dotfiles/asdf-libraries`.
+Delete an old link there only after you compile all runtimes again.
+
 ## Settings that an app also writes
 
 Some apps write to their own settings file. For these files, `dotfiles.mergedJson`

@@ -10,22 +10,28 @@ end
 set -g fish_color_command blue
 set -g fish_color_keyword blue
 
-# Equivalent to `brew shellenv`, using the active installation's prefix. The
-# prefix is normally set by conf.d/python_bullshit.fish before this file loads.
+# Equivalent to `brew shellenv`, for computers that have Homebrew.
 if not set -q HOMEBREW_PREFIX
-  set -gx HOMEBREW_PREFIX (brew --prefix)
+  for prefix in /opt/homebrew /usr/local /home/linuxbrew/.linuxbrew
+    if test -x $prefix/bin/brew
+      set -gx HOMEBREW_PREFIX $prefix
+      break
+    end
+  end
 end
-set -gx HOMEBREW_CELLAR "$HOMEBREW_PREFIX/Cellar"
-set -gx HOMEBREW_REPOSITORY "$HOMEBREW_PREFIX"
-fish_add_path --global --move --path "$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin"
-if test -n "$MANPATH[1]"
-  set -gx MANPATH '' $MANPATH
-end
-if not set -q INFOPATH
-  set INFOPATH ''
-end
-if not contains "$HOMEBREW_PREFIX/share/info" $INFOPATH
-  set -gx INFOPATH "$HOMEBREW_PREFIX/share/info" $INFOPATH
+if set -q HOMEBREW_PREFIX
+  set -gx HOMEBREW_CELLAR "$HOMEBREW_PREFIX/Cellar"
+  set -gx HOMEBREW_REPOSITORY "$HOMEBREW_PREFIX"
+  fish_add_path --global --move --path "$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin"
+  if test -n "$MANPATH[1]"
+    set -gx MANPATH '' $MANPATH
+  end
+  if not set -q INFOPATH
+    set INFOPATH ''
+  end
+  if not contains "$HOMEBREW_PREFIX/share/info" $INFOPATH
+    set -gx INFOPATH "$HOMEBREW_PREFIX/share/info" $INFOPATH
+  end
 end
 
 set PATH /usr/local/opt/make/libexec/gnubin $PATH
@@ -47,7 +53,7 @@ end
 set -gx HOMEBREW_BUNDLE_DUMP_NO_GO 1
 
 
-fish_add_path -p $BREW_HOME/bin
+test -n "$BREW_HOME"; and fish_add_path -p $BREW_HOME/bin
 # Prefer Nix tools to Homebrew tools with the same name.
 fish_add_path -p -m $HOME/.nix-profile/bin
 fish_add_path -p $HOME/.asdf/shims

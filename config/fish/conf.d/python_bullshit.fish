@@ -1,68 +1,34 @@
 ####### PYTHON BULLSHIT #######
-# Formula prefixes are stable paths under Homebrew's `opt` directory. Resolve
-# the active installation once, rather than invoking `brew --prefix` per formula.
-if not set -q HOMEBREW_PREFIX
-  set -gx HOMEBREW_PREFIX (brew --prefix)
-end
-
-set brew_prefix "$HOMEBREW_PREFIX"
-set brew_openssl_formula libressl
-
-if set -q USE_LEGACY_BREW
-  echo "Setting the LDFLAGS and CPPFLAGS using legacy brew..."
-  set brew_prefix (arch --x86_64 /usr/local/Homebrew/bin/brew --prefix)
-  set brew_openssl_formula openssl@1.1
-end
-
-set brew_opt "$brew_prefix/opt"
-set brew_zlib "$brew_opt/zlib"
-set brew_xz "$brew_opt/xz"
-set brew_readline "$brew_opt/readline"
-set brew_bzip2 "$brew_opt/bzip2"
-set brew_openssl "$brew_opt/$brew_openssl_formula"
-set brew_libffi "$brew_opt/libffi"
-set brew_sqlite "$brew_opt/sqlite"
-set brew_libomp "$brew_opt/libomp"
-
 #set python pretty print on everywhere... even though it only works sometimes
 set -x TBVACCINE 1
 
-set -x OPENBLAS "$brew_opt/openblas"
+# Compile ASDF runtimes with the libraries from Nix. nix/home/languages.nix makes this directory.
+set -l libraries $HOME/.local/share/asdf-libraries
+if test -d $libraries
+  set -gx LDFLAGS "-L$libraries/lib"
+  set -gx CPPFLAGS "-I$libraries/include"
+  set -gx PKG_CONFIG_PATH "$libraries/lib/pkgconfig"
 
-set -x LDFLAGS "-L$brew_zlib/lib"
-set -x LDFLAGS "-L$brew_xz/lib $LDFLAGS"
-set -x LDFLAGS "-L$brew_readline/lib $LDFLAGS"
-set -x LDFLAGS "-L$brew_bzip2/lib $LDFLAGS"
-set -x LDFLAGS "-L$brew_openssl/lib $LDFLAGS"
-set -x LDFLAGS "-L$brew_libffi/lib $LDFLAGS"
-set -x LDFLAGS "-L$brew_sqlite/lib $LDFLAGS"
-set -x LDFLAGS "-L$brew_libomp/lib $LDFLAGS"
-set -x LDFLAGS "-L$OPENBLAS/lib $LDFLAGS"
+  # Python
+  set -gx PYTHON_BUILD_SKIP_HOMEBREW 1
+  set -gx TCLTK_CFLAGS "-I$libraries/include"
+  set -gx TCLTK_LIBS "-L$libraries/lib -ltcl8.6 -ltk8.6"
+  set -gx PYTHON_CONFIGURE_OPTS "--with-openssl=$libraries --with-tcltk-includes='$TCLTK_CFLAGS' --with-tcltk-libs='$TCLTK_LIBS'"
 
-set -x CPPFLAGS "-I$brew_zlib/include \
--I$brew_xz/include \
--I$brew_readline/include \
--I$brew_bzip2/include \
--I$brew_openssl/include \
--I$brew_sqlite/include \
--I$brew_libomp/include \
--I$brew_libffi/include" 
+  # Erlang
+  set -gx KERL_CONFIGURE_OPTIONS "--with-ssl=$libraries --with-odbc=$libraries --with-wx-config=$libraries/bin/wx-config --without-javac"
 
-set -x PKG_CONFIG_PATH "$brew_zlib/lib/pkgconfig $PKG_CONFIG_PATH"
-set -x PKG_CONFIG_PATH "$brew_sqlite/lib/pkgconfig $PKG_CONFIG_PATH"
+  # NumPy and SciPy, when pip compiles them
+  set -gx OPENBLAS $libraries
+  set -gx NPY_LAPACK_ORDER openblas
+  set -gx NPY_BLAS_ORDER openblas
 
-# I removed these because they were causing problems with installing DNL and node-gyp
-# set -x CC "$brew_gcc/bin/gcc-14"
-# set -x CXX "$brew_gcc/bin/g++-14"
-
-set -x CFLAGS "-falign-functions=8 $CFLAGS"
-set -x CFLAGS "-I$OPENBLAS/include -O $CFLAGS"
-
-set -x FFLAGS "-fallow-argument-mismatch"
-
-set -x NPY_LAPACK_ORDER $OPENBLAS
-set -x NPY_BLAS_ORDER $OPENBLAS
-
+  # The Apple build tools can be newer than macOS. Python then finds functions
+  # that macOS does not have yet, and old versions of Python crash.
+  set -gx ac_cv_func_pipe2 no
+  set -gx ac_cv_func_dup3 no
+  set -gx ac_cv_func_accept4 no
+end
 
 # search for a activate.fish file UP THE DIRECTORY TREE, starting from the current folder.
 # if found, execute it.
