@@ -2,9 +2,9 @@
   description = "Standalone Home Manager configurations";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-25.11-darwin";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -26,7 +26,11 @@
       # Modules cannot choose imports from their own options, so choose the folders here.
       mkHome = { system, machine }:
         home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.${system};
+          pkgs = import nixpkgs {
+            inherit system;
+            # Packages without a free license need a name here.
+            config.allowUnfreePredicate = package: builtins.elem (lib.getName package) [ "databricks-cli" ];
+          };
           extraSpecialArgs = {
             root = required "DOTFILES_NIX_ROOT";
             username = required "USER";

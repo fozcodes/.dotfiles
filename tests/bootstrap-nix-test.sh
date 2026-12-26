@@ -14,8 +14,8 @@ chmod +x "$TEST_DIR/bin/uname" "$TEST_DIR/bin/nix"
 
 bash "$SCRIPT" > "$TEST_DIR/output"
 grep -q 'init --switch' "$TEST_DIR/nix-calls"
-grep -q 'release-25.11' "$TEST_DIR/nix-calls"
-grep -q 'nixpkgs-25.11-darwin' "$TEST_DIR/nix-calls"
+grep -q 'release-26.11' "$TEST_DIR/nix-calls"
+grep -q 'nixos-26.11' "$TEST_DIR/nix-calls"
 grep -q "$XDG_CONFIG_HOME/home-manager" "$TEST_DIR/nix-calls"
 
 rm "$TEST_DIR/nix-calls"

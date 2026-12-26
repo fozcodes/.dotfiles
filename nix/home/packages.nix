@@ -1,4 +1,4 @@
 { pkgs, ... }:
 {
-  home.packages = with pkgs; [ pwgen cloudflared yq-go ];
+  home.packages = with pkgs; [ btop cloudflared pwgen tree-sitter yq-go ];
 }

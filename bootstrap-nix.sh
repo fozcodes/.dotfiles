@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-HOME_MANAGER_URL="github:nix-community/home-manager/release-25.11"
-NIXPKGS_URL="github:NixOS/nixpkgs/nixpkgs-25.11-darwin"
+HOME_MANAGER_URL="github:nix-community/home-manager/release-26.11"
+NIXPKGS_URL="github:NixOS/nixpkgs/nixos-26.11"
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/home-manager"
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
