@@ -3,13 +3,15 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    # Only for packages that are too old in the release. Modules use it as "unstable".
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { nixpkgs, home-manager, ... }:
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, ... }:
     let
       lib = nixpkgs.lib;
 
@@ -32,6 +34,7 @@
             config.allowUnfreePredicate = package: builtins.elem (lib.getName package) [ "databricks-cli" ];
           };
           extraSpecialArgs = {
+            unstable = nixpkgs-unstable.legacyPackages.${system};
             root = required "DOTFILES_NIX_ROOT";
             username = required "USER";
             homeDirectory = required "HOME";

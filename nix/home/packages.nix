@@ -1,8 +1,9 @@
 # Command-line tools that every computer gets, servers included.
-{ pkgs, ... }:
+{ pkgs, unstable, ... }:
 {
   home.packages = with pkgs; [
     # Shell
+    bash-completion
     bashInteractive # Scripts need a newer Bash than the one in macOS.
     direnv
     fish
@@ -17,6 +18,7 @@
     jq
     less
     lsd
+    unstable.neovim
     ripgrep
     tree
     vim

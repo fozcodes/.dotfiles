@@ -9,6 +9,6 @@ source ~/.git-completion.bash
 ### IEx history
 export ERL_AFLAGS="-kernel shell_history enabled"
 
-if [ -f $(brew --prefix)/etc/bash_completion ]; then
-	. $(brew --prefix)/etc/bash_completion
+if [ -f ~/.nix-profile/share/bash-completion/bash_completion ]; then
+	. ~/.nix-profile/share/bash-completion/bash_completion
 fi

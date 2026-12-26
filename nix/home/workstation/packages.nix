@@ -1,8 +1,9 @@
 # Command-line tools for a computer with a desktop.
-{ pkgs, ... }:
+{ pkgs, unstable, ... }:
 {
   home.packages = with pkgs; [
     # Cloud
+    unstable.argo-workflows
     aws-iam-authenticator
     awscli2
     databricks-cli
@@ -10,12 +11,14 @@
     kubectl
     kubeseal
     openconnect
+    podman
     podman-compose
     saml2aws
     snowflake-cli
     stoken
 
     # Development
+    asdf-vm
     beads
     exercism
     herdr
@@ -25,10 +28,16 @@
     siege
     xan
     yarn
+    (callPackage ../../packages/jupyterlab.nix { })
     (callPackage ../../packages/playwright-cli { })
+    (callPackage ../../packages/telnet.nix { })
     (callPackage ../../packages/try.nix { })
 
-    # Documents and files
+    # Documents, images, and video
+    unstable.ffmpeg
+    unstable.ghostscript
+    unstable.imagemagick
+    (unstable.tesseract.override { enableLanguages = [ "eng" "osd" ]; })
     graphviz
     html-tidy
     magic-wormhole
