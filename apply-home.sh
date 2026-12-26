@@ -55,6 +55,10 @@ if "$check_only"; then
   exit 0
 fi
 
-# "home-manager switch" runs the same program. Run it directly so that a new
-# computer does not need Home Manager first.
+# These are the two steps of "home-manager switch". Run them directly so that a
+# new computer does not need Home Manager first. The first step records the
+# generation, so that you can go back to it.
+profiles="${XDG_STATE_HOME:-$HOME/.local/state}/nix/profiles"
+mkdir -p "$profiles"
+nix-env --profile "$profiles/home-manager" --set "$generation"
 exec "$generation/activate" --driver-version 1

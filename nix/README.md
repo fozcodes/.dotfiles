@@ -29,6 +29,15 @@ and prepare a recovery plan before transferring ownership.
 Use the apply script instead of a plain `home-manager switch`. The plain command
 may select a different Home Manager configuration.
 
+To go back to an earlier generation, find its path and run its `activate` script:
+
+```sh
+home-manager generations
+/nix/store/<path>/activate
+```
+
+This restores links and packages. It does not restore the contents of live files.
+
 ## Organization
 
 - `nix/home/` has one module for each topic. Every computer gets these modules.

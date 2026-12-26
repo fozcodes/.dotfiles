@@ -20,8 +20,14 @@ cat > "$TEST_DIR/bin/nix" <<'MOCK'
 printf '%s\n' "$@" > "$TEST_DIR/nix-arguments"
 printf '%s\n' "$TEST_DIR/generation"
 MOCK
+cat > "$TEST_DIR/bin/nix-env" <<'MOCK'
+#!/bin/sh
+printf '%s\n' "$*" > "$TEST_DIR/recorded"
+MOCK
+chmod +x "$TEST_DIR/bin/nix-env"
 cat > "$TEST_DIR/generation/activate" <<'MOCK'
 #!/bin/sh
+[ -e "$TEST_DIR/recorded" ] || exit 1
 printf '%s\n' "$*" > "$TEST_DIR/arguments"
 printf '%s\n' "$DOTFILES_NIX_ROOT" > "$TEST_DIR/root"
 printf '%s\n' "$NIX_CONFIG" > "$TEST_DIR/nix-config"
@@ -59,12 +65,14 @@ for path in "${managed[@]}"; do
 done
 
 bash "$ROOT/apply-home.sh" --check > "$TEST_DIR/output"
-[[ ! -e "$TEST_DIR/arguments" ]] || fail '--check must not activate.'
+[[ ! -e "$TEST_DIR/arguments" && ! -e "$TEST_DIR/recorded" ]] || fail '--check must not record or activate.'
 
 # Links from an earlier Home Manager generation do not block activation.
 for path in "${managed[@]}"; do ln -s "/nix/store/example-home-manager-files/$path" "$HOME/$path"; done
 bash "$ROOT/apply-home.sh"
 [[ "$(< "$TEST_DIR/root")" == "$ROOT" ]]
+[[ "$(< "$TEST_DIR/recorded")" == "--profile $HOME/.local/state/nix/profiles/home-manager --set $TEST_DIR/generation" ]] \
+  || fail 'Must record the generation.'
 grep -Fxq "path:$ROOT/nix#homeConfigurations.current.activationPackage" "$TEST_DIR/nix-arguments"
 grep -Fxq -- '--impure' "$TEST_DIR/nix-arguments"
 grep -Fq 'extra-experimental-features = nix-command flakes' "$TEST_DIR/nix-config"
