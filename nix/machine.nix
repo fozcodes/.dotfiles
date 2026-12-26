@@ -7,7 +7,7 @@
       description = "What the computer is for. There is no default.";
     };
     features = lib.mkOption {
-      type = lib.types.listOf (lib.types.enum [ "bluetooth-sleep" "rex" ]);
+      type = lib.types.listOf (lib.types.enum [ "bluetooth-sleep" ]);
       default = [ ];
       description = "Optional modules that this computer uses.";
     };
@@ -17,10 +17,6 @@
     {
       assertion = config.machine.use != "server" || pkgs.stdenv.hostPlatform.isLinux;
       message = "machine.toml: a server must run Linux.";
-    }
-    {
-      assertion = config.machine.use == "workstation" || !builtins.elem "rex" config.machine.features;
-      message = "machine.toml: the rex feature needs a workstation.";
     }
     {
       assertion = pkgs.stdenv.hostPlatform.isDarwin || !builtins.elem "bluetooth-sleep" config.machine.features;

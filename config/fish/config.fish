@@ -6,6 +6,10 @@ function fish_right_prompt
   set_color normal
 end
 
+# Show commands that exist in color. Recent versions of Fish show them as plain text.
+set -g fish_color_command blue
+set -g fish_color_keyword blue
+
 # Equivalent to `brew shellenv`, using the active installation's prefix. The
 # prefix is normally set by conf.d/python_bullshit.fish before this file loads.
 if not set -q HOMEBREW_PREFIX

@@ -57,10 +57,14 @@ machine 'use = "other"'
 expect_failure 'machine.use' current --raw --apply 'c: c.config.machine.use'
 machine $'use = "workstation"\nunknown = true'
 expect_failure 'machine.unknown' current --raw --apply 'c: c.activationPackage.drvPath'
-machine $'use = "server"\nfeatures = ["rex"]'
-expect_failure 'rex feature needs a workstation' current --raw --apply 'c: c.activationPackage.drvPath'
+machine $'use = "workstation"\nfeatures = ["unknown"]'
+expect_failure 'machine.features' current --raw --apply 'c: c.config.machine.features'
 cp "$ROOT/machine.example.toml" "$DOTFILES_NIX_ROOT/machine.toml"
 evaluate current --raw --apply 'c: c.activationPackage.drvPath' > /dev/null 2>&1 || fail 'machine.example.toml must be valid.'
-if managed_paths current 2>/dev/null | grep -q 'rex'; then fail 'Rex must not be linked without its feature.'; fi
+if [[ "$(uname -s)" == Darwin ]]; then
+  enabled() { evaluate "$1" --json --apply 'c: c.config.launchd.agents ? bluetooth-sleep' 2>/dev/null; }
+  [[ "$(enabled current)" == false ]] || fail 'An optional module must stay off without its feature.'
+  [[ "$(enabled mac-workstation)" == true ]] || fail 'A feature must turn on its module.'
+fi
 
 printf 'Configuration tests passed.\n'
