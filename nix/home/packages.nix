@@ -3,6 +3,7 @@
 {
   home.packages = with pkgs; [
     # Shell
+    bashInteractive # Scripts need a newer Bash than the one in macOS.
     direnv
     fish
     fzf

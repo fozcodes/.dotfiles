@@ -1,15 +1,9 @@
-tap "anomalyco/tap", "https://github.com/anomalyco/homebrew-tap.git"
-tap "derailed/k9s"
-tap "goles/battery"
 tap "heroku/brew"
-tap "homebrew/bundle"
 tap "homebrew/core"
-tap "homebrew/services"
 tap "leohenon/tap"
 tap "manojkarthick/tap"
 tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
 tap "tobi/try", "https://github.com/tobi/try"
-tap "universal-ctags/universal-ctags"
 # C/C++ resolver library and DNS resolver utilities
 brew "adns"
 # Cryptographic recipes and primitives for Python
@@ -54,20 +48,12 @@ brew "atomicparsley"
 brew "autoconf"
 # Tool for generating GNU Standards-compliant Makefiles
 brew "automake"
-# Client for Amazon Elastic Beanstalk web service
-brew "aws-elasticbeanstalk"
-# Use AWS IAM credentials to authenticate to Kubernetes
-brew "aws-iam-authenticator"
-# Official Amazon AWS command-line interface
-brew "awscli"
 # Text-based UI library
 brew "ncurses"
 # Programmable completion for Bash 3.2
 brew "bash-completion"
 # Regular expressions library
 brew "oniguruma"
-# Clone of cat(1) with syntax highlighting and Git integration
-brew "bat"
 # Garbage collector for C and C++
 brew "bdw-gc"
 # High performance key/value database
@@ -104,28 +90,18 @@ brew "lzo"
 brew "pixman"
 # Vector graphics library with cross-device output support
 brew "cairo"
-# Official command-line tool for CircleCI
-brew "circleci"
 # Cross-platform make
 brew "cmake"
 # Dependency manager for Cocoa projects
 brew "cocoapods"
-# Tool for browsing source code
-brew "cscope"
 # POSIX-compliant descendant of NetBSD's ash (the Almquist SHell)
 brew "dash-shell"
 # AV1 decoder targeted to be small and fast
 brew "dav1d"
-# Load/unload environment variables based on $PWD
-brew "direnv"
 # Standard XML representation system for technical documents
 brew "docbook"
 # XML vocabulary to create presentation-neutral documents
 brew "docbook-xsl"
-# Command-line tool to interact with exercism.io
-brew "exercism"
-# Simple, fast and user-friendly alternative to find
-brew "fd"
 # Ogg Bitstream Library
 brew "libogg"
 # Free lossless audio codec
@@ -234,8 +210,6 @@ brew "flux"
 brew "openjdk"
 # XSL-FO print formatter for making PDF or PS documents
 brew "fop"
-# Command-line fuzzy finder written in Go
-brew "fzf"
 # GNU compiler collection
 brew "gcc"
 # Library for encoding and decoding .avif files
@@ -246,12 +220,8 @@ brew "gd"
 brew "gdbm"
 # Toolkit for image loading and pixel buffer manipulation
 brew "gdk-pixbuf"
-# GitHub command-line tool
-brew "gh"
 # Interpreter for PostScript and PDF
 brew "ghostscript"
-# Quickly rewrite git repository history
-brew "git-filter-repo"
 # Command-line option parsing utility
 brew "gnu-getopt"
 # GNU implementation of the famous stream editor
@@ -296,10 +266,6 @@ brew "grip"
 brew "guile"
 # Agent multiplexer that lives in your terminal
 brew "herdr"
-# Improved top (interactive process viewer)
-brew "htop"
-# Add GitHub support to git on the command-line
-brew "hub"
 # Open h.265 video codec implementation
 brew "libde265"
 # Database of common MIME types
@@ -316,22 +282,12 @@ brew "libzip"
 brew "imagemagick"
 # Implementation of malloc emphasizing fragmentation avoidance
 brew "jemalloc"
-# Git-compatible distributed version control system
-brew "jj"
 # Image manipulation library
 brew "jpeg"
-# Lightweight and flexible command-line JSON processor
-brew "jq"
 # Multi-platform support library with a focus on asynchronous I/O
 brew "libuv"
 # Interactive environments for writing and running code
 brew "jupyterlab"
-# Kubernetes controller and tool for one-way encrypted Secrets
-brew "kubeseal"
-# Build tool for Clojure
-brew "leiningen"
-# Pager program similar to more
-brew "less"
 # Asynchronous event library
 brew "libev"
 # C library for creating IP packets
@@ -350,20 +306,14 @@ brew "libvterm"
 brew "libxslt"
 # Fast, distributed, high performance gradient boosting framework
 brew "lightgbm"
-# Clone of ls with colorful output, file type icons, and more
-brew "lsd"
 # Package manager for the Lua programming language
 brew "luarocks"
 # Bare libuv bindings for lua
 brew "luv"
-# Securely transfers data between computers
-brew "magic-wormhole"
 # Utility for directing compilation
 brew "make"
 # Mac App Store command-line interface
 brew "mas"
-# Simple tool to make locally trusted development certificates
-brew "mkcert"
 # Library for a binary-based efficient data interchange format
 brew "msgpack"
 # Open source relational database management system
@@ -382,8 +332,6 @@ brew "ninja"
 brew "openblas"
 # Tokencode generator compatible with RSA SecurID 128-bit (AES)
 brew "stoken"
-# Open client for Cisco AnyConnect VPN
-brew "openconnect"
 # Development kit for the Java programming language
 brew "openjdk@11"
 # Development kit for the Java programming language
@@ -392,36 +340,22 @@ brew "openjdk@21"
 brew "parquet-cli"
 # Perl compatible regular expressions library
 brew "pcre"
-# Simplistic interactive filtering tool
-brew "peco"
 # Highly capable, feature-rich programming language
 brew "perl"
 # Object-relational database system
 brew "postgresql@16"
-# Reattach process (e.g., tmux) to background
-brew "reattach-to-user-namespace"
 # Implements djb's redo: an alternative to make
 brew "redo"
-# Search tool like grep and The Silver Searcher
-brew "ripgrep"
 # Tool for downloading RTMP streaming media
 brew "rtmpdump"
-# Login and retrieve AWS temporary credentials using a SAML IDP
-brew "saml2aws"
 # Build applications with serverless architectures
 brew "serverless"
-# HTTP regression testing and benchmarking utility
-brew "siege"
 # Monitors sleep, wakeup, and idleness of a Mac
 brew "sleepwatcher", restart_service: :changed
 # Sparklines for the shell
 brew "spark"
-# Cross-shell prompt for astronauts
-brew "starship"
 # Tool Command Language
 brew "tcl-tk"
-# Traceroute implementation using TCP packets
-brew "tcptraceroute"
 # User interface to the TELNET protocol
 brew "telnet"
 # Free software distribution for the TeX typesetting system
@@ -430,24 +364,14 @@ brew "texlive"
 brew "thefuck"
 # Granddaddy of HTML tools, with support for modern standards
 brew "tidy-html5"
-# Simplified and community-driven man pages
-brew "tldr"
 # Instant terminal sharing
 brew "tmate"
-# Terminal multiplexer
-brew "tmux"
-# Plugin manager for tmux
-brew "tpm"
 # ODBC 3 connectivity for UNIX
 brew "unixodbc"
 # Vi 'workalike' with many additional features
 brew "vim"
-# Internet file retriever
-brew "wget"
 # Cross-platform C++ GUI toolkit
 brew "wxwidgets"
-# CSV CLI magician written in Rust
-brew "xan"
 # Convert XML to another format (based on XSL or other tools)
 brew "xmlto"
 # Fast CSV toolkit written in Rust
@@ -502,7 +426,6 @@ cask "iterm2"
 cask "keybase"
 # Open-source keystroke visualiser
 cask "keycastr"
-cask "kindle"
 # Kubernetes IDE
 cask "lens"
 # Animated screen capture application
@@ -513,7 +436,6 @@ cask "logitech-camera-settings"
 cask "lunar"
 # Open-source Markdown editor
 cask "macdown"
-cask "mic-drop"
 # Provides updates to various Microsoft products
 cask "microsoft-auto-update"
 # Email client
@@ -563,8 +485,6 @@ cask "tableplus"
 cask "visual-studio-code"
 # Multimedia player
 cask "vlc"
-# Native desktop client for WhatsApp
-cask "whatsapp"
 # Multiplayer code editor
 cask "zed"
 # Share, organise and collaborate on designs
