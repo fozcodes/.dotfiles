@@ -1,354 +1,132 @@
+# Homebrew installs only the software that Nix does not manage. Homebrew adds
+# dependencies by itself, so list only the software that you want.
+
 tap "heroku/brew"
 tap "homebrew/core"
 tap "manojkarthick/tap"
 tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
 tap "tobi/try", "https://github.com/tobi/try"
-# Cryptographic recipes and primitives for Python
-brew "cryptography"
-# NaCl networking and cryptography library
-brew "libsodium"
-# C library SSHv1/SSHv2 client and server protocols
-brew "libssh"
-# YAML Parser
-brew "libyaml"
-# Library for decimal floating point arithmetic
-brew "mpdecimal"
-# Tool for managing OCI containers and pods
-brew "podman"
-# General-purpose data compression with high compression ratio
-brew "xz"
-# Display directories as trees (with optional color/HTML output)
-brew "tree"
-# Codec library for encoding and decoding AV1 video streams
-brew "aom"
-# Get stuff done with container-native workflows for Kubernetes
+
+# Tools that Nix does not have, or has only in an older version.
 brew "argo"
-# Library for manipulating PNG images
-brew "libpng"
-# C string library for manipulating Unicode strings
-brew "libunistring"
-# GNU internationalization (i18n) and localization (l10n) library
-brew "gettext"
-# Perl compatible regular expressions library with a new API
-brew "pcre2"
-# Distributed revision control system
-brew "git"
-# Extendable version manager with support for Ruby, Node.js, Erlang & more
-brew "asdf"
-# Automatic configure script builder
-brew "autoconf"
-# Tool for generating GNU Standards-compliant Makefiles
-brew "automake"
-# Text-based UI library
-brew "ncurses"
-# Programmable completion for Bash 3.2
-brew "bash-completion"
-# Generic-purpose lossless compression algorithm by Google
-brew "brotli"
-# Asynchronous DNS library
-brew "c-ares"
-# Software library to render fonts
-brew "freetype"
-# XML-based font configuration API for X Windows
-brew "fontconfig"
-# Core application library for C
-brew "glib"
-# X.Org: Protocol Headers
-brew "xorgproto"
-# X.Org: A Sample Authorization Protocol for X
-brew "libxau"
-# X.Org: X Display Manager Control Protocol library
-brew "libxdmcp"
-# X.Org: Interface to the X Window System protocol
-brew "libxcb"
-# X.Org: Core X11 protocol client library
-brew "libx11"
-# X.Org: Library for common extensions to the X11 protocol
-brew "libxext"
-# X.Org: Library for the Render Extension to the X11 protocol
-brew "libxrender"
-# Real-time data compression library
-brew "lzo"
-# Low-level library for pixel manipulation
-brew "pixman"
-# Vector graphics library with cross-device output support
-brew "cairo"
-# Cross-platform make
-brew "cmake"
-# AV1 decoder targeted to be small and fast
-brew "dav1d"
-# Standard XML representation system for technical documents
-brew "docbook"
-# XML vocabulary to create presentation-neutral documents
-brew "docbook-xsl"
-# Implementation of the Unicode BiDi algorithm
-brew "fribidi"
-# Library and utilities for processing GIFs
-brew "giflib"
-# GNU multiple precision arithmetic library
-brew "gmp"
-# Asynchronous event library
-brew "libevent"
-# International domain name library (IDNA2008, Punycode and TR46)
-brew "libidn2"
-# ASN.1 structure parser library
-brew "libtasn1"
-# Low-level cryptographic library
-brew "nettle"
-# Library to load and enumerate PKCS#11 modules
-brew "p11-kit"
-# Validating, recursive, caching DNS resolver
-brew "unbound"
-# GNU Transport Layer Security (TLS) Library
-brew "gnutls"
-# Smart font renderer for non-Roman scripts
-brew "graphite2"
-# OpenType text shaping engine
-brew "harfbuzz"
-# Library of 2D and 3D vector, matrix, and math operations
-brew "imath"
-# TIFF library and utilities
-brew "libtiff"
-# Image format providing lossless and lossy compression for web images
-brew "webp"
-# Color management engine supporting ICC profiles
-brew "little-cms2"
-# High dynamic-range image file format
-brew "openexr"
-# High quality MPEG Audio Layer III (MP3) encoder
-brew "lame"
-# Library for JPEG-2000 image manipulation
-brew "openjpeg"
-# Image processing and image analysis library
-brew "leptonica"
-# Audio codec
-brew "opus"
-# VP8/VP9 video codec
-brew "libvpx"
-# Framework for layout and rendering of i18n text
-brew "pango"
-# SDL2 compatibility layer that uses SDL3 behind the scenes
-brew "sdl2-compat"
-# OCR (Optical Character Recognition) engine
-brew "tesseract"
-# H.264/AVC encoder
-brew "x264"
-# H.265/HEVC encoder
-brew "x265"
-# High-performance, asynchronous messaging library
-brew "zeromq"
-# Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
-# Development kit for the Java programming language
-brew "openjdk"
-# XSL-FO print formatter for making PDF or PS documents
-brew "fop"
-# GNU compiler collection
-brew "gcc"
-# Library for encoding and decoding .avif files
-brew "libavif"
-# Graphics library to dynamically manipulate images
-brew "gd"
-# GNU database manager
-brew "gdbm"
-# Toolkit for image loading and pixel buffer manipulation
-brew "gdk-pixbuf"
-# Interpreter for PostScript and PDF
-brew "ghostscript"
-# Command-line option parsing utility
-brew "gnu-getopt"
-# Common error values for all GnuPG components
-brew "libgpg-error"
-# Assuan IPC Library
-brew "libassuan"
-# Cryptographic library based on the code from GnuPG
-brew "libgcrypt"
-# X.509 and CMS library
-brew "libksba"
-# Library for USB device access
-brew "libusb"
-# New GNU portable threads library
-brew "npth"
-# Passphrase entry dialog utilizing the Assuan protocol
-brew "pinentry"
-# Package compiler and linker metadata toolkit
-brew "pkgconf"
-# Library for manipulating JPEG-2000 images
-brew "jasper"
-# Image manipulation
-brew "netpbm"
-# GNU triangulated surface library
-brew "gts"
-# Library to render SVG files using Cairo
-brew "librsvg"
-# Generic library support script
-brew "libtool"
-# Open h.265 video codec implementation
-brew "libde265"
-# ISO/IEC 23008-12:2017 HEIF file format decoder and encoder
-brew "libheif"
-# C library for reading, creating, and modifying zip archives
-brew "libzip"
-# Tools and libraries to manipulate images in select formats
-brew "imagemagick"
-# Multi-platform support library with a focus on asynchronous I/O
-brew "libuv"
-# Interactive environments for writing and running code
-brew "jupyterlab"
-# Version of the SSL/TLS protocol forked from OpenSSL
-brew "libressl"
-# Very basic terminfo library
-brew "unibilium"
-# C XSLT library for GNOME
-brew "libxslt"
-# Bare libuv bindings for lua
-brew "luv"
-# Library for a binary-based efficient data interchange format
-brew "msgpack"
-# Incremental parsing library
-brew "tree-sitter"
-# Clean C library for processing UTF-8 Unicode data
-brew "utf8proc"
-# Ambitious Vim-fork focused on extensibility and agility
+brew "heroku/brew/heroku", trusted: true
+brew "manojkarthick/tap/pqrs", trusted: true
 brew "neovim"
-# Small build system for use with gyp or CMake
-brew "ninja"
-# Optimized BLAS library
-brew "openblas"
-# Development kit for the Java programming language
-brew "openjdk@21"
-# Highly capable, feature-rich programming language
-brew "perl"
-# Build applications with serverless architectures
 brew "serverless"
-# Tool Command Language
-brew "tcl-tk"
-# User interface to the TELNET protocol
 brew "telnet"
-# Free software distribution for the TeX typesetting system
-brew "texlive"
-# Programmatically correct mistyped console commands
 brew "thefuck"
-# ODBC 3 connectivity for UNIX
-brew "unixodbc"
-# Cross-platform C++ GUI toolkit
-brew "wxwidgets"
-# Convert XML to another format (based on XSL or other tools)
-brew "xmlto"
-# Fast CSV toolkit written in Rust
+brew "tobi/try/try", trusted: true
 brew "xsv"
-# Password manager that keeps all passwords secure behind one password
+
+# Tools that can move to Nix later.
+brew "bash-completion"
+brew "ghostscript"
+brew "imagemagick"
+brew "jupyterlab"
+brew "podman"
+brew "tesseract"
+brew "texlive"
+
+# ASDF, and the libraries that its runtimes link to. Do not remove a library while a runtime uses it.
+brew "asdf"
+brew "gcc"
+brew "gdbm"
+brew "gettext"
+brew "libb2"
+brew "libffi"
+brew "libomp"
+brew "libressl"
+brew "mpdecimal"
+brew "ncurses"
+brew "openblas"
+brew "openssl@3"
+brew "pcre2"
+brew "readline"
+brew "sqlite"
+brew "tcl-tk"
+brew "unixodbc"
+brew "wxwidgets"
+brew "xz"
+brew "zlib"
+
+# Build tools for new ASDF runtimes.
+brew "autoconf"
+brew "automake"
+brew "cmake"
+brew "fop"
+brew "gmp"
+brew "libtool"
+brew "libxslt"
+brew "libyaml"
+brew "ninja"
+brew "openjdk"
+brew "pkgconf"
+brew "xmlto"
+
+# Apps
 cask "1password"
-# Command-line interface for 1Password
 cask "1password-cli"
-# View, print, and comment on PDF documents
 cask "adobe-acrobat-reader"
-# Web browser focusing on privacy
 cask "brave-browser"
-# Video editing and image design platform
 cask "capcut"
-# OpenAI's official ChatGPT desktop app
 cask "chatgpt"
-# Automated testing of webapps for Google Chrome
 cask "chromedriver"
-# Anthropic's official Claude AI desktop app
 cask "claude"
 cask "controlplane"
-# API documentation browser and code snippet manager
 cask "dash"
-# Fast, native, multi-engine database client
 cask "shayanabbas1/dbdelve/dbdelve", trusted: true
-# Voice and text chat software
 cask "discord"
-# Calendar software
 cask "fantastical"
-# Web browser
 cask "firefox"
-# Icon font for programming languages, tools and technology logos
-cask "font-devicons"
-# Hack patched with Nerd Fonts developer icons
-cask "font-hack-nerd-font"
-# Narrow monospaced coding typeface with configurable character shapes
-cask "font-iosevka"
-# Iosevka Term patched with Nerd Fonts developer icons
-cask "font-iosevka-term-nerd-font"
-# Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# Web browser
 cask "google-chrome"
 cask "graphiql"
-# HTTP and GraphQL Client
 cask "insomnia"
-# Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
-# End-to-end encryption software
 cask "keybase"
-# Open-source keystroke visualiser
 cask "keycastr"
-# Kubernetes IDE
 cask "lens"
-# Animated screen capture application
 cask "licecap"
-# Provides access to camera controls
 cask "logitech-camera-settings"
-# Adaptive brightness for external displays
 cask "lunar"
-# Open-source Markdown editor
 cask "macdown"
-# Provides updates to various Microsoft products
 cask "microsoft-auto-update"
-# Email client
 cask "microsoft-outlook"
-# Meet, chat, call, and collaborate in just one place
 cask "microsoft-teams"
-# Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
-# Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
-# Get up and running with large language models locally
 cask "ollama-app"
-# Local-first, agent-native design tool
 cask "open-design"
-# Browse, manage, inspect containers and images
 cask "podman-desktop"
-# App wrapper for Postgres
 cask "postgres-app"
-# GUI client for PostgreSQL databases
 cask "postico"
-# Collaboration platform for API development
 cask "postman"
-# VPN client focusing on security
 cask "protonvpn"
-# HTTP client that helps testing and describing APIs
 cask "rapidapi"
-# Tool for sending personal documents to Kindles from Macs
 cask "send-to-kindle"
 cask "sequel-pro"
-# Plugin for AWS CLI to start and end sessions that connect to managed instances
 cask "session-manager-plugin"
-# Instant messaging application focusing on security
 cask "signal"
-# Team communication and collaboration software
 cask "slack"
-# Command-line client for connecting to Snowflake
 cask "snowflake-snowsql"
-# Music streaming service
 cask "spotify"
-# Video game digital distribution service
 cask "steam"
-# Text editor for code, markup and prose
 cask "sublime-text"
-# Native GUI tool for relational databases
 cask "tableplus"
-# Open-source code editor
 cask "visual-studio-code"
-# Multimedia player
 cask "vlc"
-# Multiplayer code editor
 cask "zed"
-# Share, organise and collaborate on designs
 cask "zeplin"
 cask "zsa-wally"
+
+# Fonts
+cask "font-devicons"
+cask "font-hack-nerd-font"
+cask "font-iosevka"
+cask "font-iosevka-term-nerd-font"
+
+# App Store apps
 mas "GarageBand", id: 682658836
 mas "iMovie", id: 408981434
 mas "Keynote", id: 409183694
@@ -359,12 +137,6 @@ mas "Okta Verify", id: 490179405
 mas "Pages", id: 409201541
 mas "WhatsApp", id: 310633997
 mas "Xcode", id: 497799835
+
+# Editor extensions
 vscode "wizcloud.wiz-vscode"
-# ASDF runtimes link to these libraries. Do not remove them.
-brew "libb2"
-brew "libffi"
-brew "libomp"
-brew "openssl@3"
-brew "readline"
-brew "sqlite"
-brew "zlib"
