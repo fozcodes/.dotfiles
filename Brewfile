@@ -1,6 +1,5 @@
 tap "heroku/brew"
 tap "homebrew/core"
-tap "leohenon/tap"
 tap "manojkarthick/tap"
 tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
 tap "tobi/try", "https://github.com/tobi/try"
@@ -8,8 +7,6 @@ tap "tobi/try", "https://github.com/tobi/try"
 brew "adns"
 # Cryptographic recipes and primitives for Python
 brew "cryptography"
-# Relational database with version control, for beads in server mode
-brew "dolt"
 # NaCl networking and cryptography library
 brew "libsodium"
 # C library SSHv1/SSHv2 client and server protocols
@@ -24,8 +21,6 @@ brew "podman"
 brew "xz"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
-# Automate deployment, configuration, and upgrading
-brew "ansible"
 # Codec library for encoding and decoding AV1 video streams
 brew "aom"
 # Get stuff done with container-native workflows for Kubernetes
@@ -42,8 +37,6 @@ brew "pcre2"
 brew "git"
 # Extendable version manager with support for Ruby, Node.js, Erlang & more
 brew "asdf"
-# MPEG-4 command-line tool
-brew "atomicparsley"
 # Automatic configure script builder
 brew "autoconf"
 # Tool for generating GNU Standards-compliant Makefiles
@@ -90,10 +83,6 @@ brew "pixman"
 brew "cairo"
 # Cross-platform make
 brew "cmake"
-# Dependency manager for Cocoa projects
-brew "cocoapods"
-# POSIX-compliant descendant of NetBSD's ash (the Almquist SHell)
-brew "dash-shell"
 # AV1 decoder targeted to be small and fast
 brew "dav1d"
 # Standard XML representation system for technical documents
@@ -188,10 +177,6 @@ brew "zeromq"
 brew "zimg"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
-# Collection of GNU find, xargs, and locate
-brew "findutils"
-# Lightweight scripting language for querying databases
-brew "flux"
 # Development kit for the Java programming language
 brew "openjdk"
 # XSL-FO print formatter for making PDF or PS documents
@@ -210,8 +195,6 @@ brew "gdk-pixbuf"
 brew "ghostscript"
 # Command-line option parsing utility
 brew "gnu-getopt"
-# GNU implementation of the famous stream editor
-brew "gnu-sed"
 # Common error values for all GnuPG components
 brew "libgpg-error"
 # Assuan IPC Library
@@ -226,10 +209,6 @@ brew "libusb"
 brew "npth"
 # Passphrase entry dialog utilizing the Assuan protocol
 brew "pinentry"
-# GNU Privacy Guard (OpenPGP)
-brew "gnupg"
-# Open source programming language to build simple/reliable/efficient software
-brew "go"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
 # Generate introspection data for GObject libraries
@@ -244,14 +223,8 @@ brew "gts"
 brew "librsvg"
 # Generic library support script
 brew "libtool"
-# Graph visualization software from AT&T and Bell Labs
-brew "graphviz"
-# GitHub Markdown previewer
-brew "grip"
 # GNU Ubiquitous Intelligent Language for Extensions
 brew "guile"
-# Agent multiplexer that lives in your terminal
-brew "herdr"
 # Open h.265 video codec implementation
 brew "libde265"
 # Database of common MIME types
@@ -288,16 +261,8 @@ brew "libtermkey"
 brew "libvterm"
 # C XSLT library for GNOME
 brew "libxslt"
-# Fast, distributed, high performance gradient boosting framework
-brew "lightgbm"
-# Package manager for the Lua programming language
-brew "luarocks"
 # Bare libuv bindings for lua
 brew "luv"
-# Utility for directing compilation
-brew "make"
-# Mac App Store command-line interface
-brew "mas"
 # Library for a binary-based efficient data interchange format
 brew "msgpack"
 # Open source relational database management system
@@ -314,26 +279,16 @@ brew "nghttp2"
 brew "ninja"
 # Optimized BLAS library
 brew "openblas"
-# Tokencode generator compatible with RSA SecurID 128-bit (AES)
-brew "stoken"
-# Development kit for the Java programming language
-brew "openjdk@11"
 # Development kit for the Java programming language
 brew "openjdk@21"
-# Apache Parquet command-line tools and utilities
-brew "parquet-cli"
 # Highly capable, feature-rich programming language
 brew "perl"
 # Object-relational database system
 brew "postgresql@16"
-# Implements djb's redo: an alternative to make
-brew "redo"
 # Build applications with serverless architectures
 brew "serverless"
 # Monitors sleep, wakeup, and idleness of a Mac
 brew "sleepwatcher", restart_service: :changed
-# Sparklines for the shell
-brew "spark"
 # Tool Command Language
 brew "tcl-tk"
 # User interface to the TELNET protocol
@@ -342,22 +297,14 @@ brew "telnet"
 brew "texlive"
 # Programmatically correct mistyped console commands
 brew "thefuck"
-# Granddaddy of HTML tools, with support for modern standards
-brew "tidy-html5"
-# Instant terminal sharing
-brew "tmate"
 # ODBC 3 connectivity for UNIX
 brew "unixodbc"
-# Vi 'workalike' with many additional features
-brew "vim"
 # Cross-platform C++ GUI toolkit
 brew "wxwidgets"
 # Convert XML to another format (based on XSL or other tools)
 brew "xmlto"
 # Fast CSV toolkit written in Rust
 brew "xsv"
-# JavaScript package manager
-brew "yarn"
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password
