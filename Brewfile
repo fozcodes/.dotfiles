@@ -190,8 +190,6 @@ brew "zimg"
 brew "ffmpeg"
 # Collection of GNU find, xargs, and locate
 brew "findutils"
-# User-friendly command-line shell for UNIX-like operating systems
-brew "fish"
 # Lightweight scripting language for querying databases
 brew "flux"
 # Development kit for the Java programming language
