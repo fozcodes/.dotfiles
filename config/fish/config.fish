@@ -34,6 +34,11 @@ set -gx NIX_CONFIG "extra-experimental-features = nix-command flakes"
 
 set BREW_HOME "$HOMEBREW_PREFIX"
 
+# Fish from Nix does not search for completions from Homebrew.
+if test -d "$HOMEBREW_PREFIX/share/fish/vendor_completions.d"
+  set -a fish_complete_path "$HOMEBREW_PREFIX/share/fish/vendor_completions.d"
+end
+
 # Skip brew bundle's Go dumper: no Go binaries installed, and its `go` probe
 # fails under brew's scrubbed PATH (asdf shim can't find `asdf`).
 set -gx HOMEBREW_BUNDLE_DUMP_NO_GO 1
