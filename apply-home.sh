@@ -29,10 +29,6 @@ if ! command -v nix >/dev/null 2>&1 && [[ -r /nix/var/nix/profiles/default/etc/p
   source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
   set -u
 fi
-if ! command -v home-manager >/dev/null 2>&1 && [[ -x "$HOME/.nix-profile/bin/home-manager" ]]; then
-  PATH="$HOME/.nix-profile/bin:$PATH"
-  export PATH
-fi
 
 flake="path:$DOTFILES_NIX_ROOT/nix"
 generation="$(nix build --impure --no-link --print-out-paths "$flake#homeConfigurations.current.activationPackage")"
@@ -59,4 +55,6 @@ if "$check_only"; then
   exit 0
 fi
 
-exec home-manager --flake "$flake#current" --impure switch
+# "home-manager switch" runs the same program. Run it directly so that a new
+# computer does not need Home Manager first.
+exec "$generation/activate" --driver-version 1

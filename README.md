@@ -3,6 +3,40 @@
 Home Manager links these files into the home directory. See
 [nix/README.md](nix/README.md).
 
+### Set up a new computer
+
+1. Clone the repository. On macOS, `git` asks to install the command line tools
+   first.
+
+   ```sh
+   git clone https://github.com/fozcodes/.dotfiles.git ~/.dotfiles
+   cd ~/.dotfiles
+   ```
+
+2. Run `./bootstrap.sh`. It creates `machine.toml` and stops.
+3. Edit `machine.toml` for this computer.
+4. Copy the private files from another computer, if you need them:
+   `gitconfig.private` and `pi/agent/AGENTS-PRIVATE.md`.
+5. Run `./bootstrap.sh` again. It installs Nix and applies the configuration. If
+   it finds files that Home Manager does not manage, it lists them and stops.
+6. On macOS, edit `Brewfile` if this computer needs less software, then run
+   `./install_brews.sh`.
+7. To use Fish as the login shell, run these commands:
+
+   ```sh
+   command -v fish | sudo tee -a /etc/shells
+   chsh -s "$(command -v fish)"
+   ```
+
+8. Create an SSH key and add it to GitHub:
+
+   ```sh
+   ssh-keygen -t ed25519
+   ```
+
+9. Add the ASDF plugins that your projects need. For example, run
+   `asdf plugin add nodejs`.
+
 ### Herdr
 
 `vim-herdr-navigation` is pinned as a Git submodule under

@@ -1,69 +1,54 @@
 #!/usr/bin/env bash
+# Sets up a computer from a new clone: installs Nix and applies this configuration.
+# You can run it again at any time. It does not install Homebrew software.
+set -euo pipefail
 
-sudo softwareupdate --install-rosetta
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+NIX_PROFILE_SCRIPT="${NIX_PROFILE_SCRIPT:-/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh}"
 
-#install brew and brews
-./install_brews.sh
+load_nix() {
+  if ! command -v nix >/dev/null 2>&1 && [[ -r "$NIX_PROFILE_SCRIPT" ]]; then
+    # The Nix profile script can refer to unset variables.
+    set +u
+    source "$NIX_PROFILE_SCRIPT"
+    set -u
+  fi
+  command -v nix >/dev/null 2>&1
+}
 
-if [ ! -d "$HOME/.asdf" ]; then
- #install asdf for package management
- git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.14.0
- echo '. "$HOME/.asdf/asdf.sh"' >> ~/.zshrc
- source ~/.zshrc
-fi
+install_nix() {
+  local installer
+  installer="$(mktemp "${TMPDIR:-/tmp}/nix-installer.XXXXXXXX")"
+  printf 'Installing Nix. The official installer uses sudo and changes the system shell profiles.\n'
+  curl --fail --location --output "$installer" https://nixos.org/nix/install
+  sh "$installer" --daemon
+  rm -f "$installer"
+}
 
-# setup ssh keys (You'll need to gen one...)
-mkdir -p ~/.ssh
-[ -e ~/.ssh/config ] || cp ./config/ssh/config ~/.ssh/config
-ssh-keygen -t rsa -b 4096 -C "ian@codeguy.io"
-ssh-add -apple-use-keychain ~/.ssh/id_rsa
+case "$(uname -s)" in
+  Darwin | Linux) ;;
+  *)
+    printf 'Unsupported operating system: %s\n' "$(uname -s)" >&2
+    exit 1
+    ;;
+esac
 
-ssh-keygen -t ed25519 -C "ian@codeguy.io"
-ssh-add --apple-use-keychain ~/.ssh/id_ed25519
-
-echo "Now go update your Github settings with your new SSH key (the good one!) and then press Enter to continue..."
-read -r
-
-# install erlang
-asdf plugin add erlang
-
-# install elixir
-asdf plugin add elixir
-
-# install node
-asdf plugin add nodejs
-
-# install terraform
-asdf plugin add terraform
-
-# install Lua
-asdf plugin add lua
-
-# install Python
-asdf plugin add python
-
-# install Poetry
-asdf plugin add poetry
-
-
-#install
-
-# setup fonts
-git clone git@github.com:powerline/fonts.git
-./fonts/install.sh
-rm -rf .fonts
-
-# setup fish
-grep -qF "/opt/homebrew/bin/fish" /etc/shells || echo "/opt/homebrew/bin/fish" | sudo tee -a /etc/shells
-chsh -s /opt/homebrew/bin/fish
-# curl -L https://get.oh-my.fish | fish
-# omf install agnoster
-# omf theme agnoster
-
-# install Nix and Home Manager, then link the dotfiles
-./bootstrap-nix.sh
-if [ ! -f machine.toml ]; then
+if [[ ! -f machine.toml ]]; then
   cp machine.example.toml machine.toml
-  "${EDITOR:-vi}" machine.toml
+  printf 'Created machine.toml. Edit it for this computer, then run this script again.\n'
+  exit 0
 fi
+
+if ! load_nix; then
+  install_nix
+  if ! load_nix; then
+    printf 'Nix is not available in this shell. Open a new terminal and run this script again.\n' >&2
+    exit 1
+  fi
+fi
+
+# The submodules are public. HTTPS works before this computer has an SSH key.
+git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive
+
 ./apply-home.sh
+printf 'The configuration is applied. For the remaining steps, see README.md.\n'

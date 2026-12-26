@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the apply script with fake nix and home-manager commands.
+# Tests the apply script with a fake nix command and a fake generation.
 set -euo pipefail
 
 SOURCE_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
@@ -20,13 +20,13 @@ cat > "$TEST_DIR/bin/nix" <<'MOCK'
 printf '%s\n' "$@" > "$TEST_DIR/nix-arguments"
 printf '%s\n' "$TEST_DIR/generation"
 MOCK
-cat > "$TEST_DIR/bin/home-manager" <<'MOCK'
+cat > "$TEST_DIR/generation/activate" <<'MOCK'
 #!/bin/sh
-printf '%s\n' "$@" > "$TEST_DIR/arguments"
+printf '%s\n' "$*" > "$TEST_DIR/arguments"
 printf '%s\n' "$DOTFILES_NIX_ROOT" > "$TEST_DIR/root"
 printf '%s\n' "$NIX_CONFIG" > "$TEST_DIR/nix-config"
 MOCK
-chmod +x "$TEST_DIR/bin/nix" "$TEST_DIR/bin/home-manager"
+chmod +x "$TEST_DIR/bin/nix" "$TEST_DIR/generation/activate"
 
 fail() { printf '%s\n' "$1" >&2; exit 1; }
 expect_refusal() {
@@ -66,9 +66,7 @@ for path in "${managed[@]}"; do ln -s "/nix/store/example-home-manager-files/$pa
 bash "$ROOT/apply-home.sh"
 [[ "$(< "$TEST_DIR/root")" == "$ROOT" ]]
 grep -Fxq "path:$ROOT/nix#homeConfigurations.current.activationPackage" "$TEST_DIR/nix-arguments"
-grep -Fxq "path:$ROOT/nix#current" "$TEST_DIR/arguments"
-grep -Fxq -- '--impure' "$TEST_DIR/arguments"
-grep -Fxq 'switch' "$TEST_DIR/arguments"
+grep -Fxq -- '--impure' "$TEST_DIR/nix-arguments"
 grep -Fq 'extra-experimental-features = nix-command flakes' "$TEST_DIR/nix-config"
 
 printf 'Home Manager apply tests passed.\n'
