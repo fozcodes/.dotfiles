@@ -1,22 +1,16 @@
 # Homebrew installs only the software that Nix does not manage. Homebrew adds
 # dependencies by itself, so list only the software that you want.
 
-tap "heroku/brew"
 tap "homebrew/core"
-tap "manojkarthick/tap"
 tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
-tap "tobi/try", "https://github.com/tobi/try"
 
 # Tools that Nix does not have, or has only in an older version.
 brew "argo"
 brew "ffmpeg"
-brew "heroku/brew/heroku", trusted: true
-brew "manojkarthick/tap/pqrs", trusted: true
 brew "neovim"
 brew "serverless"
 brew "telnet"
 brew "thefuck"
-brew "tobi/try/try", trusted: true
 brew "xsv"
 
 # Tools that can move to Nix later.

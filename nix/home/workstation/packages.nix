@@ -21,10 +21,12 @@
     herdr
     mkcert
     nushell
+    pqrs
     siege
     xan
     yarn
     (callPackage ../../packages/playwright-cli { })
+    (callPackage ../../packages/try.nix { })
 
     # Documents and files
     graphviz
