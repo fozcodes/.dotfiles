@@ -41,6 +41,7 @@
     graphviz
     html-tidy
     magic-wormhole
+    pandoc # JupyterLab exports notebooks with this.
     python3Packages.weasyprint
     tealdeer # Installs the tldr command.
     (callPackage ../../packages/leaf.nix { })

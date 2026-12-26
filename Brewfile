@@ -4,26 +4,15 @@
 tap "homebrew/core"
 tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
 
-# Tools that Nix does not have, or has only in an older version.
-brew "argo"
-brew "ffmpeg"
-brew "neovim"
+# Tools that Nix does not have.
 brew "serverless"
-brew "telnet"
 brew "thefuck"
 brew "xsv"
 
-# Tools that can move to Nix later.
-brew "bash-completion"
-brew "ghostscript"
-brew "imagemagick"
-brew "jupyterlab"
-brew "podman"
-brew "tesseract"
+# Nix has an older version, and this one is large.
 brew "texlive"
 
-# ASDF, and the libraries that its runtimes link to. Do not remove a library while a runtime uses it.
-brew "asdf"
+# Libraries that ASDF runtimes link to. Do not remove a library while a runtime uses it.
 brew "gcc"
 brew "gdbm"
 brew "gettext"
