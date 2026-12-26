@@ -56,8 +56,6 @@ brew "bash-completion"
 brew "oniguruma"
 # Garbage collector for C and C++
 brew "bdw-gc"
-# High performance key/value database
-brew "berkeley-db"
 # Get/set bluetooth power and discoverable state
 brew "blueutil"
 # Generic-purpose lossless compression algorithm by Google
@@ -106,8 +104,6 @@ brew "docbook-xsl"
 brew "libogg"
 # Free lossless audio codec
 brew "flac"
-# Minimalistic plugin API for video effects
-brew "frei0r"
 # Implementation of the Unicode BiDi algorithm
 brew "fribidi"
 # Library and utilities for processing GIFs
@@ -164,8 +160,6 @@ brew "opus"
 brew "libsndfile"
 # High quality, one-dimensional sample-rate conversion library
 brew "libsoxr"
-# Transcode video stabilization plugin
-brew "libvidstab"
 # VP8/VP9 video codec
 brew "libvpx"
 # Audio codecs extracted from Android open source project
@@ -180,20 +174,14 @@ brew "rubberband"
 brew "sdl2-compat"
 # Compression/decompression library aiming for high speed
 brew "snappy"
-# Audio codec designed for speech
-brew "speex"
 # Secure Reliable Transport
 brew "srt"
 # OCR (Optical Character Recognition) engine
 brew "tesseract"
-# Open video compression format
-brew "theora"
 # H.264/AVC encoder
 brew "x264"
 # H.265/HEVC encoder
 brew "x265"
-# High-performance, high-quality MPEG-4 video library
-brew "xvid"
 # High-performance, asynchronous messaging library
 brew "zeromq"
 # Scaling, colorspace conversion, and dithering library
@@ -282,8 +270,6 @@ brew "libzip"
 brew "imagemagick"
 # Implementation of malloc emphasizing fragmentation avoidance
 brew "jemalloc"
-# Image manipulation library
-brew "jpeg"
 # Multi-platform support library with a focus on asynchronous I/O
 brew "libuv"
 # Interactive environments for writing and running code
@@ -338,16 +324,12 @@ brew "openjdk@11"
 brew "openjdk@21"
 # Apache Parquet command-line tools and utilities
 brew "parquet-cli"
-# Perl compatible regular expressions library
-brew "pcre"
 # Highly capable, feature-rich programming language
 brew "perl"
 # Object-relational database system
 brew "postgresql@16"
 # Implements djb's redo: an alternative to make
 brew "redo"
-# Tool for downloading RTMP streaming media
-brew "rtmpdump"
 # Build applications with serverless architectures
 brew "serverless"
 # Monitors sleep, wakeup, and idleness of a Mac

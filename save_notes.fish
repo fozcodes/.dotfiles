@@ -1,2 +1,2 @@
-#!/opt/homebrew/bin/fish
+#!/usr/bin/env fish
 save_your_damn_notes
