@@ -45,7 +45,7 @@
       useCases = {
         mac-workstation = mkHome {
           system = "aarch64-darwin";
-          machine = { use = "workstation"; features = [ "rex" ]; };
+          machine = { use = "workstation"; features = [ "rex" "bluetooth-sleep" ]; };
         };
         linux-workstation = mkHome {
           system = "x86_64-linux";

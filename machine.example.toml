@@ -4,5 +4,7 @@
 # Required: "workstation" or "server". A server must run Linux.
 use = "workstation"
 
-# Optional modules: "rex" (workstation only).
+# Optional modules:
+#   "rex"              Rex configuration (workstation only)
+#   "bluetooth-sleep"  Bluetooth off while the computer sleeps (macOS only)
 features = []
