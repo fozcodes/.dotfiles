@@ -1,14 +1,32 @@
+# Command-line tools for a computer with a desktop.
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    beads
+    # Cloud
+    aws-iam-authenticator
+    awscli2
     databricks-cli
+    k9s
     kubectl
-    nushell
+    kubeseal
+    openconnect
     podman-compose
-    python3Packages.weasyprint
+    saml2aws
     snowflake-cli
-    (callPackage ../../packages/leaf.nix { })
+
+    # Development
+    beads
+    exercism
+    mkcert
+    nushell
+    siege
+    xan
     (callPackage ../../packages/playwright-cli { })
+
+    # Documents and files
+    magic-wormhole
+    python3Packages.weasyprint
+    tealdeer # Installs the tldr command.
+    (callPackage ../../packages/leaf.nix { })
   ];
 }

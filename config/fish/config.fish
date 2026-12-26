@@ -41,6 +41,8 @@ set -gx HOMEBREW_BUNDLE_DUMP_NO_GO 1
 
 fish_add_path -p $BREW_HOME/opt/postgresql@16/bin
 fish_add_path -p $BREW_HOME/bin
+# Prefer Nix tools to Homebrew tools with the same name.
+fish_add_path -p -m $HOME/.nix-profile/bin
 fish_add_path -p $HOME/.asdf/shims
 fish_add_path -p -m $HOME/.pi/agent/bin
 

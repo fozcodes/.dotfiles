@@ -6,10 +6,10 @@ SCRIPT_PATH="$SCRIPT_DIR/$(basename -- "${BASH_SOURCE[0]}")"
 REX_BIN="${REX_BIN:-$(command -v rex || true)}"
 JQ_BIN="${JQ_BIN:-$(command -v jq || true)}"
 FZF_BIN="${FZF_BIN:-$(command -v fzf || true)}"
-for candidate in /opt/homebrew/bin/jq /usr/local/bin/jq /usr/bin/jq; do
+for candidate in "$HOME/.nix-profile/bin/jq" /opt/homebrew/bin/jq /usr/local/bin/jq /usr/bin/jq; do
   if [[ -z "$JQ_BIN" && -x "$candidate" ]]; then JQ_BIN="$candidate"; fi
 done
-for candidate in /opt/homebrew/bin/fzf /usr/local/bin/fzf; do
+for candidate in "$HOME/.nix-profile/bin/fzf" /opt/homebrew/bin/fzf /usr/local/bin/fzf; do
   if [[ -z "$FZF_BIN" && -x "$candidate" ]]; then FZF_BIN="$candidate"; fi
 done
 rex_app_binary="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"

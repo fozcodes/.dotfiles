@@ -1,4 +1,38 @@
+# Command-line tools that every computer gets, servers included.
 { pkgs, ... }:
 {
-  home.packages = with pkgs; [ btop cloudflared pwgen tree-sitter yq-go ];
+  home.packages = with pkgs; [
+    # Shell
+    direnv
+    fish
+    fzf
+    peco
+    starship
+    tmux
+
+    # Files and text
+    bat
+    fd
+    jq
+    less
+    lsd
+    ripgrep
+    tree
+    yq-go
+
+    # Version control
+    gh
+    git
+    git-filter-repo
+    jujutsu
+    tree-sitter
+
+    # System and network
+    btop
+    cloudflared
+    htop
+    pwgen
+    tcptraceroute
+    wget
+  ];
 }

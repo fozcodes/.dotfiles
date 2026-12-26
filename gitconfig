@@ -34,8 +34,6 @@
   account = codeguy
 [init]
   defaultBranch = main
-[hub]
-  protocol = ssh
 [credential]
   helper = osxkeychain
 [url "git@github.com:"]

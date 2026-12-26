@@ -6,9 +6,9 @@ herdr="${HERDR_BIN_PATH:-herdr}"
 plugin_root="${HERDR_PLUGIN_ROOT:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)}"
 
 fzf_bin="$(command -v fzf || true)"
-if [[ -z "$fzf_bin" && -x /opt/homebrew/bin/fzf ]]; then
-  fzf_bin=/opt/homebrew/bin/fzf
-fi
+for candidate in "$HOME/.nix-profile/bin/fzf" /opt/homebrew/bin/fzf; do
+  if [[ -z "$fzf_bin" && -x "$candidate" ]]; then fzf_bin="$candidate"; fi
+done
 if [[ -z "$fzf_bin" ]]; then
   printf 'agent-picker: fzf not found\n' >&2
   exit 1
