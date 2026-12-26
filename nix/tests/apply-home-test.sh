@@ -13,10 +13,18 @@ mkdir -p "$HOME/.config" "$TEST_DIR/bin" "$ROOT" "$FILES/.config" "$FILES/Librar
 cp "$SOURCE_ROOT/apply-home.sh" "$ROOT/"
 
 managed=(.vimrc .config/example-directory "Library/LaunchAgents/name with spaces.plist")
-for path in "${managed[@]}"; do ln -s "/nix/store/example/$path" "$FILES/$path"; done
+# As in Home Manager, each entry is a link to a link to the repository.
+mkdir -p "$TEST_DIR/store" "$ROOT/config/example-directory/nested" "$ROOT/Library/LaunchAgents"
+for path in "${managed[@]}"; do
+  source="$ROOT/${path#.}"
+  [[ -e "$source" ]] || printf 'content\n' > "$source"
+  ln -s "$source" "$TEST_DIR/store/${path//\//-}"
+  ln -s "$TEST_DIR/store/${path//\//-}" "$FILES/$path"
+done
 
 cat > "$TEST_DIR/bin/nix" <<'MOCK'
 #!/bin/sh
+if [ "$1" = eval ]; then printf '.app/settings.json'; exit; fi
 printf '%s\n' "$@" > "$TEST_DIR/nix-arguments"
 printf '%s\n' "$TEST_DIR/generation"
 MOCK
@@ -63,6 +71,30 @@ for path in "${managed[@]}"; do
     rm -r "$target"
   done
 done
+
+# rcm links: one file, a real directory of links, and a link to a deleted settings file.
+old_directory="$HOME/.config/example-directory"
+make_old_links() {
+  mkdir -p "$old_directory/nested" "$HOME/.app"
+  ln -s "$ROOT/vimrc" "$HOME/.vimrc"
+  ln -s "$ROOT/config/example-directory/nested/deleted" "$old_directory/nested/deleted"
+  ln -s "$ROOT/app/settings.json" "$HOME/.app/settings.json"
+}
+make_old_links
+expect_refusal 'old links without the option'
+grep -q -- '--replace-old-links' "$TEST_DIR/output"
+[[ -L "$HOME/.vimrc" ]] || fail 'Must not move links without the option.'
+printf 'local\n' > "$old_directory/local-file"
+expect_refusal 'a local file between old links' --replace-old-links
+[[ -L "$HOME/.vimrc" && -f "$old_directory/local-file" ]] || fail 'A refused run must move nothing.'
+rm "$old_directory/local-file"
+bash "$ROOT/apply-home.sh" --replace-old-links > "$TEST_DIR/output"
+for path in .vimrc .config/example-directory .app/settings.json; do
+  [[ ! -e "$HOME/$path" && ! -L "$HOME/$path" ]] || fail "Must move the old link: $path"
+done
+[[ "$(find "$HOME/.local/state/dotfiles" -type l | wc -l | tr -d ' ')" == 3 ]] || fail 'Must keep the old links.'
+[[ -e "$TEST_DIR/arguments" ]] || fail 'Must apply after it moves the old links.'
+rm "$TEST_DIR/arguments" "$TEST_DIR/recorded"
 
 bash "$ROOT/apply-home.sh" --check > "$TEST_DIR/output"
 [[ ! -e "$TEST_DIR/arguments" && ! -e "$TEST_DIR/recorded" ]] || fail '--check must not record or activate.'

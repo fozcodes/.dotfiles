@@ -19,6 +19,7 @@ Home Manager links these files into the home directory. See
    `gitconfig.private` and `pi/agent/AGENTS-PRIVATE.md`.
 5. Run `./bootstrap.sh` again. It installs Nix and applies the configuration. If
    it finds files that Home Manager does not manage, it lists them and stops.
+   If it lists only old links from rcm, run `./apply-home.sh --replace-old-links`.
 6. On macOS, edit `Brewfile` if this computer needs less software, then run
    `./install_brews.sh`.
 7. To use Fish as the login shell, run these commands:
