@@ -19,6 +19,7 @@
     lsd
     ripgrep
     tree
+    vim
     yq-go
 
     # Version control
@@ -31,6 +32,7 @@
     # System and network
     btop
     cloudflared
+    gnupg
     htop
     pwgen
     tcptraceroute

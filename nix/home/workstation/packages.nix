@@ -13,17 +13,22 @@
     podman-compose
     saml2aws
     snowflake-cli
+    stoken
 
     # Development
     beads
     exercism
+    herdr
     mkcert
     nushell
     siege
     xan
+    yarn
     (callPackage ../../packages/playwright-cli { })
 
     # Documents and files
+    graphviz
+    html-tidy
     magic-wormhole
     python3Packages.weasyprint
     tealdeer # Installs the tldr command.
