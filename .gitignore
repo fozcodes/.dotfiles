@@ -10,6 +10,7 @@ config/nvim/lua/local_pyright.lua
 
 gitconfig.private
 machine.toml
+*.overrides.json
 pi/agent/AGENTS-PRIVATE.md
 
 .envrc

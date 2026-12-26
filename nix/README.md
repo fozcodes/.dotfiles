@@ -42,6 +42,21 @@ same path with a leading dot, except for paths in `Library/`:
 - `dotfiles.private` is for files that Git ignores. A missing file gives a
   warning and no link.
 
+## Settings that an app also writes
+
+Some apps write to their own settings file. For these files, `dotfiles.mergedJson`
+keeps a real file in the home directory. Each apply sets the keys from two files
+in the repository and keeps all other keys:
+
+- `<name>.shared.json` applies to every computer.
+- `<name>.overrides.json` is optional and applies to this computer only. Git
+  ignores it. A value replaces the shared value. List entries are added to the
+  shared list.
+
+A change that the app makes to one of these keys lasts until the next apply. To
+keep the change, edit the file in the repository. Do not put secrets in these
+files.
+
 ## Live links
 
 Home Manager links managed files and directories to their sources outside the

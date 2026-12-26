@@ -38,9 +38,13 @@ done
 if managed_paths linux-personal 2>/dev/null | grep -q '^Library/'; then fail 'Linux must not link Library/ paths.'; fi
 managed_paths darwin-personal 2>/dev/null | grep -q '^Library/' || fail 'macOS must link the LaunchAgent.'
 
+
 mv "$DOTFILES_NIX_ROOT/tmux.conf" "$TEST_DIR/"
 expect_failure 'managed path tmux.conf is missing' darwin-work --raw --apply 'c: c.activationPackage.drvPath'
 mv "$TEST_DIR/tmux.conf" "$DOTFILES_NIX_ROOT/"
+mv "$DOTFILES_NIX_ROOT/pi/agent/settings.shared.json" "$TEST_DIR/"
+expect_failure 'pi/agent/settings.shared.json are missing' darwin-work --raw --apply 'c: c.activationPackage.drvPath'
+mv "$TEST_DIR/settings.shared.json" "$DOTFILES_NIX_ROOT/pi/agent/"
 
 expect_failure 'machine.toml is missing' current --raw --apply 'c: c.activationPackage.drvPath'
 machine() { printf '%s\n' "$1" > "$DOTFILES_NIX_ROOT/machine.toml"; }

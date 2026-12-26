@@ -1,11 +1,13 @@
 # Coding agents keep credentials and sessions in the same directories, so link files one by one.
 {
+  # Pi keeps its model, provider, and other settings for each computer.
+  dotfiles.mergedJson.".pi/agent/settings.json" = "pi/agent/settings";
+
   dotfiles.live = [
     "claude/CLAUDE.md"
     "claude/claude-instructions.md"
     "pi/agent/AGENTS.md"
     "pi/agent/keybindings.json"
-    "pi/agent/settings.json"
     "pi/agent/mcp.json"
     "pi/agent/skill-publishers.json"
     "pi/agent/themes/opencode-shade.json"

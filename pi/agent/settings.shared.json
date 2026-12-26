@@ -1,0 +1,34 @@
+{
+  "packages": [
+    {
+      "source": "npm:pi-subagents",
+      "extensions": ["-index.ts"],
+      "skills": [],
+      "prompts": []
+    },
+    {
+      "source": "npm:@raquezha/noleaks@0.0.5",
+      "extensions": ["+extensions/noleaks/index.ts"]
+    },
+    "git:github.com/dmmulroy/pi-web-tools",
+    "npm:pi-context-view",
+    {
+      "source": "npm:pi-goal-x",
+      "extensions": ["+extensions/goal.ts"]
+    },
+    "npm:@earendil-works/pi-voice"
+  ],
+  "extensions": [
+    "+extensions/usage-dashboard/index.ts",
+    "+extensions/shaded-input.ts",
+    "+extensions/btw.ts"
+  ],
+  "theme": "opencode-shade",
+  "hideThinkingBlock": true,
+  "markdown": {
+    "mermaid": "final"
+  },
+  "terminal": {
+    "clearOnShrink": true
+  }
+}

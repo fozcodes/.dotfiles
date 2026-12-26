@@ -3,6 +3,7 @@
 {
   imports = [
     ./links.nix
+    ./merged.nix
     ./packages.nix
     ./shell.nix
     ./terminals.nix
