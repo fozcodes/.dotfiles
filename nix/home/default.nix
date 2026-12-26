@@ -1,4 +1,5 @@
-# Configuration that every computer gets. ./darwin adds the macOS configuration.
+# Configuration that every computer gets, servers included. ./workstation and
+# ./darwin add to it.
 { username, homeDirectory, ... }:
 {
   imports = [
@@ -6,14 +7,12 @@
     ./merged.nix
     ./packages.nix
     ./shell.nix
-    ./terminals.nix
     ./editors.nix
     ./git.nix
     ./languages.nix
     ./agents.nix
     ./herdr.nix
     ./tools.nix
-    ./rex.nix
   ];
 
   home.username = username;

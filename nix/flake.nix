@@ -23,7 +23,7 @@
         if builtins.pathExists machineFile then builtins.fromTOML (builtins.readFile machineFile)
         else throw "machine.toml is missing; copy machine.example.toml to machine.toml and edit it";
 
-      # Modules cannot choose imports from pkgs, so the platform folder is chosen here.
+      # Modules cannot choose imports from their own options, so choose the folders here.
       mkHome = { system, machine }:
         home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${system};
@@ -33,23 +33,27 @@
             homeDirectory = required "HOME";
           };
           modules = [ ./machine.nix { inherit machine; } ./home ]
+            ++ lib.optional (machine.use or null == "workstation") ./home/workstation
             ++ lib.optional (lib.hasSuffix "-darwin" system) ./home/darwin;
         };
 
-      # Generic combinations for tests. These are not real computers.
-      profiles = lib.listToAttrs (lib.concatMap ({ name, system }:
-        map (role: {
-          name = "${name}-${role}";
-          value = mkHome {
-            inherit system;
-            machine = { inherit role; features = [ "rex" ]; };
-          };
-        }) [ "work" "personal" ]) [
-          { name = "darwin"; system = "aarch64-darwin"; }
-          { name = "linux"; system = "x86_64-linux"; }
-        ]);
+      # Each supported use case, for tests. These are not real computers.
+      useCases = {
+        mac-workstation = mkHome {
+          system = "aarch64-darwin";
+          machine = { use = "workstation"; features = [ "rex" ]; };
+        };
+        linux-workstation = mkHome {
+          system = "x86_64-linux";
+          machine.use = "workstation";
+        };
+        linux-server = mkHome {
+          system = "x86_64-linux";
+          machine.use = "server";
+        };
+      };
     in {
-      homeConfigurations = profiles // {
+      homeConfigurations = useCases // {
         current = mkHome { system = builtins.currentSystem; inherit machine; };
       };
     };

@@ -37,7 +37,7 @@ expect_refusal() {
 
 expect_refusal 'missing machine.toml'
 grep -q 'machine.example.toml' "$TEST_DIR/output"
-printf 'role = "personal"\n' > "$ROOT/machine.toml"
+printf 'use = "workstation"\n' > "$ROOT/machine.toml"
 expect_refusal 'unknown argument' work-mac
 
 # Any existing target blocks activation: a file, a directory, a link into the

@@ -28,32 +28,37 @@ managed_paths() {
 mkdir "$DOTFILES_NIX_ROOT"
 git -C "$ROOT" ls-files -z | (cd "$ROOT" && xargs -0 tar -cf - ) | tar -xf - -C "$DOTFILES_NIX_ROOT"
 
-for configuration in darwin-work darwin-personal linux-work linux-personal; do
+for configuration in mac-workstation linux-workstation linux-server; do
   evaluate "$configuration" --raw --apply 'c: c.activationPackage.drvPath' > /dev/null 2> "$TEST_DIR/output" \
     || { cat "$TEST_DIR/output" >&2; fail "$configuration does not evaluate."; }
   grep -Fq 'private file gitconfig.private is missing' "$TEST_DIR/output" || fail 'A missing private file must give a warning.'
   duplicates="$(managed_paths "$configuration" 2>/dev/null | sort | uniq -d)"
   [[ -z "$duplicates" ]] || fail "Paths listed more than once: $duplicates"
 done
-if managed_paths linux-personal 2>/dev/null | grep -q '^Library/'; then fail 'Linux must not link Library/ paths.'; fi
-managed_paths darwin-personal 2>/dev/null | grep -q '^Library/' || fail 'macOS must link the LaunchAgent.'
+if managed_paths linux-workstation 2>/dev/null | grep -q '^Library/'; then fail 'Linux must not link Library/ paths.'; fi
+managed_paths mac-workstation 2>/dev/null | grep -q '^Library/' || fail 'macOS must link the LaunchAgent.'
+managed_paths linux-workstation 2>/dev/null | grep -Fxq 'config/ghostty' || fail 'A workstation must get terminal configuration.'
+if managed_paths linux-server 2>/dev/null | grep -Fxq 'config/ghostty'; then fail 'A server must not get terminal configuration.'; fi
+managed_paths linux-server 2>/dev/null | grep -Fxq 'tmux.conf' || fail 'A server must get tmux configuration.'
 
 
 mv "$DOTFILES_NIX_ROOT/tmux.conf" "$TEST_DIR/"
-expect_failure 'managed path tmux.conf is missing' darwin-work --raw --apply 'c: c.activationPackage.drvPath'
+expect_failure 'managed path tmux.conf is missing' mac-workstation --raw --apply 'c: c.activationPackage.drvPath'
 mv "$TEST_DIR/tmux.conf" "$DOTFILES_NIX_ROOT/"
 mv "$DOTFILES_NIX_ROOT/pi/agent/settings.shared.json" "$TEST_DIR/"
-expect_failure 'pi/agent/settings.shared.json are missing' darwin-work --raw --apply 'c: c.activationPackage.drvPath'
+expect_failure 'pi/agent/settings.shared.json are missing' mac-workstation --raw --apply 'c: c.activationPackage.drvPath'
 mv "$TEST_DIR/settings.shared.json" "$DOTFILES_NIX_ROOT/pi/agent/"
 
 expect_failure 'machine.toml is missing' current --raw --apply 'c: c.activationPackage.drvPath'
 machine() { printf '%s\n' "$1" > "$DOTFILES_NIX_ROOT/machine.toml"; }
 machine 'features = []'
-expect_failure 'machine.role' current --raw --apply 'c: c.config.machine.role'
-machine 'role = "other"'
-expect_failure 'machine.role' current --raw --apply 'c: c.config.machine.role'
-machine $'role = "personal"\nunknown = true'
+expect_failure 'machine.use' current --raw --apply 'c: c.config.machine.use'
+machine 'use = "other"'
+expect_failure 'machine.use' current --raw --apply 'c: c.config.machine.use'
+machine $'use = "workstation"\nunknown = true'
 expect_failure 'machine.unknown' current --raw --apply 'c: c.activationPackage.drvPath'
+machine $'use = "server"\nfeatures = ["rex"]'
+expect_failure 'rex feature needs a workstation' current --raw --apply 'c: c.activationPackage.drvPath'
 cp "$ROOT/machine.example.toml" "$DOTFILES_NIX_ROOT/machine.toml"
 evaluate current --raw --apply 'c: c.activationPackage.drvPath' > /dev/null 2>&1 || fail 'machine.example.toml must be valid.'
 if managed_paths current 2>/dev/null | grep -q 'rex'; then fail 'Rex must not be linked without its feature.'; fi

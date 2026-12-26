@@ -12,7 +12,7 @@ Describe the computer once. Git ignores `machine.toml`:
 cp machine.example.toml machine.toml
 ```
 
-Edit the role and features in the file. `nix/machine.nix` defines the permitted
+Edit the use and features in the file. `nix/machine.nix` defines the permitted
 values. Nix detects the operating system, user name, and home directory.
 
 Then run the apply script from the repository root:
@@ -32,6 +32,7 @@ may select a different Home Manager configuration.
 ## Organization
 
 - `nix/home/` has one module for each topic. Every computer gets these modules.
+- `nix/home/workstation/` has configuration for a computer with a desktop.
 - `nix/home/darwin/` has configuration for macOS only.
 - A module for an optional feature does nothing until `machine.toml` lists it.
 
@@ -78,6 +79,9 @@ Nix will copy into the store.
 
 ## Tests
 
-`nix/tests/configurations-test.sh` evaluates a generic configuration for each
-operating system and role. `nix/tests/apply-home-test.sh` tests the apply
-script. Neither test applies a configuration.
+- `nix/tests/configurations-test.sh` evaluates each supported use case: Mac
+  workstation, Linux workstation, and Linux server.
+- `nix/tests/apply-home-test.sh` tests the apply script.
+- `nix/tests/merge-json-test.sh` tests the merge of settings files.
+
+The tests do not apply a configuration.

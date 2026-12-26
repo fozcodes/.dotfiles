@@ -23,12 +23,12 @@ _Avoid_: repository owner, file owner
 ## Portability and boundaries
 
 **Machine settings**:
-The role and features of the computer that holds this clone, in the ignored `machine.toml` file. The repository does not name real computers.
+The use and features of the computer that holds this clone, in the ignored `machine.toml` file. The repository does not name real computers.
 _Avoid_: machine table, host list, platform branch
 
-**Role**:
-Whether a computer is for work or personal use.
-_Avoid_: profile, environment
+**Use**:
+What a computer is for: a workstation has a desktop, and a server does not. The operating system and the use together make a use case, such as Linux server.
+_Avoid_: role, profile, environment
 
 **Feature**:
 An optional module that a computer turns on in its machine settings.
