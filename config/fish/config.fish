@@ -27,7 +27,6 @@ end
 set PATH /usr/local/opt/make/libexec/gnubin $PATH
 set PATH /usr/local/opt/findutils/libexec/gnubin $PATH
 set PATH ~/.local/bin $PATH
-set PATH /opt/homebrew/opt/postgresql@14/bin $PATH
 set PATH ~/.rd/bin $PATH
 
 set -gx NIX_CONFIG "extra-experimental-features = nix-command flakes"
@@ -44,7 +43,6 @@ end
 set -gx HOMEBREW_BUNDLE_DUMP_NO_GO 1
 
 
-fish_add_path -p $BREW_HOME/opt/postgresql@16/bin
 fish_add_path -p $BREW_HOME/bin
 # Prefer Nix tools to Homebrew tools with the same name.
 fish_add_path -p -m $HOME/.nix-profile/bin

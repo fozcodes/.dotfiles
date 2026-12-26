@@ -3,8 +3,6 @@ tap "homebrew/core"
 tap "manojkarthick/tap"
 tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
 tap "tobi/try", "https://github.com/tobi/try"
-# C/C++ resolver library and DNS resolver utilities
-brew "adns"
 # Cryptographic recipes and primitives for Python
 brew "cryptography"
 # NaCl networking and cryptography library
@@ -45,12 +43,6 @@ brew "automake"
 brew "ncurses"
 # Programmable completion for Bash 3.2
 brew "bash-completion"
-# Regular expressions library
-brew "oniguruma"
-# Garbage collector for C and C++
-brew "bdw-gc"
-# Get/set bluetooth power and discoverable state
-brew "blueutil"
 # Generic-purpose lossless compression algorithm by Google
 brew "brotli"
 # Asynchronous DNS library
@@ -89,10 +81,6 @@ brew "dav1d"
 brew "docbook"
 # XML vocabulary to create presentation-neutral documents
 brew "docbook-xsl"
-# Ogg Bitstream Library
-brew "libogg"
-# Free lossless audio codec
-brew "flac"
 # Implementation of the Unicode BiDi algorithm
 brew "fribidi"
 # Library and utilities for processing GIFs
@@ -127,44 +115,20 @@ brew "webp"
 brew "little-cms2"
 # High dynamic-range image file format
 brew "openexr"
-# New file format for still image compression
-brew "jpeg-xl"
 # High quality MPEG Audio Layer III (MP3) encoder
 brew "lame"
 # Library for JPEG-2000 image manipulation
 brew "openjpeg"
 # Image processing and image analysis library
 brew "leptonica"
-# Subtitle renderer for the ASS/SSA subtitle format
-brew "libass"
-# Blu-Ray disc playback library for media players like VLC
-brew "libbluray"
-# Library for sample rate conversion of audio data
-brew "libsamplerate"
-# Vorbis general audio compression codec
-brew "libvorbis"
 # Audio codec
 brew "opus"
-# C library for files containing sampled sound
-brew "libsndfile"
-# High quality, one-dimensional sample-rate conversion library
-brew "libsoxr"
 # VP8/VP9 video codec
 brew "libvpx"
-# Audio codecs extracted from Android open source project
-brew "opencore-amr"
 # Framework for layout and rendering of i18n text
 brew "pango"
-# Fastest and safest AV1 video encoder
-brew "rav1e"
-# Audio time stretcher tool and library
-brew "rubberband"
 # SDL2 compatibility layer that uses SDL3 behind the scenes
 brew "sdl2-compat"
-# Compression/decompression library aiming for high speed
-brew "snappy"
-# Secure Reliable Transport
-brew "srt"
 # OCR (Optical Character Recognition) engine
 brew "tesseract"
 # H.264/AVC encoder
@@ -173,8 +137,6 @@ brew "x264"
 brew "x265"
 # High-performance, asynchronous messaging library
 brew "zeromq"
-# Scaling, colorspace conversion, and dithering library
-brew "zimg"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # Development kit for the Java programming language
@@ -211,8 +173,6 @@ brew "npth"
 brew "pinentry"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
-# Generate introspection data for GObject libraries
-brew "gobject-introspection"
 # Library for manipulating JPEG-2000 images
 brew "jasper"
 # Image manipulation
@@ -223,58 +183,34 @@ brew "gts"
 brew "librsvg"
 # Generic library support script
 brew "libtool"
-# GNU Ubiquitous Intelligent Language for Extensions
-brew "guile"
 # Open h.265 video codec implementation
 brew "libde265"
-# Database of common MIME types
-brew "shared-mime-info"
 # ISO/IEC 23008-12:2017 HEIF file format decoder and encoder
 brew "libheif"
-# C/C++ seam carving library
-brew "liblqr"
-# Library for reading RAW files from digital photo cameras
-brew "libraw"
 # C library for reading, creating, and modifying zip archives
 brew "libzip"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
-# Implementation of malloc emphasizing fragmentation avoidance
-brew "jemalloc"
 # Multi-platform support library with a focus on asynchronous I/O
 brew "libuv"
 # Interactive environments for writing and running code
 brew "jupyterlab"
-# Asynchronous event library
-brew "libev"
-# C library for creating IP packets
-brew "libnet"
-# X.Org: pthread-stubs.pc
-brew "libpthread-stubs"
 # Version of the SSL/TLS protocol forked from OpenSSL
 brew "libressl"
 # Very basic terminfo library
 brew "unibilium"
-# Library for processing keyboard entry from the terminal
-brew "libtermkey"
-# C99 library which implements a VT220 or xterm terminal emulator
-brew "libvterm"
 # C XSLT library for GNOME
 brew "libxslt"
 # Bare libuv bindings for lua
 brew "luv"
 # Library for a binary-based efficient data interchange format
 brew "msgpack"
-# Open source relational database management system
-brew "mysql"
 # Incremental parsing library
 brew "tree-sitter"
 # Clean C library for processing UTF-8 Unicode data
 brew "utf8proc"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
-# HTTP/2 C Library
-brew "nghttp2"
 # Small build system for use with gyp or CMake
 brew "ninja"
 # Optimized BLAS library
@@ -283,12 +219,8 @@ brew "openblas"
 brew "openjdk@21"
 # Highly capable, feature-rich programming language
 brew "perl"
-# Object-relational database system
-brew "postgresql@16"
 # Build applications with serverless architectures
 brew "serverless"
-# Monitors sleep, wakeup, and idleness of a Mac
-brew "sleepwatcher", restart_service: :changed
 # Tool Command Language
 brew "tcl-tk"
 # User interface to the TELNET protocol
