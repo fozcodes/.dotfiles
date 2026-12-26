@@ -1,6 +1,4 @@
 tap "anomalyco/tap", "https://github.com/anomalyco/homebrew-tap.git"
-tap "databricks/tap"
-tap "deepanshumishraa/tap"
 tap "derailed/k9s"
 tap "goles/battery"
 tap "heroku/brew"
