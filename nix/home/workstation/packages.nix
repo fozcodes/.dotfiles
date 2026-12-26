@@ -30,8 +30,11 @@
     yarn
     (callPackage ../../packages/jupyterlab.nix { })
     (callPackage ../../packages/playwright-cli { })
+    (callPackage ../../packages/serverless { })
     (callPackage ../../packages/telnet.nix { })
+    (callPackage ../../packages/thefuck.nix { })
     (callPackage ../../packages/try.nix { })
+    (callPackage ../../packages/xsv.nix { })
 
     # Documents, images, and video
     unstable.ffmpeg

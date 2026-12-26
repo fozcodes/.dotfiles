@@ -4,11 +4,6 @@
 tap "homebrew/core"
 tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
 
-# Tools that Nix does not have.
-brew "serverless"
-brew "thefuck"
-brew "xsv"
-
 # Nix has an older version, and this one is large.
 brew "texlive"
 
