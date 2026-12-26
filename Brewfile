@@ -16,6 +16,8 @@ tap "universal-ctags/universal-ctags"
 brew "adns"
 # Cryptographic recipes and primitives for Python
 brew "cryptography"
+# Relational database with version control, for beads in server mode
+brew "dolt"
 # NaCl networking and cryptography library
 brew "libsodium"
 # C library SSHv1/SSHv2 client and server protocols
@@ -24,6 +26,8 @@ brew "libssh"
 brew "libyaml"
 # Library for decimal floating point arithmetic
 brew "mpdecimal"
+# Tool for managing OCI containers and pods
+brew "podman"
 # General-purpose data compression with high compression ratio
 brew "xz"
 # Display directories as trees (with optional color/HTML output)
@@ -68,16 +72,12 @@ brew "oniguruma"
 brew "bat"
 # Garbage collector for C and C++
 brew "bdw-gc"
-# Memory upgrade for your coding agent
-brew "beads"
 # High performance key/value database
 brew "berkeley-db"
 # Get/set bluetooth power and discoverable state
 brew "blueutil"
 # Generic-purpose lossless compression algorithm by Google
 brew "brotli"
-# Resource monitor. C++ version and continuation of bashtop and bpytop
-brew "btop"
 # Asynchronous DNS library
 brew "c-ares"
 # Software library to render fonts
@@ -328,8 +328,6 @@ brew "jq"
 brew "libuv"
 # Interactive environments for writing and running code
 brew "jupyterlab"
-# Kubernetes command-line interface
-brew "kubernetes-cli"
 # Kubernetes controller and tool for one-way encrypted Secrets
 brew "kubeseal"
 # Build tool for Clojure
@@ -382,8 +380,6 @@ brew "neovim"
 brew "nghttp2"
 # Small build system for use with gyp or CMake
 brew "ninja"
-# Modern shell for the GitHub era
-brew "nushell"
 # Optimized BLAS library
 brew "openblas"
 # Tokencode generator compatible with RSA SecurID 128-bit (AES)
@@ -402,14 +398,8 @@ brew "pcre"
 brew "peco"
 # Highly capable, feature-rich programming language
 brew "perl"
-# CLI for Playwright: record/generate code, inspect selectors, take screenshots
-brew "playwright-cli"
-# Alternative to docker-compose using podman
-brew "podman-compose"
 # Object-relational database system
 brew "postgresql@16"
-# Password generator
-brew "pwgen"
 # Reattach process (e.g., tmux) to background
 brew "reattach-to-user-namespace"
 # Implements djb's redo: an alternative to make
@@ -426,8 +416,6 @@ brew "serverless"
 brew "siege"
 # Monitors sleep, wakeup, and idleness of a Mac
 brew "sleepwatcher", restart_service: :changed
-# CLI for snowflake
-brew "snowflake-cli"
 # Sparklines for the shell
 brew "spark"
 # Cross-shell prompt for astronauts
@@ -452,14 +440,10 @@ brew "tmate"
 brew "tmux"
 # Plugin manager for tmux
 brew "tpm"
-# Parser generator tool
-brew "tree-sitter-cli"
 # ODBC 3 connectivity for UNIX
 brew "unixodbc"
 # Vi 'workalike' with many additional features
 brew "vim"
-# Convert HTML to PDF
-brew "weasyprint"
 # Internet file retriever
 brew "wget"
 # Cross-platform C++ GUI toolkit
@@ -472,10 +456,6 @@ brew "xmlto"
 brew "xsv"
 # JavaScript package manager
 brew "yarn"
-# Command-line interface for the Databricks platform
-brew "databricks/tap/databricks", trusted: true
-# Read PDFs, markdown files and web articles in the terminal, and review diffs
-brew "deepanshumishraa/tap/leaf", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password

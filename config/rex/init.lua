@@ -302,7 +302,7 @@ local leaf_ok, leaf_plugin = pcall(function()
 	return dofile(init_directory .. "plugins/leaf/init.lua")
 end)
 if leaf_ok and leaf_plugin then
-	leaf_plugin.setup({ bin = { "/opt/homebrew/bin/leaf" } })
+	leaf_plugin.setup({ bin = { (os.getenv("HOME") or "") .. "/.nix-profile/bin/leaf" } })
 else
 	rex.log("warn", "leaf plugin: " .. tostring(leaf_plugin))
 end
