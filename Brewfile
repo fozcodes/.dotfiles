@@ -360,3 +360,11 @@ mas "Pages", id: 409201541
 mas "WhatsApp", id: 310633997
 mas "Xcode", id: 497799835
 vscode "wizcloud.wiz-vscode"
+# ASDF runtimes link to these libraries. Do not remove them.
+brew "libb2"
+brew "libffi"
+brew "libomp"
+brew "openssl@3"
+brew "readline"
+brew "sqlite"
+brew "zlib"
