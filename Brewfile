@@ -7,40 +7,9 @@ tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
 # Nix has an older version, and this one is large.
 brew "texlive"
 
-# Libraries that ASDF runtimes link to. Do not remove a library while a runtime uses it.
+# Old local builds still link to these two. Remove them when nothing does.
 brew "gcc"
-brew "gdbm"
-brew "gettext"
-brew "libb2"
-brew "libffi"
-brew "libomp"
-brew "libressl"
-brew "mpdecimal"
-brew "ncurses"
-brew "openblas"
-brew "openssl@3"
-brew "pcre2"
-brew "readline"
-brew "sqlite"
-brew "tcl-tk"
-brew "unixodbc"
-brew "wxwidgets"
-brew "xz"
 brew "zlib"
-
-# Build tools for new ASDF runtimes.
-brew "autoconf"
-brew "automake"
-brew "cmake"
-brew "fop"
-brew "gmp"
-brew "libtool"
-brew "libxslt"
-brew "libyaml"
-brew "ninja"
-brew "openjdk"
-brew "pkgconf"
-brew "xmlto"
 
 # Apps
 cask "1password"
