@@ -9,5 +9,5 @@ use = "workstation"
 features = []
 
 # Optional, macOS only: apps that your company installs, so that Nix does not.
-# nix/home/darwin/apps.nix lists the names.
+# packages/mac-apps.nix lists the names.
 # companyApps = ["slack"]

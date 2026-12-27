@@ -1,20 +1,16 @@
-**/*.private.fish
-**/plug.vim.old
-
-tmux/resurrect/*.txt
-tmux/resurrect/last
-tmux-*.log
-
-config/fish/conf.d/paramount.fish
-config/nvim/lua/local_pyright.lua
-
-gitconfig.private
+# Settings for this computer only
 machine.toml
 *.overrides.json
-pi/agent/AGENTS-PRIVATE.md
 
+# Private files
 .envrc
-pi/agent/models-store.json
-pi/agent/mcp-cache.json
+*.private.fish
+programs/fish/conf.d/paramount.fish
+programs/git/gitconfig.private
+programs/neovim/lua/local_pyright.lua
+programs/pi/AGENTS-PRIVATE.md
 
+# Working files of coding agents
 .pi/
+.pi-subagents/
+node_modules/

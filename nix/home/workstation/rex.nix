@@ -1,3 +1,0 @@
-{
-  dotfiles.live = [ "config/rex" ];
-}

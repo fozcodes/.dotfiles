@@ -14,7 +14,7 @@ cp "$SOURCE_ROOT/bootstrap.sh" "$SOURCE_ROOT/machine.example.toml" "$ROOT/"
 fail() { printf '%s\n' "$1" >&2; exit 1; }
 command_file() { cat > "$1"; chmod +x "$1"; }
 run() { bash "$ROOT/bootstrap.sh" > "$TEST_DIR/output" 2>&1; }
-command_file "$ROOT/apply-home.sh" <<< $'#!/bin/sh\ncommand -v nix > /dev/null || exit 1\ntouch "$TEST_DIR/applied"'
+command_file "$ROOT/apply.sh" <<< $'#!/bin/sh\ncommand -v nix > /dev/null || exit 1\ntouch "$TEST_DIR/applied"'
 command_file "$TEST_DIR/bin/git" <<< $'#!/bin/sh\nprintf "%s\\n" "$*" > "$TEST_DIR/git-arguments"'
 command_file "$TEST_DIR/bin/uname" <<< $'#!/bin/sh\necho "${TEST_OS:-Darwin}"'
 command_file "$TEST_DIR/bin/curl" <<'MOCK'

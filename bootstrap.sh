@@ -50,5 +50,5 @@ fi
 # The submodules are public. HTTPS works before this computer has an SSH key.
 git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive
 
-./apply-home.sh
+./apply.sh
 printf 'The configuration is applied. For the remaining steps, see README.md.\n'

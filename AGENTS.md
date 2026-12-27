@@ -5,9 +5,10 @@ This file governs changes in this repository. It does not govern separately depl
 ## Configuration model
 
 - Managed configuration is live through symlinks. The tracked source and its deployed path name the same configuration.
-- Home Manager owns the links. List each managed path once, in the `nix/home/` module for its topic.
-- Run `./apply-home.sh` only after adding or removing a managed file, and only with user approval. `./apply-home.sh --check` builds and finds conflicts without applying.
-- One branch serves every computer. Put macOS-only configuration in `nix/home/darwin/`.
+- Everything about a program is in `programs/<name>/`. Its `default.nix` installs it and links its files. `README.md` shows where each kind of change goes.
+- Nix sees only files that Git tracks. Run `git add` on a new file before you build.
+- Run `./apply.sh` only after adding or removing a managed file or package, and only with user approval. `./apply.sh --check` builds and finds conflicts without applying.
+- One branch serves every computer. `computers/` lists what each kind of computer gets.
 - This repository is public. Never name a real computer in it. Settings for one computer go in the ignored `machine.toml`.
 - Derive paths from `$HOME`, the active tool, or runtime discovery. Never commit credentials or personal machine paths.
 - Report existing path or secret violations when encountered. Leave unrelated cleanup for a separate request.
