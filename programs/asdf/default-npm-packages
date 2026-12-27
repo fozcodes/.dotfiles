@@ -1,0 +1,3 @@
+# ASDF installs these npm packages with each version of Node.js.
+@fsouza/prettierd
+pnpm

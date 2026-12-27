@@ -1,0 +1,14 @@
+# This file is an example. Copy it to machine.toml, and edit the copy. Git ignores
+# machine.toml. Nix finds the operating system, user name, and home directory.
+
+# The purpose of this computer: "workstation" or "server". You must set this value.
+# A server must use Linux.
+use = "workstation"
+
+# The optional features of this computer. You can use these names:
+#   "bluetooth-sleep"  Turns Bluetooth off while the computer sleeps. Needs macOS.
+features = []
+
+# The apps that your company installs on this computer. Nix does not install them.
+# packages/mac-apps.nix has the names. This line works only on macOS.
+# companyApps = ["slack"]

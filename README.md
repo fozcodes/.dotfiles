@@ -1,29 +1,75 @@
-## Meez dotfiles
+# Meez dotfiles
 
-Managed using [rcrc](http://thoughtbot.github.io/rcm)
+This repository has the configuration of my programs and the list of my tools.
+Nix installs the tools. Home Manager, which is a program that uses Nix, connects
+the configuration to the home directory.
 
-Be sure to set the `RCRC` env var to point to the `.rcrc` file in this dir.
+[docs/how-it-works.md](docs/how-it-works.md) explains each part.
 
-- needs to be full path. you can't use `~`
+If the computer still has links from rcm, use
+[docs/migrating-from-rcm.md](docs/migrating-from-rcm.md).
 
-```bash
-$ RCRC="<HOME_DIR>/.dotfiles/.rcrc" rcup
-```
+## Where to go
 
-Also, make _sure_ that your subdirectories _aren't_ empty. Like for example, if
-you were experimenting with `git submodule` and deleted the contents. :facepalm:
+| To do this                                        | Go to                                                    |
+| ------------------------------------------------- | -------------------------------------------------------- |
+| Change the configuration of a program             | `programs/<name>/`                                       |
+| Add a program that has configuration              | `programs/` for the files, and `computers/` for the list |
+| Add a command-line tool that has no configuration | `packages/`                                              |
+| Add a Mac app                                     | `packages/mac-apps.nix`                                  |
+| Add a Mac app that Nix cannot manage              | `packages/Brewfile`                                      |
+| Add a tool that Nix does not have                 | `packages/custom/`                                       |
+| Change the fonts or the operating system          | `system/`                                                |
+| Change what each kind of computer gets            | `computers/`                                             |
+| Change only this computer                         | `machine.toml`                                           |
 
-### Herdr
+## Apply a change
 
-`vim-herdr-navigation` is pinned as a Git submodule under
-`config/herdr/vendor/`, which deploys to `~/.config/herdr/vendor/`. After
-installing Herdr and jq, initialize and link it with:
+If you edit a file that is already in `programs/`, you do not run a command. The
+program can read the change immediately. For all other changes:
 
-```sh
-git submodule update --init --recursive
-./bootstrap-herdr.sh
-```
+1. If you made a new file, run `git add` on it. Nix reads only the files that
+   Git tracks.
+2. In the top folder of the repository, run `./apply.sh --check`. This command
+   finds conflicts and does not change your computer.
+3. Run `./apply.sh`.
 
-The script is also called by `bootstrap.sh` when `herdr` is available. Herdr
-keybindings live in `config/herdr/config.toml`; Neovim loads the editor side
-from the pinned submodule.
+If you change `packages/Brewfile`, run `./packages/install-homebrew-apps.sh`
+instead.
+
+## Set up a new computer
+
+1. Clone the repository. If macOS asks to install the command line tools,
+   install them first.
+
+   ```sh
+   git clone https://github.com/fozcodes/.dotfiles.git ~/.dotfiles
+   cd ~/.dotfiles
+   ```
+
+2. Run `./bootstrap.sh`. The script makes the file `machine.toml` and stops.
+3. Edit `machine.toml`. The file explains each value.
+4. If you need the private files, copy them from a different computer. E.g.,
+   `programs/git/gitconfig.private` and `programs/pi/AGENTS-PRIVATE.md`.
+5. Run `./bootstrap.sh` again. The script installs Nix and applies the
+   configuration.
+6. If the script shows links from rcm, run `./apply.sh --replace-old-links`. rcm
+   is the tool that made the links before Home Manager.
+7. If the script shows other files, move each file to a different location. Then
+   run `./apply.sh`.
+8. If the computer is a Mac, remove the apps that you do not want from
+   `packages/Brewfile`. Then run `./packages/install-homebrew-apps.sh`.
+9. Make Fish the login shell:
+
+   ```sh
+   echo "$HOME/.nix-profile/bin/fish" | sudo tee -a /etc/shells
+   chsh -s "$HOME/.nix-profile/bin/fish"
+   ```
+
+10. Log out of the computer. Then log in again.
+11. Make an SSH key with `ssh-keygen -t ed25519`. Then add the public key to
+    GitHub.
+12. Add an ASDF plugin for each language that your projects use, for example
+    `asdf plugin add nodejs`.
+13. Run `./programs/herdr/register-plugins.sh`. This script adds the Herdr
+    plugins.

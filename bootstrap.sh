@@ -1,65 +1,54 @@
 #!/usr/bin/env bash
+# This script sets up a computer from a new clone. It installs Nix and applies the
+# configuration. You can run it again at any time. It does not install Homebrew.
+set -euo pipefail
 
-sudo softwareupdate --install-rosetta
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+NIX_PROFILE_SCRIPT="${NIX_PROFILE_SCRIPT:-/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh}"
 
-#install brew and brews
-./install_brews.sh
+load_nix() {
+  if ! command -v nix >/dev/null 2>&1 && [[ -r "$NIX_PROFILE_SCRIPT" ]]; then
+    # The script from Nix can read variables that do not have a value.
+    set +u
+    source "$NIX_PROFILE_SCRIPT"
+    set -u
+  fi
+  command -v nix >/dev/null 2>&1
+}
 
-if [ ! -d "$HOME/.asdf" ]; then
- #install asdf for package management
- git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.14.0
- echo '. "$HOME/.asdf/asdf.sh"' >> ~/.zshrc
- source ~/.zshrc
+install_nix() {
+  local installer
+  installer="$(mktemp "${TMPDIR:-/tmp}/nix-installer.XXXXXXXX")"
+  printf 'This script now installs Nix. The Nix installer uses sudo. It changes the shell configuration of the system.\n'
+  curl --fail --location --output "$installer" https://nixos.org/nix/install
+  sh "$installer" --daemon
+  rm -f "$installer"
+}
+
+case "$(uname -s)" in
+  Darwin | Linux) ;;
+  *)
+    printf 'This script does not support the operating system %s. Use macOS or Linux.\n' "$(uname -s)" >&2
+    exit 1
+    ;;
+esac
+
+if [[ ! -f machine.toml ]]; then
+  cp machine.example.toml machine.toml
+  printf 'The script made the file machine.toml. Edit it for this computer. Then run this script again.\n'
+  exit 0
 fi
 
-# setup ssh keys (You'll need to gen one...)
-mkdir -p ~/.ssh
-mv ./config/ssh/config ~/.ssh/config
-ssh-keygen -t rsa -b 4096 -C "ian@codeguy.io"
-ssh-add -apple-use-keychain ~/.ssh/id_rsa
+if ! load_nix; then
+  install_nix
+  if ! load_nix; then
+    printf 'This shell cannot find Nix. Open a new terminal. Then run this script again.\n' >&2
+    exit 1
+  fi
+fi
 
-ssh-keygen -t ed25519 -C "ian@codeguy.io"
-ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+# A new computer does not have an SSH key. The submodules are public, so use HTTPS.
+git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive
 
-echo "Now go update your Github settings with your new SSH key (the good one!) and then press Enter to continue..."
-read -r
-
-# install erlang
-asdf plugin add erlang
-
-# install elixir
-asdf plugin add elixir
-
-# install node
-asdf plugin add nodejs
-
-# install terraform
-asdf plugin add terraform
-
-# install Lua
-asdf plugin add lua
-
-# install Python
-asdf plugin add python
-
-# install Poetry
-asdf plugin add poetry
-
-
-#install
-
-# setup fonts
-git clone git@github.com:powerline/fonts.git
-./fonts/install.sh
-rm -rf .fonts
-
-# setup fish
-grep -qF "/opt/homebrew/bin/fish" /etc/shells || echo "/opt/homebrew/bin/fish" | sudo tee -a /etc/shells
-chsh -s /opt/homebrew/bin/fish
-# curl -L https://get.oh-my.fish | fish
-# omf install agnoster
-# omf theme agnoster
-
-# copy rcm config
-ln -s ~/.dotfiles/.rcrc ~/.rcrc
-rcup
+./apply.sh
+printf 'The script applied the configuration. README.md has the remaining steps.\n'

@@ -1,12 +1,9 @@
-[submodule "fonts"]
-	path = fonts
-	url = git@github.com:powerline/fonts.git
 [submodule "config/ghostty/shaders"]
-	path = config/ghostty/shaders
+	path = programs/ghostty/config/shaders
 	url = git@github.com:KroneCorylus/ghostty-shader-playground.git
 [submodule "config/herdr/vendor/vim-herdr-navigation"]
-	path = config/herdr/vendor/vim-herdr-navigation
+	path = programs/herdr/vendor/vim-herdr-navigation
 	url = https://github.com/paulbkim-dev/vim-herdr-navigation.git
 [submodule "config/herdr/vendor/herdr-golden-ratio"]
-	path = config/herdr/vendor/herdr-golden-ratio
+	path = programs/herdr/vendor/herdr-golden-ratio
 	url = https://github.com/vigneshwerv/herdr-golden-ratio.git

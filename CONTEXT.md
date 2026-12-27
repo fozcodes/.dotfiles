@@ -1,35 +1,73 @@
-# Dotfiles
+# Terms
 
-This repository is the managed source for a personal computing environment. Its language distinguishes live configuration, private state, platform branches, and the programs that consume configuration.
+This file defines the terms of this repository. Use these terms in code, documents, and
+messages. After each definition, the file lists words that you must not use for the
+term.
 
 ## Configuration
 
 **Managed configuration**:
-Tracked configuration whose deployed home path is an rcm-managed live symlink to this repository.
+A file in this repository that Home Manager connects to the home directory. The
+connection is a link or a merge.
 _Avoid_: copied configuration, deployed copy
 
-**Deployment reconciliation**:
-The rcm operation that creates or removes managed links after the managed file set changes.
-_Avoid_: ordinary edit, configuration reload
+**Link**:
+A pointer from a path in the home directory to a file in `programs/`.
+_Avoid_: symlink, live link
 
-**Repository-only documentation**:
-Tracked documentation that explains this repository but does not deploy into the home environment.
-_Avoid_: managed configuration
+**Merged configuration**:
+A normal file in the home directory that a program also changes. `apply.sh` writes the
+values from this repository to it.
+_Avoid_: synced file
 
-**Configuration consumer**:
-The program that reads a configuration domain and therefore owns its behavior.
-_Avoid_: repository owner, file owner
+**Apply**:
+To build the configuration and change the home directory to match it. `apply.sh` does
+this.
+_Avoid_: deploy, switch, activate
 
-## Portability and boundaries
+**Generation**:
+A full version of the links and tools. Home Manager records one each time that you
+apply a change.
+_Avoid_: snapshot, release
 
-**Platform branch**:
-A branch whose configuration targets one operating-system environment. macOS and Linux use separate platform branches.
-_Avoid_: universal configuration
+**Conflict**:
+A file that Home Manager did not make, at a path that it needs.
+_Avoid_: collision, unmanaged target
 
-**Private local state**:
-Credentials, personal machine paths, and runtime or user-specific data that stays outside tracked configuration.
-_Avoid_: managed configuration, shared state
+## Computers
+
+**Use**:
+The purpose of a computer. A workstation has a desktop. A server does not.
+_Avoid_: role, profile, environment
+
+**Feature**:
+An optional behavior that you turn on for one computer in `machine.toml`.
+_Avoid_: flag, plugin
+
+**Company app**:
+An app that a company installs and updates on a computer. Nix does not install it on
+that computer.
+_Avoid_: managed app
+
+## Files that are not in Git
+
+**Private file**:
+A file in this repository that Git ignores, because it must not be public.
+_Avoid_: secret, local file
+
+**Overrides file**:
+A file that Git ignores and that has values for one computer. Its name ends in
+`.overrides.json`.
+_Avoid_: local configuration
+
+## Software from other people
+
+**Custom package**:
+A file in `packages/custom/` that tells Nix how to install a tool. Nix does not have its
+own package for the tool, or that package is not correct for us.
+_Avoid_: overlay, derivation
 
 **Vendor dependency**:
-Pinned external source, including a submodule, that remains unchanged unless its modification or revision update is requested.
-_Avoid_: local configuration
+Code from other people at a fixed version, for example a Git submodule. It stays at that
+version until the user asks for an update.
+_Avoid_: local code

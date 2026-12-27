@@ -1,2 +1,0 @@
-defmodule name do
-end
