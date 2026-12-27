@@ -26,7 +26,6 @@
     chromedriver
     cmake
     exercism
-    unstable.gemini-cli
     mkcert
     ngrok
     ninja
