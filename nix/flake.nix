@@ -25,16 +25,16 @@
         if builtins.pathExists machineFile then builtins.fromTOML (builtins.readFile machineFile)
         else throw "machine.toml is missing; copy machine.example.toml to machine.toml and edit it";
 
+      # Packages without a free license need a name here.
+      config.allowUnfreePredicate = package:
+        builtins.elem (lib.getName package) [ "1password-cli" "databricks-cli" "ngrok" ];
+
       # Modules cannot choose imports from their own options, so choose the folders here.
       mkHome = { system, machine }:
         home-manager.lib.homeManagerConfiguration {
-          pkgs = import nixpkgs {
-            inherit system;
-            # Packages without a free license need a name here.
-            config.allowUnfreePredicate = package: builtins.elem (lib.getName package) [ "databricks-cli" ];
-          };
+          pkgs = import nixpkgs { inherit system config; };
           extraSpecialArgs = {
-            unstable = nixpkgs-unstable.legacyPackages.${system};
+            unstable = import nixpkgs-unstable { inherit system config; };
             root = required "DOTFILES_NIX_ROOT";
             username = required "USER";
             homeDirectory = required "HOME";

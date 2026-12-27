@@ -1,19 +1,13 @@
-# Homebrew installs only the software that Nix does not manage. Homebrew adds
-# dependencies by itself, so list only the software that you want.
+# Homebrew installs only Mac apps. Nix manages command-line tools and fonts.
 
 tap "homebrew/core"
 tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
 
-# Nix has an older version, and this one is large.
-brew "texlive"
-
 # Apps
 cask "1password"
-cask "1password-cli"
 cask "brave-browser"
 cask "capcut"
 cask "chatgpt"
-cask "chromedriver"
 cask "claude"
 cask "controlplane"
 cask "dash"
@@ -31,7 +25,6 @@ cask "lunar"
 cask "microsoft-auto-update"
 cask "microsoft-outlook"
 cask "microsoft-teams"
-cask "ngrok"
 cask "obsidian"
 cask "ollama-app"
 cask "open-design"
@@ -43,7 +36,6 @@ cask "protonvpn"
 cask "rapidapi"
 cask "send-to-kindle"
 cask "sequel-pro"
-cask "session-manager-plugin"
 cask "signal"
 cask "slack"
 cask "snowflake-snowsql"
@@ -56,12 +48,6 @@ cask "vlc"
 cask "zed"
 cask "zeplin"
 cask "zsa-wally"
-
-# Fonts
-cask "font-devicons"
-cask "font-hack-nerd-font"
-cask "font-iosevka"
-cask "font-iosevka-term-nerd-font"
 
 # App Store apps
 mas "GarageBand", id: 682658836

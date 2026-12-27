@@ -15,17 +15,21 @@
     podman-compose
     saml2aws
     snowflake-cli
+    ssm-session-manager-plugin
     stoken
+    unstable._1password-cli
 
     # Development
     asdf-vm
     autoconf
     automake
     beads
+    chromedriver
     cmake
     exercism
     herdr
     mkcert
+    ngrok
     ninja
     nushell
     pkg-config
@@ -51,6 +55,7 @@
     magic-wormhole
     pandoc # JupyterLab exports notebooks with this.
     python3Packages.weasyprint
+    texliveFull
     tealdeer # Installs the tldr command.
     (callPackage ../../packages/leaf.nix { })
   ];
