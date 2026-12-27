@@ -1,6 +1,7 @@
 # Configuration for macOS only.
 {
   imports = [
+    ./apps.nix
     ./bluetooth-sleep.nix
     ./packages.nix
   ];

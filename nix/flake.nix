@@ -27,7 +27,9 @@
 
       # Packages without a free license need a name here.
       config.allowUnfreePredicate = package:
-        builtins.elem (lib.getName package) [ "1password-cli" "databricks-cli" "ngrok" ];
+        builtins.elem (lib.getName package) [
+          "1password-cli" "chatgpt" "databricks-cli" "discord" "ngrok" "postman" "slack" "vscode"
+        ];
 
       # Modules cannot choose imports from their own options, so choose the folders here.
       mkHome = { system, machine }:
