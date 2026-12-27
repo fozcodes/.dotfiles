@@ -6,6 +6,9 @@ configuration to the home directory.
 
 [docs/how-it-works.md](docs/how-it-works.md) explains each part.
 
+If the computer still has links from rcm, use
+[docs/migrating-from-rcm.md](docs/migrating-from-rcm.md).
+
 ## Where to go
 
 | To do this                                        | Go to                                                       |
