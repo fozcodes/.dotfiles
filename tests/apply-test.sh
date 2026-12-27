@@ -63,6 +63,7 @@ touch "$TEST_DIR/sandbox-off"
 expect_refusal 'sandbox disabled without confirmation' --check
 grep -q 'Continue without the sandbox' "$TEST_DIR/output"
 printf 'n\n' | expect_refusal 'sandbox disabled and declined' --check
+grep -Fq 'README.md#enable-the-nix-build-sandbox' "$TEST_DIR/output"
 printf 'y\n' | bash "$ROOT/apply.sh" --check > "$TEST_DIR/output" 2>&1
 [[ ! -e "$TEST_DIR/recorded" ]] || fail 'Confirmation with --check must not activate.'
 rm "$TEST_DIR/sandbox-off"

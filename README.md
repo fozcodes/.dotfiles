@@ -41,6 +41,26 @@ running service. After you change the file, restart the Nix service.
 If you change `packages/Brewfile`, run `./packages/install-homebrew-apps.sh`
 instead.
 
+## Enable the Nix build sandbox
+
+A sandbox limits what a build can access. This procedure restarts the Nix service.
+It can interrupt Nix builds in progress. To enable the sandbox without the full
+setup:
+
+1. Edit `/etc/nix/nix.conf` as an administrator. Set `sandbox = true` and
+   `sandbox-fallback = false`. Preserve the other settings.
+2. Restart the Nix service. On macOS, run:
+
+   ```sh
+   sudo launchctl kickstart -k system/org.nixos.nix-daemon
+   ```
+
+   On Linux with systemd, run:
+
+   ```sh
+   sudo systemctl restart nix-daemon.service
+   ```
+
 ## Set up a new computer
 
 1. Clone the repository. If macOS asks to install the command line tools,

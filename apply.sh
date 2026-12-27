@@ -44,7 +44,7 @@ if [[ "$sandbox" != true ]]; then
   printf 'The Nix system configuration does not enable the build sandbox. Builds can access files outside the Nix store.\n' >&2
   printf 'Continue without the sandbox? [y/N] ' >&2
   if ! read -r answer || [[ "$answer" != y && "$answer" != Y && "$answer" != yes && "$answer" != YES ]]; then
-    printf 'Nothing changed. Run bootstrap.sh to enable the sandbox.\n' >&2
+    printf 'Nothing changed. To enable the sandbox, see README.md#enable-the-nix-build-sandbox.\n' >&2
     exit 1
   fi
 fi
