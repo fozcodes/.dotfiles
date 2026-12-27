@@ -65,6 +65,10 @@ if [[ "$(uname -s)" == Darwin ]]; then
   enabled() { evaluate "$1" --json --apply 'c: c.config.launchd.agents ? bluetooth-sleep' 2>/dev/null; }
   [[ "$(enabled current)" == false ]] || fail 'An optional module must stay off without its feature.'
   [[ "$(enabled mac-workstation)" == true ]] || fail 'A feature must turn on its module.'
+  machine $'use = "workstation"\ncompanyApps = ["slack"]'
+  has_slack() { evaluate "$1" --json --apply 'c: builtins.any (p: (p.pname or "") == "slack") c.config.home.packages' 2>/dev/null; }
+  [[ "$(has_slack mac-workstation)" == true ]] || fail 'Nix must install Slack by default.'
+  [[ "$(has_slack current)" == false ]] || fail 'Nix must not install a company app.'
 fi
 
 printf 'Configuration tests passed.\n'

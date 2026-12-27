@@ -7,3 +7,7 @@ use = "workstation"
 # Optional modules:
 #   "bluetooth-sleep"  Bluetooth off while the computer sleeps (macOS only)
 features = []
+
+# Optional, macOS only: apps that your company installs, so that Nix does not.
+# nix/home/darwin/apps.nix lists the names.
+# companyApps = ["slack"]
