@@ -1,4 +1,4 @@
-# Command-line tools for a computer with a desktop.
+# A computer with a desktop also gets these command-line tools.
 { pkgs, unstable, ... }:
 {
   home.packages = with pkgs; [
@@ -52,9 +52,9 @@
     graphviz
     html-tidy
     magic-wormhole
-    pandoc # JupyterLab exports notebooks with this.
+    pandoc # JupyterLab uses this to export notebooks.
     python3Packages.weasyprint
     texliveFull
-    tealdeer # Installs the tldr command.
+    tealdeer # This package installs the tldr command.
   ];
 }

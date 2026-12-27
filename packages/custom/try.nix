@@ -1,5 +1,5 @@
-# try, a manager for temporary project directories. The try package in nixpkgs is a different program.
-# To update, change the version and the hash.
+# try makes temporary project folders. Nix has a package with the name try, but that
+# is a different program. To update try, change the version and the hash.
 { lib, stdenvNoCC, fetchFromGitHub, makeWrapper, ruby }:
 stdenvNoCC.mkDerivation rec {
   pname = "try";
@@ -12,7 +12,7 @@ stdenvNoCC.mkDerivation rec {
   };
   nativeBuildInputs = [ makeWrapper ];
   dontBuild = true;
-  # The shell function that "try init" prints must use the same Ruby.
+  # "try init" prints a shell function. The function must use the Ruby from Nix.
   postPatch = ''
     substituteInPlace try.rb --replace-fail "/usr/bin/env ruby" "${lib.getExe ruby}"
   '';

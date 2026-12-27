@@ -1,5 +1,5 @@
-# Leaf, a document reader for the terminal. The leaf package in nixpkgs is a different program.
-# To update, change the version and the hashes.
+# Leaf shows documents in the terminal. Nix has a package with the name leaf, but
+# that is a different program. To update Leaf, change the version and the hashes.
 { lib, stdenv, fetchurl, autoPatchelfHook, alsa-lib }:
 let
   version = "0.22.2";
@@ -20,7 +20,7 @@ stdenv.mkDerivation {
   sourceRoot = ".";
   nativeBuildInputs = lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib stdenv.cc.cc.lib ];
-  dontStrip = true; # Stripping would break the macOS code signature.
+  dontStrip = true; # This step removes the macOS signature.
   installPhase = ''
     runHook preInstall
     install -Dm755 "$(find . -type f -name leaf | head -n 1)" $out/bin/leaf

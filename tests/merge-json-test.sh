@@ -28,7 +28,7 @@ merge settings.json overrides.json
 same settings.json '{"model":"local","theme":"blue","list":["repo","here"],"nested":{"a":1,"b":2,"c":3},"extra":false}' \
   'Overrides must replace values and add list entries.'
 
-# A link into the repository becomes a real file, and its source is unchanged.
+# If the target is a link, it must become a normal file. The source must not change.
 printf '%s' "$current" > source.json
 ln -s source.json linked.json
 merge linked.json
@@ -47,4 +47,4 @@ ln -s missing.json broken.json
 if merge broken.json 2> /dev/null; then fail 'Must refuse a broken link.'; fi
 [[ -z "$(find . -name '*.json.*')" ]] || fail 'Temporary files must be removed.'
 
-printf 'Merge tests passed.\n'
+printf 'The tests of merge-json.sh passed.\n'

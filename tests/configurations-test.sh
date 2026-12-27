@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Evaluates each generic configuration and checks how links and machine.toml
-# behave. Builds nothing and activates nothing.
+# This script makes sure that Nix accepts each example configuration. It also tests the
+# links and machine.toml. It does not build or apply a configuration.
 set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -20,7 +20,7 @@ expect_failure() {
   if evaluate "$@" > "$TEST_DIR/output" 2>&1; then fail "Must fail: $expected"; fi
   grep -Fq -- "$expected" "$TEST_DIR/output" || { cat "$TEST_DIR/output" >&2; fail "Missing message: $expected"; }
 }
-# Prints "home path<tab>file" for each link.
+# This function prints the home path, a tab, and the file of each link.
 links() {
   evaluate "$1" --raw --apply 'c: let inherit (builtins) attrNames concatMap concatStringsSep; in
     concatStringsSep "\n" (concatMap (links: concatMap (program: map (home:
@@ -29,15 +29,15 @@ links() {
 }
 has_link() { links "$1" | cut -f1 | grep -Fxq "$2"; }
 
-# Use the committed files only, as in a new clone. Private files are absent.
+# Copy only the files that Git tracks. A new clone has the same files.
 mkdir "$DOTFILES_ROOT"
 git -C "$ROOT" ls-files -z | (cd "$ROOT" && xargs -0 tar -cf - ) | tar -xf - -C "$DOTFILES_ROOT"
-# The tests change files in DOTFILES_ROOT. Evaluate a second copy that stays the same.
+# The tests change the first copy. Nix reads this second copy, which does not change.
 cp -R "$DOTFILES_ROOT" "$TEST_DIR/flake"
 
 for configuration in mac-workstation linux-workstation linux-server; do
   evaluate "$configuration" --raw --apply 'c: c.activationPackage.drvPath' > /dev/null 2> "$TEST_DIR/output" \
-    || { cat "$TEST_DIR/output" >&2; fail "$configuration does not evaluate."; }
+    || { cat "$TEST_DIR/output" >&2; fail "$configuration is not correct."; }
   grep -Fq 'private file programs/git/gitconfig.private is missing' "$TEST_DIR/output" || fail 'A missing private file must give a warning.'
   duplicates="$(links "$configuration" | cut -f1 | sort | uniq -d)"
   [[ -z "$duplicates" ]] || fail "Home paths with more than one file: $duplicates"
@@ -49,12 +49,12 @@ if has_link linux-server .config/ghostty; then fail 'A server must not get termi
 has_link linux-server .tmux.conf || fail 'A server must get tmux configuration.'
 if links mac-workstation | grep -E 'test\.ts$'; then fail 'Tests must not be linked.'; fi
 
-# Each path in .gitmodules must be a submodule in the index.
+# Git must have a submodule for each path in .gitmodules.
 while read -r _ path; do
   git -C "$ROOT" ls-files -s -- "$path" | grep -q '^160000' || fail "The submodule $path is missing."
 done < <(git -C "$ROOT" config -f .gitmodules --get-regexp 'submodule\..*\.path')
 
-# Every program must be in one of the lists in computers/.
+# Each folder in programs/ must be in one list in computers/.
 for program in "$ROOT"/programs/*/; do
   program="$(basename "$program")"
   [[ "$(cat "$ROOT"/computers/*.nix | grep -cFx "    ../programs/$program")" == 1 ]] || fail "computers/ must list $program once."
@@ -64,10 +64,10 @@ mv "$DOTFILES_ROOT/programs/tmux/tmux.conf" "$TEST_DIR/"
 expect_failure 'programs/tmux/tmux.conf is missing' mac-workstation --raw --apply 'c: c.activationPackage.drvPath'
 mv "$TEST_DIR/tmux.conf" "$DOTFILES_ROOT/programs/tmux/"
 mv "$DOTFILES_ROOT/programs/pi/settings.shared.json" "$TEST_DIR/"
-expect_failure 'programs/pi/settings.shared.json are missing' mac-workstation --raw --apply 'c: c.activationPackage.drvPath'
+expect_failure 'programs/pi/settings.shared.json is missing' mac-workstation --raw --apply 'c: c.activationPackage.drvPath'
 mv "$TEST_DIR/settings.shared.json" "$DOTFILES_ROOT/programs/pi/"
 
-expect_failure 'machine.toml is missing' current --raw --apply 'c: c.activationPackage.drvPath'
+expect_failure 'The file machine.toml is missing' current --raw --apply 'c: c.activationPackage.drvPath'
 machine() { printf '%s\n' "$1" > "$DOTFILES_ROOT/machine.toml"; }
 machine 'features = []'
 expect_failure 'machine.use' current --raw --apply 'c: c.config.machine.use'
@@ -89,4 +89,4 @@ if [[ "$(uname -s)" == Darwin ]]; then
   [[ "$(has_slack current)" == false ]] || fail 'Nix must not install a company app.'
 fi
 
-printf 'Configuration tests passed.\n'
+printf 'The tests of the configuration passed.\n'

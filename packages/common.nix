@@ -1,5 +1,5 @@
-# Command-line tools that every computer gets, servers included. A tool with
-# configuration in this repository has a folder in programs/ instead.
+# Every computer gets these command-line tools. If a tool has configuration in this
+# repository, it has a folder in programs/ and is not in this list.
 { pkgs, ... }:
 {
   home.packages = with pkgs; [

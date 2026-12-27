@@ -1,37 +1,41 @@
 # Meez dotfiles
 
-Everything about a program is in one folder. Nix installs the tools and links the
-files into the home directory.
+This repository has the configuration of my programs and the list of my tools. Nix
+installs the tools. Home Manager, which is a program that uses Nix, connects the
+configuration to the home directory.
+
+[docs/how-it-works.md](docs/how-it-works.md) explains each part.
 
 ## Where to go
 
-| I want to | Go to |
-|---|---|
-| Change how a program works | `programs/<name>/` |
-| Add a command-line tool | A list in `packages/` |
-| Add a program with configuration | A new folder in `programs/`, and a line in `computers/` |
-| Add a Mac app | `packages/mac-apps.nix`, or `packages/Brewfile` if Nix cannot manage it |
-| Package a tool that Nix does not have | `packages/custom/` |
-| Change fonts or system behavior | `system/` |
-| Choose what a kind of computer gets | `computers/` |
-| Change something on this computer only | `machine.toml` |
+| To do this                                        | Go to                                                       |
+| ------------------------------------------------- | ----------------------------------------------------------- |
+| Change the configuration of a program             | `programs/<name>/`                                          |
+| Add a program that has configuration              | `programs/` for the files, and `computers/` for the list    |
+| Add a command-line tool that has no configuration | `packages/`                                                 |
+| Add a Mac app                                     | `packages/mac-apps.nix`                                     |
+| Add a Mac app that Nix cannot manage              | `packages/Brewfile`                                         |
+| Add a tool that Nix does not have                 | `packages/custom/`                                          |
+| Change the fonts or the operating system          | `system/`                                                   |
+| Change what each kind of computer gets            | `computers/`                                                |
+| Change only this computer                         | `machine.toml`                                              |
 
-Then apply the change:
+## Apply a change
 
-```sh
-./apply.sh --check   # build and find conflicts only
-./apply.sh           # build and apply
-```
+If you edit a file that is already in `programs/`, you do not run a command. The
+program can read the change immediately. For all other changes:
 
-You do not have to apply a change to a file that is already linked. It takes effect
-immediately. Run `git add` on each new file first, because Nix sees only files that
-Git tracks.
+1. If you made a new file, run `git add` on it. Nix reads only the files that Git
+   tracks.
+2. In the top folder of the repository, run `./apply.sh --check`. This command finds
+   conflicts and does not change your computer.
+3. Run `./apply.sh`.
 
-[docs/how-it-works.md](docs/how-it-works.md) explains the parts.
+If you change `packages/Brewfile`, run `./packages/install-homebrew-apps.sh` instead.
 
 ## Set up a new computer
 
-1. Clone the repository. On macOS, `git` asks to install the command line tools
+1. Clone the repository. If macOS asks to install the command line tools, install them
    first.
 
    ```sh
@@ -39,30 +43,26 @@ Git tracks.
    cd ~/.dotfiles
    ```
 
-2. Run `./bootstrap.sh`. It creates `machine.toml` and stops.
-3. Edit `machine.toml` for this computer.
-4. Copy the private files from another computer, if you need them:
+2. Run `./bootstrap.sh`. The script makes the file `machine.toml` and stops.
+3. Edit `machine.toml`. The file explains each value.
+4. If you need the private files, copy them from a different computer. The files are
    `programs/git/gitconfig.private` and `programs/pi/AGENTS-PRIVATE.md`.
-5. Run `./bootstrap.sh` again. It installs Nix and applies the configuration. If
-   it finds files that Home Manager does not manage, it lists them and stops.
-   If it lists only old links from rcm, run `./apply.sh --replace-old-links`.
-6. On macOS, edit `packages/Brewfile` if this computer needs fewer apps, then run
-   `./packages/install-homebrew-apps.sh`.
-7. To use Fish as the login shell, run these commands:
+5. Run `./bootstrap.sh` again. The script installs Nix and applies the configuration.
+6. If the script shows links from rcm, run `./apply.sh --replace-old-links`. rcm is
+   the tool that made the links before Home Manager.
+7. If the script shows other files, move each file to a different location. Then run
+   `./apply.sh`.
+8. If the computer is a Mac, remove the apps that you do not want from
+   `packages/Brewfile`. Then run `./packages/install-homebrew-apps.sh`.
+9. Make Fish the login shell:
 
    ```sh
    echo "$HOME/.nix-profile/bin/fish" | sudo tee -a /etc/shells
    chsh -s "$HOME/.nix-profile/bin/fish"
    ```
 
-   Log out and log in again.
-
-8. Create an SSH key and add it to GitHub:
-
-   ```sh
-   ssh-keygen -t ed25519
-   ```
-
-9. Add the ASDF plugins that your projects need. For example, run
-   `asdf plugin add nodejs`.
-10. Register the Herdr plugins: `./programs/herdr/register-plugins.sh`.
+10. Log out of the computer. Then log in again.
+11. Make an SSH key with `ssh-keygen -t ed25519`. Then add the public key to GitHub.
+12. Add an ASDF plugin for each language that your projects use, for example
+    `asdf plugin add nodejs`.
+13. Run `./programs/herdr/register-plugins.sh`. This script adds the Herdr plugins.

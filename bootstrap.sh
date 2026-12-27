@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Sets up a computer from a new clone: installs Nix and applies this configuration.
-# You can run it again at any time. It does not install Homebrew software.
+# This script sets up a computer from a new clone. It installs Nix and applies the
+# configuration. You can run it again at any time. It does not install Homebrew.
 set -euo pipefail
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
@@ -8,7 +8,7 @@ NIX_PROFILE_SCRIPT="${NIX_PROFILE_SCRIPT:-/nix/var/nix/profiles/default/etc/prof
 
 load_nix() {
   if ! command -v nix >/dev/null 2>&1 && [[ -r "$NIX_PROFILE_SCRIPT" ]]; then
-    # The Nix profile script can refer to unset variables.
+    # The script from Nix can read variables that do not have a value.
     set +u
     source "$NIX_PROFILE_SCRIPT"
     set -u
@@ -19,7 +19,7 @@ load_nix() {
 install_nix() {
   local installer
   installer="$(mktemp "${TMPDIR:-/tmp}/nix-installer.XXXXXXXX")"
-  printf 'Installing Nix. The official installer uses sudo and changes the system shell profiles.\n'
+  printf 'This script now installs Nix. The Nix installer uses sudo. It changes the shell configuration of the system.\n'
   curl --fail --location --output "$installer" https://nixos.org/nix/install
   sh "$installer" --daemon
   rm -f "$installer"
@@ -28,27 +28,27 @@ install_nix() {
 case "$(uname -s)" in
   Darwin | Linux) ;;
   *)
-    printf 'Unsupported operating system: %s\n' "$(uname -s)" >&2
+    printf 'This script does not support the operating system %s. Use macOS or Linux.\n' "$(uname -s)" >&2
     exit 1
     ;;
 esac
 
 if [[ ! -f machine.toml ]]; then
   cp machine.example.toml machine.toml
-  printf 'Created machine.toml. Edit it for this computer, then run this script again.\n'
+  printf 'The script made the file machine.toml. Edit it for this computer. Then run this script again.\n'
   exit 0
 fi
 
 if ! load_nix; then
   install_nix
   if ! load_nix; then
-    printf 'Nix is not available in this shell. Open a new terminal and run this script again.\n' >&2
+    printf 'This shell cannot find Nix. Open a new terminal. Then run this script again.\n' >&2
     exit 1
   fi
 fi
 
-# The submodules are public. HTTPS works before this computer has an SSH key.
+# A new computer does not have an SSH key. The submodules are public, so use HTTPS.
 git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive
 
 ./apply.sh
-printf 'The configuration is applied. For the remaining steps, see README.md.\n'
+printf 'The script applied the configuration. README.md has the remaining steps.\n'

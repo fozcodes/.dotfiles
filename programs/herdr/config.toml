@@ -130,7 +130,7 @@ navigate_workspace_down = "j"
 # navigate_pane_right = "l"     # right arrow always focuses the pane to the right
 
 # Vim/Neovim and Herdr pane navigation. These direct bindings are handled by
-# the vim-herdr-navigation plugin that register-plugins.sh registers.
+# the vim-herdr-navigation plugin that register-plugins.sh adds.
 [[keys.command]]
 key = "ctrl+h"
 type = "plugin_action"

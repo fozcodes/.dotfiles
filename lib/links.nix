@@ -1,9 +1,9 @@
-# Links places in the home directory to files in programs/. For example, in
-# programs/git/default.nix:
+# This module makes links from the home directory to files in programs/. For
+# example, programs/git/default.nix contains this line:
 #
 #   dotfiles.links.git = { ".gitconfig" = "gitconfig"; };
 #
-# links ~/.gitconfig to programs/git/gitconfig.
+# The line makes a link from ~/.gitconfig to programs/git/gitconfig.
 { config, lib, root, ... }:
 let
   # { git = { ".gitconfig" = "gitconfig"; }; } -> { ".gitconfig" = "programs/git/gitconfig"; }
@@ -20,16 +20,16 @@ let
 in
 {
   options.dotfiles = {
-    links = linkOption "For each program, the home path and the file. A missing file stops the build.";
-    privateLinks = linkOption "The same for files that Git ignores. A missing file gives a warning and no link.";
+    links = linkOption "For each program, the path in the home directory and the file. If a file is missing, the build stops.";
+    privateLinks = linkOption "The same for files that Git ignores. If a file is missing, Nix shows a warning and does not make the link.";
   };
 
   config = {
     assertions = lib.mapAttrsToList (home: file: {
       assertion = exists home file;
-      message = "${file} is missing from ${root}. ~/${home} needs it.";
+      message = "The file ${file} is missing. The link ~/${home} needs it.";
     }) links;
-    warnings = lib.mapAttrsToList (home: file: "The private file ${file} is missing, so ~/${home} is not linked.")
+    warnings = lib.mapAttrsToList (home: file: "The private file ${file} is missing. Nix did not make the link ~/${home}.")
       (lib.filterAttrs (home: file: !exists home file) privateLinks);
     home.file = lib.mapAttrs (_: file: {
       source = config.lib.file.mkOutOfStoreSymlink "${root}/${file}";

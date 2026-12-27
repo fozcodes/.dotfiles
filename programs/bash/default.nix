@@ -2,7 +2,7 @@
 {
   home.packages = [
     pkgs.bash-completion
-    pkgs.bashInteractive # Scripts need a newer Bash than the one in macOS.
+    pkgs.bashInteractive # The Bash in macOS is too old for some scripts.
   ];
   dotfiles.links.bash = {
     ".bash_profile" = "bash_profile";

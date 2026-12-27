@@ -1,4 +1,5 @@
-# To update, change the version and both hashes, and generate package-lock.json from the new package.
+# To update this package, make a new package-lock.json from the new version. Then
+# change the version and the two hashes.
 { lib, buildNpmPackage, fetchurl }:
 buildNpmPackage rec {
   pname = "playwright-cli";

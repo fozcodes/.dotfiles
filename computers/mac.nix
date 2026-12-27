@@ -1,4 +1,4 @@
-# What a Mac also gets.
+# A Mac also gets these items.
 {
   imports = [
     ../packages/mac.nix

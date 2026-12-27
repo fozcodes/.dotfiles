@@ -1,4 +1,5 @@
-# Claude keeps credentials and sessions in the same directory, so link files one by one.
+# Claude also keeps credentials and sessions in ~/.claude. Make a link to each file,
+# not to the folder.
 {
   dotfiles.links.claude = {
     ".claude/CLAUDE.md" = "CLAUDE.md";

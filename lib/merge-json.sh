@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
-# merge-json TARGET SHARED OVERRIDES: update TARGET, a JSON file that an app also writes.
-# SHARED and OVERRIDES set keys in TARGET; other keys stay. OVERRIDES is optional.
-# It replaces values in SHARED, but adds its list entries to the lists in SHARED.
-# If TARGET is a link, a real file with the same contents replaces it.
+# Usage: merge-json TARGET SHARED OVERRIDES
+#
+# This script changes TARGET, a JSON file that a program also changes. It writes the
+# values from SHARED and OVERRIDES to TARGET. It does not change other values.
+#
+# OVERRIDES is optional. If the two files have different values for one key, the
+# value in OVERRIDES applies. If the key is a list, the result has the items from
+# both files.
+#
+# If TARGET is a link, the script replaces the link with a normal file.
 set -euo pipefail
 
 target="$1"
@@ -11,13 +17,13 @@ overrides="$3"
 
 check_json() {
   if ! jq -es 'length == 1 and (.[0] | type == "object")' "$1" > /dev/null; then
-    printf 'Not a JSON object; fix it before applying: %s\n' "$1" >&2
+    printf 'This file is not a JSON object: %s. Correct the file. Then run apply.sh again.\n' "$1" >&2
     exit 1
   fi
 }
 
 if [[ -L "$target" && ! -e "$target" ]]; then
-  printf 'Broken link; inspect it before applying: %s\n' "$target" >&2
+  printf 'This link points to a missing file: %s. Remove the link. Then run apply.sh again.\n' "$target" >&2
   exit 1
 fi
 
@@ -40,6 +46,6 @@ jq -n --slurpfile current "$current" --slurpfile shared "$shared" --slurpfile ov
   ($current[0] // {}) * combine($shared[0]; $overrides[0] // {})
 ' > "$merged"
 
-# Do not touch a file that is already correct.
+# If the file is already correct, do not write it.
 if [[ ! -L "$target" ]] && cmp -s "$merged" "$target"; then exit 0; fi
 mv -f "$merged" "$target"

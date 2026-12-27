@@ -1,4 +1,4 @@
-# Settings for this computer only
+# Configuration of this computer only
 machine.toml
 *.overrides.json
 

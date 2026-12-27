@@ -1,4 +1,4 @@
-# What every computer gets, servers included.
+# Every computer gets these items. A server gets only these items.
 { username, homeDirectory, ... }:
 {
   imports = [

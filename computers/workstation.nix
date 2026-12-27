@@ -1,4 +1,4 @@
-# What a computer with a desktop also gets, on macOS and Linux.
+# A computer with a desktop also gets these items, on macOS and on Linux.
 {
   imports = [
     ../packages/workstation.nix

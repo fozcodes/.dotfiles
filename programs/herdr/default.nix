@@ -1,5 +1,5 @@
-# Herdr keeps logs, sessions, and plugin state in the same directory, so link only its configuration.
-# Run register-plugins.sh once on each computer.
+# Herdr also keeps logs and sessions in ~/.config/herdr. Make a link to each file, not
+# to the folder. On a new computer, run register-plugins.sh one time.
 { pkgs, ... }:
 {
   home.packages = [ pkgs.herdr ];

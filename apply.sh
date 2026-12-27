@@ -3,8 +3,8 @@ set -euo pipefail
 
 usage() {
   printf 'Usage: %s [--check | --replace-old-links]\n' "$0" >&2
-  printf '  --check  Build the configuration and find conflicts, but do not apply it.\n' >&2
-  printf '  --replace-old-links  Move aside the links that rcm made to this repository, then apply.\n' >&2
+  printf '  --check  Build the configuration and find conflicts. Do not apply it.\n' >&2
+  printf '  --replace-old-links  Move the links that rcm made to a backup folder. Then apply.\n' >&2
   exit 2
 }
 
@@ -24,7 +24,7 @@ export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG
 warn-dirty = false"
 
 if [[ ! -f "$DOTFILES_ROOT/machine.toml" ]]; then
-  printf 'machine.toml is missing. Copy machine.example.toml to machine.toml and edit it.\n' >&2
+  printf 'The file machine.toml is missing. Copy machine.example.toml to machine.toml. Then edit machine.toml.\n' >&2
   exit 1
 fi
 
@@ -34,18 +34,20 @@ if ! command -v nix >/dev/null 2>&1 && [[ -r /nix/var/nix/profiles/default/etc/p
   set -u
 fi
 
-# A Git reference copies only tracked files to the Nix store. Ignored files stay out.
+# With a Git reference, Nix copies only the files that Git tracks to its store.
 flake="git+file://$DOTFILES_ROOT"
 generation="$(nix build --impure --no-link --print-out-paths "$flake#homeConfigurations.current.activationPackage")"
 
-# rcm linked ~/.name to "name" at the top of this repository, where the files were
-# then. It made real directories and linked the files in them.
+# rcm is the tool that made the links before Home Manager. It linked ~/.name to
+# the file "name" in the top folder of this repository. For a folder, it made a
+# normal folder and linked each file in it.
 rcm_source() {
   local path="${1#"$HOME/"}"
   printf '%s/%s' "$DOTFILES_ROOT" "${path#.}"
 }
 
-# Succeed only if TARGET is a link from rcm, or a directory that contains only such links.
+# This function succeeds if TARGET is a link from rcm. It also succeeds if TARGET
+# is a folder that contains only such links.
 is_old_link() {
   local target="$1" entry found=false
   if [[ -L "$target" ]]; then
@@ -65,11 +67,11 @@ move_aside() {
   local destination="$saved_links/${1#"$HOME/"}"
   mkdir -p "$(dirname "$destination")"
   mv "$1" "$destination"
-  printf 'Moved an old link: %s\n' "$1"
+  printf 'Moved this old link: %s\n' "$1"
 }
 
-# Home Manager silently skips an existing link that has the same contents.
-# Stop instead, so that each managed path has one owner.
+# If a different link has the same contents, Home Manager does not replace it and
+# does not stop. This script stops, because each path must have one owner.
 conflicts=0
 old_links=()
 while IFS= read -r -d '' source; do
@@ -82,11 +84,12 @@ while IFS= read -r -d '' source; do
     old_links+=("$target")
     continue
   fi
-  printf 'Existing target is not managed by Home Manager: %s\n' "$target" >&2
+  printf 'Home Manager did not make this file: %s\n' "$target" >&2
   conflicts=$((conflicts + 1))
 done < <(find "$generation/home-files/" -type l -print0)
 
-# An app owns these files now. rcm linked them to files that the repository no longer has.
+# Programs own these files now. rcm linked them to files that are no longer in
+# this repository.
 merged_files="$(nix eval --impure --raw "$flake#homeConfigurations.current.config.dotfiles.mergedSettings" \
   --apply 'programs: builtins.concatStringsSep "\n" (builtins.concatMap builtins.attrNames (builtins.attrValues programs))')"
 while IFS= read -r path; do
@@ -97,27 +100,27 @@ while IFS= read -r path; do
 done <<< "$merged_files"
 
 if ((${#old_links[@]} > 0)) && ! "$replace_old_links"; then
-  printf 'Old link to this repository: %s\n' "${old_links[@]}" >&2
-  printf 'To replace the old links, run: %s --replace-old-links\n' "$0" >&2
+  printf 'This link is from rcm: %s\n' "${old_links[@]}" >&2
+  printf 'To replace the links from rcm, run %s --replace-old-links\n' "$0" >&2
 fi
 if ((conflicts > 0)); then
-  printf 'Inspect these files and move them before you apply the configuration.\n' >&2
+  printf 'Nothing changed. Read each file and move it to a different location. Then run this script again.\n' >&2
   exit 1
 fi
 if ((${#old_links[@]} > 0)); then
   "$replace_old_links" || exit 1
   for target in "${old_links[@]}"; do move_aside "$target"; done
-  printf 'The old links are in %s\n' "$saved_links"
+  printf 'The backup folder of the old links is %s\n' "$saved_links"
 fi
 
 if "$check_only"; then
-  printf 'No conflicts found. Built %s\n' "$generation"
+  printf 'There are no conflicts. The build is %s\n' "$generation"
   exit 0
 fi
 
-# These are the two steps of "home-manager switch". Run them directly so that a
-# new computer does not need Home Manager first. The first step records the
-# generation, so that you can go back to it.
+# "home-manager switch" does these two steps. This script does them itself,
+# because a new computer does not have Home Manager. The first step records the
+# generation. You need that record to go back to this generation.
 profiles="${XDG_STATE_HOME:-$HOME/.local/state}/nix/profiles"
 mkdir -p "$profiles"
 nix-env --profile "$profiles/home-manager" --set "$generation"

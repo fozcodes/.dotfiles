@@ -1,8 +1,8 @@
 /**
  * Model-selection policy
  *
- * - Home Manager links this file from the `pi/` directory in the versioned
- *   dotfiles repository (`./apply.sh`).
+ * - This file is in `programs/pi/` in the dotfiles repository. Home Manager makes
+ *   the link to it.
  * - `~/.pi/agent/settings.json` contains shared fallback defaults. This
  *   extension never persists a session or project selection into those keys.
  * - At session start, find the nearest `.pi/model-profile.json`, searching from

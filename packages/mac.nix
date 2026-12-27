@@ -1,9 +1,9 @@
-# Command-line tools for macOS only.
+# A Mac also gets these command-line tools.
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
     mas
-    vfkit # Podman runs its virtual machine with this.
+    vfkit # Podman uses this to run its virtual machine.
     (callPackage ./custom/gnu-prefixed.nix { })
   ];
 }

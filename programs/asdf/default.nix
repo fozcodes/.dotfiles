@@ -1,4 +1,5 @@
-# ASDF manages project runtimes. Nix supplies the libraries to compile them.
+# ASDF installs the languages for projects, such as Python and Erlang. Nix supplies the
+# libraries that ASDF uses to compile them.
 { lib, pkgs, ... }:
 let
   libraries = pkgs.callPackage ./libraries.nix { };
@@ -10,11 +11,12 @@ in
     ".default-npm-packages" = "default-npm-packages";
   };
 
-  # programs/fish/conf.d/python_bullshit.fish uses this path.
+  # programs/fish/conf.d/python_bullshit.fish needs this path.
   xdg.dataFile."asdf-libraries".source = libraries;
 
-  # A compiled runtime contains the store path of each library. Nix does not know
-  # that, so keep each library set until you delete its link by hand.
+  # A compiled version of Python or Erlang always uses the exact libraries from its
+  # compilation. Nix does not know this and can delete them. This step makes a link to
+  # the libraries. Nix does not delete libraries that have such a link.
   home.activation.keepAsdfLibraries = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     run mkdir -p "$HOME/.local/state/dotfiles/asdf-libraries"
     run nix-store --realise ${libraries} \

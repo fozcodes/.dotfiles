@@ -1,6 +1,11 @@
-# Homebrew installs only the Mac apps that Nix cannot manage: Nix does not have the
-# app, has only an older version, or removes the signature of the developer.
-# mac-apps.nix lists the apps from Nix.
+# Homebrew installs only the Mac apps that Nix cannot manage. An app is in this list
+# for one of these reasons:
+#
+# - Nix does not have the app.
+# - Nix has only an older version.
+# - The Nix package does not have the signature of the developer.
+#
+# mac-apps.nix has the apps that come from Nix.
 
 tap "homebrew/core"
 tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"

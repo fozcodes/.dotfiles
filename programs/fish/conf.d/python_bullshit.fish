@@ -2,7 +2,8 @@
 #set python pretty print on everywhere... even though it only works sometimes
 set -x TBVACCINE 1
 
-# Compile ASDF runtimes with the libraries from Nix. programs/asdf makes this directory.
+# ASDF uses these variables when it compiles Python and Erlang. The libraries come from
+# Nix. programs/asdf/default.nix makes this folder.
 set -l libraries $HOME/.local/share/asdf-libraries
 if test -d $libraries
   set -gx LDFLAGS "-L$libraries/lib"
@@ -18,13 +19,13 @@ if test -d $libraries
   # Erlang
   set -gx KERL_CONFIGURE_OPTIONS "--with-ssl=$libraries --with-odbc=$libraries --with-wx-config=$libraries/bin/wx-config --without-javac"
 
-  # NumPy and SciPy, when pip compiles them
+  # NumPy and SciPy, if pip compiles them
   set -gx OPENBLAS $libraries
   set -gx NPY_LAPACK_ORDER openblas
   set -gx NPY_BLAS_ORDER openblas
 
-  # The Apple build tools can be newer than macOS. Python then finds functions
-  # that macOS does not have yet, and old versions of Python crash.
+  # The Apple build tools can be newer than macOS. They then contain functions that
+  # macOS does not have. Old versions of Python stop when they use these functions.
   set -gx ac_cv_func_pipe2 no
   set -gx ac_cv_func_dup3 no
   set -gx ac_cv_func_accept4 no

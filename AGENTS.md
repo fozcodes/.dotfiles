@@ -1,28 +1,50 @@
-# Dotfiles Repository Guidance
+# Instructions for agents in this repository
 
-This file governs changes in this repository. It does not govern separately deployed Claude, Pi, or OpenCode instructions.
+These instructions apply to changes in this repository. They do not apply to the
+instructions for Claude, Pi, or OpenCode in `programs/`.
 
-## Configuration model
+## Writing
 
-- Managed configuration is live through symlinks. The tracked source and its deployed path name the same configuration.
-- Everything about a program is in `programs/<name>/`. Its `default.nix` installs it and links its files. `README.md` shows where each kind of change goes.
-- Nix sees only files that Git tracks. Run `git add` on a new file before you build.
-- Run `./apply.sh` only after adding or removing a managed file or package, and only with user approval. `./apply.sh --check` builds and finds conflicts without applying.
-- One branch serves every computer. `computers/` lists what each kind of computer gets.
-- This repository is public. Never name a real computer in it. Settings for one computer go in the ignored `machine.toml`.
-- Derive paths from `$HOME`, the active tool, or runtime discovery. Never commit credentials or personal machine paths.
-- Report existing path or secret violations when encountered. Leave unrelated cleanup for a separate request.
+- Before you write text, read and apply the
+  [`simple-english`](https://github.com/AminBlg/SimpleEnglish) skill. Text includes
+  documents, code comments, error messages, and commit messages.
+
+## How the repository works
+
+- To find where a change goes, read the table in `README.md`.
+- To learn how the links, private files, and merged files work, read
+  `docs/how-it-works.md`.
+- The files in `programs/` are live. If you edit one, the program of the user changes
+  immediately.
+- Before you build, run `git add` on each new file. Nix reads only the files that Git
+  tracks.
+- Run `./apply.sh --check` to test a change. It does not change the computer.
+- Before you run `./apply.sh`, get approval from the user.
+
+## Public repository
+
+- Everyone can read this repository. Never write the name of a real computer, a
+  password, or a token in it.
+- Put values for one computer in `machine.toml`. Git ignores that file.
+- Use `$HOME` or a command to find a path. Never write a path that has a user name.
+- If you find a secret or a path with a user name, tell the user. Do not correct it in
+  the same change.
 
 ## Changes
 
-- Make the smallest local change that preserves the consumer's conventions.
-- Place cross-cutting tool rules here. Keep tool operation and syntax beside the consumer.
-- Preserve pinned and vendored dependencies unless the user requests a modification or revision update.
-- Preserve unrelated working-tree changes. Do not reset, restore, rebase, or amend them without approval.
-- Ask before deployment, bootstrap, installation, system configuration, credential actions, or network-mutating commands.
+- Make the smallest change that does the work. Follow the style of the program that
+  reads the file.
+- Use one branch for all computers. Put the differences in `computers/`.
+- Put a rule for one tool beside that tool. Put a rule for all tools in this file.
+- Keep the versions of submodules and packages, unless the user asks for an update.
+- Keep the changes of other people in the working tree. Before you reset, restore,
+  rebase, or amend them, get approval from the user.
+- Before you install software or change the system, get approval from the user.
+- Before you use a credential or change data on a network, get approval from the user.
 
-## Completion
+## Complete the work
 
-- Validate with the owning tool's check or syntax command when available. State when safe validation is unavailable.
-- Commit small, verified changes by default.
-- Update [CONTEXT.md](./CONTEXT.md) only when a stable term or boundary changes.
+- Run the tests in `tests/`. Also run the syntax command of the program, if it has one.
+  If you cannot test a change, tell the user.
+- Make a small commit for each change that passes the tests.
+- If the meaning of a term changes, update [CONTEXT.md](./CONTEXT.md).

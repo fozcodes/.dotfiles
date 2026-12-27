@@ -1,4 +1,5 @@
-# xsv has no active maintainer. xan and qsv are its successors.
+# The authors of xsv do not update it. xan and qsv are newer programs that do the
+# same work.
 { lib, rustPlatform, fetchFromGitHub }:
 rustPlatform.buildRustPackage rec {
   pname = "xsv";

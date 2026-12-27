@@ -1,5 +1,5 @@
-# GNU tools with a "g" before each name, as in Homebrew. The macOS tools keep
-# their own names because scripts for macOS need them.
+# This package has GNU tools with a "g" before each name, for example gsed. The names
+# without a "g" stay with the macOS tools, because scripts for macOS need those.
 { runCommand, findutils, gnumake, gnused }:
 runCommand "gnu-prefixed" { } ''
   mkdir -p $out/bin

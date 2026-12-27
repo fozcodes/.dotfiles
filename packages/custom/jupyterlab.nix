@@ -1,5 +1,5 @@
-# JupyterLab with a Python kernel. Link only the jupyter commands, so that this
-# Python does not hide the Python of a project.
+# This package has JupyterLab and Python. It shows only the jupyter commands. If it
+# also showed python, a project could get the wrong version of Python.
 { runCommand, python3 }:
 let
   environment = python3.withPackages (packages: [ packages.jupyterlab packages.ipykernel ]);

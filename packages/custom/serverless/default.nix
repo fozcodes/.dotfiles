@@ -1,4 +1,5 @@
-# Version 3 is the last free version. Its authors do not fix security problems in it.
+# This is version 3. Its authors do not correct security problems in it. Version 4
+# needs an account.
 { lib, buildNpmPackage, fetchurl }:
 buildNpmPackage rec {
   pname = "serverless";

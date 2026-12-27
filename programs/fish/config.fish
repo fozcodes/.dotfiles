@@ -6,11 +6,11 @@ function fish_right_prompt
   set_color normal
 end
 
-# Show commands that exist in color. Recent versions of Fish show them as plain text.
+# If a command exists, show it in this color. The default of Fish is no color.
 set -g fish_color_command blue
 set -g fish_color_keyword blue
 
-# Equivalent to `brew shellenv`, for computers that have Homebrew.
+# If this computer has Homebrew, set its variables. This does the same as `brew shellenv`.
 if not set -q HOMEBREW_PREFIX
   for prefix in /opt/homebrew /usr/local /home/linuxbrew/.linuxbrew
     if test -x $prefix/bin/brew
@@ -43,7 +43,7 @@ set -gx NIX_CONFIG "extra-experimental-features = nix-command flakes"
 
 set BREW_HOME "$HOMEBREW_PREFIX"
 
-# Fish from Nix does not search for completions from Homebrew.
+# Fish from Nix does not find the completions from Homebrew. This adds their folder.
 if test -d "$HOMEBREW_PREFIX/share/fish/vendor_completions.d"
   set -a fish_complete_path "$HOMEBREW_PREFIX/share/fish/vendor_completions.d"
 end
@@ -54,7 +54,7 @@ set -gx HOMEBREW_BUNDLE_DUMP_NO_GO 1
 
 
 test -n "$BREW_HOME"; and fish_add_path -p $BREW_HOME/bin
-# Prefer Nix tools to Homebrew tools with the same name.
+# If Nix and Homebrew have the same tool, use the tool from Nix.
 fish_add_path -p -m $HOME/.nix-profile/bin
 fish_add_path -p $HOME/.asdf/shims
 fish_add_path -p -m $HOME/.pi/agent/bin

@@ -1,5 +1,6 @@
-# Settings files that an app also writes. The app owns a real file in the home
-# directory. Each apply sets the keys from this repository and keeps the rest.
+# This module changes configuration files that a program also changes. The home
+# directory has a normal file. When you run apply.sh, this module writes the values
+# from this repository to the file. It does not change other values.
 { config, lib, pkgs, root, ... }:
 let
   mergeJson = pkgs.writeShellApplication {
@@ -7,8 +8,8 @@ let
     runtimeInputs = [ pkgs.coreutils pkgs.diffutils pkgs.jq ];
     text = builtins.readFile ./merge-json.sh;
   };
-  # The apply step reads both files from the repository, so their contents do not
-  # enter the Nix store. Git ignores the overrides file, and it can be absent.
+  # This command reads the overrides file from the repository, not from the Nix
+  # store. Thus its contents do not go into the store. The file is optional.
   mergedSettings = lib.concatMapAttrs
     (program: lib.mapAttrs (_: name: "programs/${program}/${name}")) config.dotfiles.mergedSettings;
   merge = target: name: "run ${lib.getExe mergeJson} ${lib.escapeShellArgs [
@@ -23,19 +24,19 @@ in
     default = { };
     example = { claude = { ".claude/settings.json" = "settings"; }; };
     description = ''
-      For each program, the home path of a JSON file and the name of its settings,
-      without the ".shared.json" or ".overrides.json" ending.
+      For each program, the path of a JSON file in the home directory and the name of
+      the source files. Do not write ".shared.json" or ".overrides.json" in the name.
     '';
   };
 
   config = {
     assertions = lib.mapAttrsToList (_: name: {
       assertion = builtins.pathExists "${root}/${name}.shared.json";
-      message = "The shared settings ${name}.shared.json are missing from ${root}.";
+      message = "The file ${name}.shared.json is missing.";
     }) mergedSettings;
 
-    # Run before linkGeneration, which deletes links that Home Manager no longer
-    # manages. The current settings are still readable through such a link here.
+    # linkGeneration deletes old links. Run this step before it, because the file can
+    # be an old link and this step must read its contents.
     home.activation.mergedSettings = lib.mkIf (mergedSettings != { })
       (lib.hm.dag.entryBetween [ "linkGeneration" ] [ "writeBoundary" ]
         (lib.concatStringsSep "\n" (lib.mapAttrsToList merge mergedSettings)));

@@ -1,4 +1,5 @@
-# Pi keeps credentials and sessions in the same directory, so link files one by one.
+# Pi also keeps credentials and sessions in ~/.pi. Make a link to each file, not to the
+# folder.
 { lib, ... }:
 let
   isTest = file: lib.hasSuffix ".test.ts" file || lib.hasSuffix "/test.ts" file;
@@ -16,6 +17,6 @@ in
   } // lib.genAttrs' extensions (file: lib.nameValuePair ".pi/agent/${file}" file);
   dotfiles.privateLinks.pi.".pi/agent/AGENTS-PRIVATE.md" = "AGENTS-PRIVATE.md";
 
-  # Pi keeps its model, provider, and other settings for each computer.
+  # Pi also writes to this file. Its model and provider can be different on each computer.
   dotfiles.mergedSettings.pi.".pi/agent/settings.json" = "settings";
 }

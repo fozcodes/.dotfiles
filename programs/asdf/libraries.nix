@@ -1,4 +1,4 @@
-# The libraries that ASDF needs to compile Python and Erlang, in one directory.
+# This package puts the libraries that Python and Erlang need in one folder.
 { lib, buildEnv, bzip2, gdbm, gettext, libb2, libffi, libyaml, mpdecimal, ncurses, openblas, openssl
 , readline, sqlite, tcl-8_6, tk-8_6, unixodbc, wxwidgets_3_2, xz, zlib, zstd }:
 let

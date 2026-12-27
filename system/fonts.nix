@@ -1,4 +1,5 @@
-# Home Manager copies these to ~/Library/Fonts/HomeManager on macOS.
+# A computer with a desktop also gets these fonts. On macOS, Home Manager copies them to
+# ~/Library/Fonts/HomeManager.
 { pkgs, ... }:
 {
   fonts.fontconfig.enable = pkgs.stdenv.hostPlatform.isLinux;

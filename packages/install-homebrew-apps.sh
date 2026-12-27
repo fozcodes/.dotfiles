@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Installs Homebrew and the apps in Brewfile. Does not upgrade installed software.
+# This script installs Homebrew and the apps in Brewfile. It does not upgrade an app
+# that is already installed.
 set -euo pipefail
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 if [[ "$(uname -s)" != Darwin ]]; then
-  printf 'This script supports macOS only.\n' >&2
+  printf 'This script works only on macOS.\n' >&2
   exit 1
 fi
 
@@ -20,7 +21,7 @@ find_brew() {
   return 1
 }
 
-# Some apps in Brewfile are for Intel processors only.
+# Some apps need Rosetta, because their developers made them for Intel processors.
 if [[ "$(uname -m)" == arm64 ]] && ! arch -x86_64 /usr/bin/true 2>/dev/null; then
   sudo softwareupdate --install-rosetta
 fi

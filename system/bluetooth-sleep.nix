@@ -1,4 +1,5 @@
-# Turns Bluetooth off when the Mac sleeps and on when it wakes.
+# This feature turns Bluetooth off when the Mac sleeps. It turns Bluetooth on when the
+# Mac wakes.
 { config, lib, pkgs, ... }:
 let
   setPower = state: "${lib.getExe pkgs.blueutil} --power ${state}";

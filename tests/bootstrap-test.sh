@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the setup script with fake commands. Installs nothing.
+# This script tests bootstrap.sh. It uses false commands and does not install software.
 set -euo pipefail
 
 SOURCE_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -51,4 +51,4 @@ command_file "$TEST_DIR/bin/curl" <<< $'#!/bin/sh\nexit 22'
 if run; then fail 'A failed download must stop setup.'; fi
 [[ ! -e "$TEST_DIR/applied" ]] || fail 'Must not apply after a failed download.'
 
-printf 'Bootstrap tests passed.\n'
+printf 'The tests of bootstrap.sh passed.\n'

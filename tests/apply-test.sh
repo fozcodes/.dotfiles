@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the apply script with a fake nix command and a fake generation.
+# This script tests apply.sh. It uses a false nix command and a false generation.
 set -euo pipefail
 
 SOURCE_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -13,7 +13,7 @@ mkdir -p "$HOME/.config" "$TEST_DIR/bin" "$ROOT" "$FILES/.config" "$FILES/Librar
 cp "$SOURCE_ROOT/apply.sh" "$ROOT/"
 
 managed=(.vimrc .config/example-directory "Library/LaunchAgents/name with spaces.plist")
-# As in Home Manager, each entry is a link to a link to the repository.
+# Home Manager makes two links for each file. The second link points to the repository.
 mkdir -p "$TEST_DIR/store" "$ROOT/config/example-directory/nested" "$ROOT/Library/LaunchAgents"
 for path in "${managed[@]}"; do
   source="$ROOT/${path#.}"
@@ -54,8 +54,8 @@ grep -q 'machine.example.toml' "$TEST_DIR/output"
 printf 'use = "workstation"\n' > "$ROOT/machine.toml"
 expect_refusal 'unknown argument' work-mac
 
-# Any existing target blocks activation: a file, a directory, a link into the
-# repository, or a broken link.
+# Each of these items at a managed path must stop apply.sh: a file, a folder, a link to
+# the repository, and a link to a missing file.
 for path in "${managed[@]}"; do
   target="$HOME/$path"
   mkdir -p "$(dirname "$target")"
@@ -67,12 +67,13 @@ for path in "${managed[@]}"; do
       broken-link) ln -s "$TEST_DIR/missing" "$target" ;;
     esac
     expect_refusal "$kind at $path"
-    grep -Fq "not managed by Home Manager: $target" "$TEST_DIR/output"
+    grep -Fq "Home Manager did not make this file: $target" "$TEST_DIR/output"
     rm -r "$target"
   done
 done
 
-# rcm links: one file, a real directory of links, and a link to a deleted settings file.
+# These are the types of link that rcm made: a link to a file, a folder of links, and a
+# link to a file that the repository no longer has.
 old_directory="$HOME/.config/example-directory"
 make_old_links() {
   mkdir -p "$old_directory/nested" "$HOME/.app"
@@ -99,7 +100,7 @@ rm "$TEST_DIR/arguments" "$TEST_DIR/recorded"
 bash "$ROOT/apply.sh" --check > "$TEST_DIR/output"
 [[ ! -e "$TEST_DIR/arguments" && ! -e "$TEST_DIR/recorded" ]] || fail '--check must not record or activate.'
 
-# Links from an earlier Home Manager generation do not block activation.
+# A link from an earlier generation must not stop apply.sh.
 for path in "${managed[@]}"; do ln -s "/nix/store/example-home-manager-files/$path" "$HOME/$path"; done
 bash "$ROOT/apply.sh"
 [[ "$(< "$TEST_DIR/root")" == "$ROOT" ]]
@@ -109,4 +110,4 @@ grep -Fxq "git+file://$ROOT#homeConfigurations.current.activationPackage" "$TEST
 grep -Fxq -- '--impure' "$TEST_DIR/nix-arguments"
 grep -Fq 'extra-experimental-features = nix-command flakes' "$TEST_DIR/nix-config"
 
-printf 'Home Manager apply tests passed.\n'
+printf 'The tests of apply.sh passed.\n'
