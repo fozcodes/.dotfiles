@@ -1,5 +1,5 @@
-# This package has JupyterLab and Python. It shows only the jupyter commands. If it
-# also showed python, a project could get the wrong version of Python.
+# This package has JupyterLab and Python. It shows only the jupyter commands. It hides
+# its python command, because each project uses its own version of Python.
 { runCommand, python3 }:
 let
   environment = python3.withPackages (packages: [ packages.jupyterlab packages.ipykernel ]);
