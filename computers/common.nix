@@ -18,7 +18,6 @@
     ../programs/ssh
     ../programs/starship
     ../programs/tmux
-    ../programs/vim
   ];
 
   home.username = username;
