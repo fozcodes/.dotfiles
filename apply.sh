@@ -34,6 +34,21 @@ if ! command -v nix >/dev/null 2>&1 && [[ -r /nix/var/nix/profiles/default/etc/p
   set -u
 fi
 
+# This reads the system file, not the running daemon. Restart the daemon after a change.
+if ! sandbox="$(env -i PATH="$PATH" HOME="$HOME" NIX_CONF_DIR=/etc/nix NIX_USER_CONF_FILES=/dev/null \
+  nix --extra-experimental-features nix-command config show sandbox)"; then
+  printf 'Cannot read the Nix sandbox setting. Nothing changed.\n' >&2
+  exit 1
+fi
+if [[ "$sandbox" != true ]]; then
+  printf 'The Nix system configuration does not enable the build sandbox. Builds can access files outside the Nix store.\n' >&2
+  printf 'Continue without the sandbox? [y/N] ' >&2
+  if ! read -r answer || [[ "$answer" != y && "$answer" != Y && "$answer" != yes && "$answer" != YES ]]; then
+    printf 'Nothing changed. Run bootstrap.sh to enable the sandbox.\n' >&2
+    exit 1
+  fi
+fi
+
 # With a Git reference, Nix copies only the files that Git tracks to its store.
 flake="git+file://$DOTFILES_ROOT"
 generation="$(nix build --impure --no-link --print-out-paths "$flake#homeConfigurations.current.activationPackage")"

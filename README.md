@@ -34,6 +34,10 @@ program can read the change immediately. For all other changes:
    finds conflicts and does not change your computer.
 3. Run `./apply.sh`.
 
+If the system configuration turns off the Nix build sandbox, both commands ask
+for confirmation before they build. The check reads the system file, not the
+running service. After you change the file, restart the Nix service.
+
 If you change `packages/Brewfile`, run `./packages/install-homebrew-apps.sh`
 instead.
 
@@ -51,8 +55,9 @@ instead.
 3. Edit `machine.toml`. The file explains each value.
 4. If you need the private files, copy them from a different computer. E.g.,
    `programs/git/gitconfig.private` and `programs/pi/AGENTS-PRIVATE.md`.
-5. Run `./bootstrap.sh` again. The script installs Nix and applies the
-   configuration.
+5. Run `./bootstrap.sh` again. The script installs Nix and enables its build
+   sandbox. It asks for your password to change the system configuration and
+   restart the Nix service. Then it applies the configuration.
 6. If the script shows links from rcm, run `./apply.sh --replace-old-links`. rcm
    is the tool that made the links before Home Manager.
 7. If the script shows other files, move each file to a different location. Then

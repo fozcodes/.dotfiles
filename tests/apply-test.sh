@@ -24,6 +24,11 @@ done
 
 cat > "$TEST_DIR/bin/nix" <<'MOCK'
 #!/bin/sh
+if [ "$1" = --extra-experimental-features ]; then
+  root=$(dirname "$(dirname "$0")")
+  if [ -f "$root/sandbox-off" ]; then echo false; else echo true; fi
+  exit
+fi
 if [ "$1" = eval ]; then printf '.app/settings.json'; exit; fi
 printf '%s\n' "$@" > "$TEST_DIR/nix-arguments"
 printf '%s\n' "$TEST_DIR/generation"
@@ -53,6 +58,14 @@ expect_refusal 'missing machine.toml'
 grep -q 'machine.example.toml' "$TEST_DIR/output"
 printf 'use = "workstation"\n' > "$ROOT/machine.toml"
 expect_refusal 'unknown argument' work-mac
+
+touch "$TEST_DIR/sandbox-off"
+expect_refusal 'sandbox disabled without confirmation' --check
+grep -q 'Continue without the sandbox' "$TEST_DIR/output"
+printf 'n\n' | expect_refusal 'sandbox disabled and declined' --check
+printf 'y\n' | bash "$ROOT/apply.sh" --check > "$TEST_DIR/output" 2>&1
+[[ ! -e "$TEST_DIR/recorded" ]] || fail 'Confirmation with --check must not activate.'
+rm "$TEST_DIR/sandbox-off"
 
 # Each of these items at a managed path must stop apply.sh: a file, a folder, a link to
 # the repository, and a link to a missing file.

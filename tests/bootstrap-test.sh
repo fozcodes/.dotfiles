@@ -22,9 +22,25 @@ command_file "$TEST_DIR/bin/curl" <<'MOCK'
 while [ "$1" != --output ]; do shift; done
 cat > "$2" <<'INSTALLER'
 printf '%s\n' "$*" > "$TEST_DIR/installer-arguments"
-printf '#!/bin/sh\n' > "$TEST_DIR/bin/nix"
+cat > "$TEST_DIR/bin/nix" <<'NIX'
+#!/bin/sh
+root=$(dirname "$(dirname "$0")")
+case "$5" in
+  sandbox) if [ -e "$root/sandbox-enabled" ]; then echo true; else echo false; fi ;;
+  sandbox-fallback) if [ -e "$root/sandbox-enabled" ]; then echo false; else echo true; fi ;;
+esac
+NIX
 chmod +x "$TEST_DIR/bin/nix"
 INSTALLER
+MOCK
+command_file "$TEST_DIR/bin/sudo" <<'MOCK'
+#!/bin/sh
+case "$1" in
+  tee) cat >> "$TEST_DIR/nix.conf"; touch "$TEST_DIR/sandbox-enabled" ;;
+  launchctl|systemctl)
+    printf '%s\n' "$*" >> "$TEST_DIR/restarts"
+    [ ! -e "$TEST_DIR/restart-fails" ] ;;
+esac
 MOCK
 
 if TEST_OS=Other run; then fail 'Must refuse another operating system.'; fi
@@ -39,12 +55,27 @@ run
 [[ "$(< "$TEST_DIR/installer-arguments")" == --daemon ]]
 grep -q 'submodule update --init' "$TEST_DIR/git-arguments"
 [[ -e "$TEST_DIR/applied" ]] || fail 'The second run must apply the configuration.'
+grep -qx 'sandbox = true' "$TEST_DIR/nix.conf"
+grep -qx 'sandbox-fallback = false' "$TEST_DIR/nix.conf"
+grep -qx 'launchctl kickstart -k system/org.nixos.nix-daemon' "$TEST_DIR/restarts"
 [[ "$(< "$ROOT/machine.toml")" == edited ]] || fail 'Must keep machine.toml.'
 
 rm "$TEST_DIR/installer-arguments" "$TEST_DIR/applied"
 TEST_OS=Linux run
 [[ ! -e "$TEST_DIR/installer-arguments" ]] || fail 'Must not install Nix again.'
 [[ -e "$TEST_DIR/applied" ]]
+[[ "$(wc -l < "$TEST_DIR/restarts" | tr -d ' ')" == 1 ]] || fail 'An unchanged configuration must not restart the daemon.'
+
+rm "$TEST_DIR/sandbox-enabled" "$TEST_DIR/applied"
+touch "$TEST_DIR/restart-fails"
+if TEST_OS=Linux run; then fail 'A failed restart must stop setup.'; fi
+[[ ! -e "$TEST_DIR/applied" ]] || fail 'A failed restart must not apply.'
+grep -qx 'systemctl restart nix-daemon.service' "$TEST_DIR/restarts"
+rm "$TEST_DIR/restart-fails"
+TEST_OS=Linux run
+[[ -e "$TEST_DIR/applied" ]] || fail 'A successful retry must apply.'
+[[ "$(grep -c '^systemctl restart nix-daemon.service$' "$TEST_DIR/restarts")" == 2 ]] || fail 'A retry must restart the daemon.'
+[[ ! -e "$HOME/.local/state/dotfiles/nix-daemon-restart-pending" ]] || fail 'A successful restart must clear the pending state.'
 
 rm "$TEST_DIR/bin/nix" "$TEST_DIR/applied"
 command_file "$TEST_DIR/bin/curl" <<< $'#!/bin/sh\nexit 22'
