@@ -7,10 +7,6 @@ tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
 # Nix has an older version, and this one is large.
 brew "texlive"
 
-# Old local builds still link to these two. Remove them when nothing does.
-brew "gcc"
-brew "zlib"
-
 # Apps
 cask "1password"
 cask "1password-cli"
