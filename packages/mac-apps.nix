@@ -2,6 +2,10 @@
 # ~/Applications/Home Manager Apps. The apps do not update themselves. To update
 # them, run "nix flake update", and then run apply.sh.
 #
+# To search nix for apps (it's fuzzy and searches descriptions by default):
+# - fuzzy: `nix --extra-experimental-features 'nix-command flakes' search nixpkgs [app-name]`
+# - exact: `nix --extra-experimental-features 'nix-command flakes' search nixpkgs#[app-name] '^'`
+#
 # Before you add an app, run "codesign -dv" on the app from Nix. Make sure that the
 # app has the signature of its developer. macOS uses the signature to protect saved
 # passwords. If the signature is missing, add the app to Brewfile instead.
