@@ -87,6 +87,17 @@ if [[ "$(uname -s)" == Darwin ]]; then
   has_slack() { evaluate "$1" --json --apply 'c: builtins.any (p: (p.pname or "") == "slack") c.config.home.packages' 2>/dev/null; }
   [[ "$(has_slack mac-workstation)" == true ]] || fail 'Nix must install Slack by default.'
   [[ "$(has_slack current)" == false ]] || fail 'Nix must not install a company app.'
+  machine $'use = "workstation"\ncompanyApps = ["slack"]\nextraNixApps = ["slack"]'
+  [[ "$(has_slack current)" == false ]] || fail 'A company app must stay excluded when it is also an extra app.'
+  machine $'use = "workstation"\nextraNixApps = ["hello"]\nextraBrewCasks = ["example", "example/tap/app"]'
+  has_hello() { evaluate "$1" --json --apply 'c: builtins.any (p: (p.pname or "") == "hello") c.config.home.packages' 2>/dev/null; }
+  [[ "$(has_hello current)" == true ]] || fail 'Nix must install a selected extra package.'
+  [[ "$(has_hello mac-workstation)" == false ]] || fail 'An extra package must not affect another computer.'
+  [[ "$(evaluate current --json --apply 'c: c.config.machine.extraBrewCasks')" == '["example","example/tap/app"]' ]] || fail 'Nix must keep the selected casks.'
+  machine $'use = "workstation"\nextraNixApps = ["not-a-real-package-name"]'
+  expect_failure 'machine.extraNixApps' current --json --apply 'c: c.config.machine.extraNixApps'
+  machine $'use = "workstation"\nextraBrewCasks = ["bad\\\"name"]'
+  expect_failure 'machine.extraBrewCasks' current --json --apply 'c: c.config.machine.extraBrewCasks'
 fi
 
 printf 'The tests of the configuration passed.\n'

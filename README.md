@@ -41,6 +41,26 @@ running service. After you change the file, restart the Nix service.
 If you change `packages/Brewfile`, run `./packages/install-homebrew-apps.sh`
 instead.
 
+## Add apps for one Mac
+
+Add package names to `extraNixApps` or cask names to `extraBrewCasks` in that
+Mac's `machine.toml`. Both lists are optional. For example:
+
+```toml
+extraNixApps = ["package-name"]
+extraBrewCasks = ["cask-name"]
+```
+
+Replace the example names with the names of the apps. Nix names come from
+nixpkgs-unstable. Before you add a Nix app, check its developer signature as
+`packages/mac-apps.nix` explains. A Nix app with an unfree license also needs an
+entry in `flake.nix`. Nix does not install an app that is also in `companyApps`.
+
+Run `./apply.sh --check` and `./apply.sh` to install the selected Nix apps. Run
+`./packages/install-homebrew-apps.sh` to install the selected casks and the
+shared Homebrew apps. Removing a cask from the list does not remove the app or
+its data.
+
 ## Enable the Nix build sandbox
 
 A sandbox limits what a build can access. This procedure restarts the Nix service.

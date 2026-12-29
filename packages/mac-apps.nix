@@ -12,11 +12,25 @@ let
   };
 in
 {
-  options.machine.companyApps = lib.mkOption {
-    type = lib.types.listOf (lib.types.enum (lib.attrNames apps));
-    default = [ ];
-    description = "The apps that a company installs on this computer. Nix does not install them.";
+  options.machine = {
+    companyApps = lib.mkOption {
+      type = lib.types.listOf (lib.types.enum (lib.attrNames apps));
+      default = [ ];
+      description = "The apps that a company installs on this computer. Nix does not install them.";
+    };
+    extraNixApps = lib.mkOption {
+      type = lib.types.listOf (lib.types.addCheck lib.types.str (name: builtins.hasAttr name unstable));
+      default = [ ];
+      description = "Additional Nix package names for this Mac.";
+    };
+    extraBrewCasks = lib.mkOption {
+      type = lib.types.listOf (lib.types.strMatching "[a-zA-Z0-9][a-zA-Z0-9+_.@/-]*");
+      default = [ ];
+      description = "Additional Homebrew casks for this Mac.";
+    };
   };
 
-  config.home.packages = lib.attrValues (removeAttrs apps config.machine.companyApps);
+  config.home.packages = lib.attrValues (removeAttrs apps config.machine.companyApps)
+    ++ map (name: builtins.getAttr name unstable)
+      (lib.subtractLists config.machine.companyApps config.machine.extraNixApps);
 }

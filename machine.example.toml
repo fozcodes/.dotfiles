@@ -12,3 +12,10 @@ features = []
 # The apps that your company installs on this computer. Nix does not install them.
 # packages/mac-apps.nix has the names. This line works only on macOS.
 # companyApps = ["slack"]
+
+# Additional apps for this Mac. The Nix names come from nixpkgs-unstable.
+# Before you add a Nix app, check its developer signature as packages/mac-apps.nix explains.
+# Homebrew casks use the same names as a Brewfile. Install them with
+# packages/install-homebrew-apps.sh. Removing a cask from this list does not remove the app.
+# extraNixApps = []
+# extraBrewCasks = []
